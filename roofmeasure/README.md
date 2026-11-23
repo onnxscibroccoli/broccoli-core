@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: MIT -->
 # RoofMeasure 0.1.7.6 (versionCode 10706)
 
-> **property-measure migration handoff (pending):** RoofMeasure is transitioning to its own public prototype repository, `onnxscibroccoli/property-measure`. The destination must be created and verified before feature development moves. Read [REPO_MIGRATION.md](REPO_MIGRATION.md) and [Broccoli Core issue #120](https://github.com/onnxscibroccoli/broccoli-core/issues/120) before any Grokbot continuation. This source branch remains authoritative until destination CI is verified.\n\n
+> **property-measure migration handoff (pending):** RoofMeasure is transitioning to its own public prototype repository, `onnxscibroccoli/property-measure`. The destination must be created and verified before feature development moves. Read [REPO_MIGRATION.md](REPO_MIGRATION.md) and [Broccoli Core issue #120](https://github.com/onnxscibroccoli/broccoli-core/issues/120) before any Grokbot continuation. This source branch remains authoritative until destination CI is verified.
+
 **Mission:** open-source roof measurement tools so contractors and homeowners can get accurate measurements from free public data
 and check whether a roofing quote is fair. Every number is traceable to its free data source and labelled; nothing is claimed as verified.
 
