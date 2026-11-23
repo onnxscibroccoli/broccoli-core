@@ -42,6 +42,42 @@ s=s.replace('roofmeasure/', '')
     'Re-run all Android APK/report/emulator CI tests on the new repo and verify '
     'APK identity, licensing and private test-data exclusions before claiming migration complete.\n\n'
     'Handoff: https://github.com/onnxscibroccoli/broccoli-core/issues/120\n', encoding='utf-8')
+# Make extracted documentation authoritative for the new repository, not the old branch.
+readme=root/'README.md'
+readme_text=readme.read_text(encoding='utf-8')
+marker='> **property-measure migration handoff (pending):**'
+assert marker in readme_text, 'source README migration banner missing'
+start=readme_text.index(marker)
+end=readme_text.index('\\n\\n',start)
+readme_text=(readme_text[:start] +
+    '> **Independent property-measure prototype:** This repository owns new RoofMeasure development. '
+    'Its source was migrated from Broccoli Core. Read MIGRATION_PROVENANCE.md, '
+    'HANDOFF.md and CODEVELOP.md before modifying code.' +
+    readme_text[end:])
+readme.write_text(readme_text,encoding='utf-8')
+codevelop=root/'CODEVELOP.md'
+rules=codevelop.read_text(encoding='utf-8')
+needle='- Work on branch `feat/roofmeasure-dev` only. No other branches, no PR merges, no force-push, no published releases without Ian.'
+assert needle in rules, 'co-developer branch rule differs; stop'
+rules=rules.replace(needle,
+    '- Work in onnxscibroccoli/property-measure on reviewed feature branches. '
+    'No force-push, PR merge or release without owner approval. '
+    'Broccoli Core feat/roofmeasure-dev is historic source, not the active feature branch.')
+codevelop.write_text(rules,encoding='utf-8')
+handoff=root/'HANDOFF.md'
+h=handoff.read_text(encoding='utf-8')
+needle_h='- Use GitHub Actions (free runners) for heavy work. Push to `feat/roofmeasure-dev` only; no merges to main or force-pushes without Ian.'
+assert needle_h in h, 'handoff branch rule differs; stop'
+h=h.replace(needle_h,
+    '- Use GitHub Actions for heavy work in onnxscibroccoli/property-measure. '
+    'Create reviewed feature branches; no merges to main or force-pushes without owner approval.')
+handoff.write_text(h, encoding='utf-8')
+migration=root/'REPO_MIGRATION.md'
+mt=migration.read_text(encoding='utf-8')
+assert '**Status: TARGET REPOSITORY CREATION PENDING.**' in mt
+migration.write_text(mt.replace('**Status: TARGET REPOSITORY CREATION PENDING.**',
+    '**Status: EXTRACTED INTO NEW REPOSITORY; DESTINATION CI AND DEVICE ACCEPTANCE PENDING.**'),
+    encoding='utf-8')
 for p in ('README.md','HANDOFF.md','CODEVELOP.md','CHANGELOG.md','LICENSE',
           'THIRD_PARTY.md','build.sh','www/index.html',
           'android/AndroidManifest.xml','tests/v0176_test.cjs',
