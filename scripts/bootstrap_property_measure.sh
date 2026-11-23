@@ -48,7 +48,7 @@ readme_text=readme.read_text(encoding='utf-8')
 marker='> **property-measure migration handoff (pending):**'
 assert marker in readme_text, 'source README migration banner missing'
 start=readme_text.index(marker)
-end=readme_text.index('\\n\\n',start)
+end=readme_text.index('\n\n',start)
 readme_text=(readme_text[:start] +
     '> **Independent property-measure prototype:** This repository owns new RoofMeasure development. '
     'Its source was migrated from Broccoli Core. Read MIGRATION_PROVENANCE.md, '
