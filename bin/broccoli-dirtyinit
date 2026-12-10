@@ -1,0 +1,9 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# broccoli-dirtyinit — thin launcher for DirtyInit transport
+# Mirrors bin/broccoli-rish structure.
+set -euo pipefail
+
+HERE="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+ROOT="$(CDPATH= cd -- "$HERE/.." && pwd)"
+
+exec /data/data/com.termux/files/usr/bin/bash "$ROOT/lib/dirtyinit_run.sh" "$@"
