@@ -90,5 +90,9 @@ def run_dirtyinit_probe(output_path: str = "/sdcard/OmniKali/broccoli/dirtyinit-
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
         Path(output_path).write_text(evidence)
     except OSError as exc:
-        return TransportResult(r.returncode, r.stdout, r.stderr + f"\nartifact write failed: {exc}")
+        return TransportResult(
+            returncode=1,
+            stdout=r.stdout,
+            stderr=(r.stderr or "") + f"\nartifact write failed: {exc}",
+        )
     return TransportResult(r.returncode, evidence, r.stderr)

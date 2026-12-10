@@ -35,12 +35,17 @@ if [[ -z "$DIRTYINIT_BIN" || ! -x "$DIRTYINIT_BIN" ]]; then
   exit 127
 fi
 
-# Hard identity check by default
+# Hard identity check by default (both output text AND exit status)
 if [[ "${DIRTYINIT_SKIP_IDENTITY:-0}" != "1" ]]; then
-  IDENTITY="$("$DIRTYINIT_BIN" id 2>/dev/null || true)"
+  IDENTITY="$("$DIRTYINIT_BIN" id 2>/dev/null)" && IDENTITY_RC=0 || IDENTITY_RC=$?
+  if [[ $IDENTITY_RC -ne 0 ]]; then
+    echo "DIRTYINIT_IDENTITY_FAILED: identity probe exited $IDENTITY_RC" >&2
+    printf '%s\n' "$IDENTITY" >&2
+    exit 1
+  fi
   if ! printf '%s' "$IDENTITY" | grep -q 'uid=0(root).*u:r:init:s0'; then
     echo "DIRTYINIT_IDENTITY_FAILED: expected uid=0(root) and u:r:init:s0" >&2
-    echo "$IDENTITY" >&2
+    printf '%s\n' "$IDENTITY" >&2
     exit 1
   fi
 fi
