@@ -28,3 +28,7 @@ Current baseline tool entries and July historical command lists are in [TOOLS.md
 6. Update README, tool registry, requirements and change evidence for each restored capability.
 
 No production deployment, historical branch merge, device mutation, credential publication or live privileged execution is authorized by this catalog. Main is unchanged by the catalog branch. Untracked/modified file contents, archived mirrors, unverified tools and historical release assets remain outstanding. A Git bundle preserves reachable ref history but is not a backup of untracked or dirty working tree bytes.
+
+## GitHub CI and artifact index
+
+Historical provenance workflow [run 49066067402](https://github.com/onnxscibroccoli/broccoli-core/actions/runs/49066067402) completed successfully on `f614423df64e234f1d4536c5eb2abec79ab72721`. This validates Git integrity and metadata generation only. The [Actions artifact index](HISTORICAL_ACTIONS_ARTIFACTS.json) records 118 artifact metadata entries from the two returned API pages. Payload download, hash verification, release assets and artifacts no longer listed remain outstanding.
