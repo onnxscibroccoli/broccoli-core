@@ -1,7 +1,7 @@
 name: Historical Git provenance
 on:
   push:
-    branches: ['audit/historical-artifact-catalog-20261212']
+    branches: [main, 'audit/historical-artifact-catalog-20261212']
     paths:
       - 'scripts/historical_catalog.py'
       - 'docs/HISTORICAL_REFS.json'

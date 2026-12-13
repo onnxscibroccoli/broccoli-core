@@ -46,3 +46,9 @@ Historical provenance workflow [run 49066067402](https://github.com/onnxscibrocc
 - Existing offline Python CI passed for both the initial PR revision (run 49066097011) and the Actions-index revision (run 49066162084). These do not certify live Android, build signing, deployment, or historical tool restoration.
 
 The 170 additional objects and ignored path index require classification and review before any remote publication. Do not overwrite or merge recovered refs into production merely to increase a count.
+
+## Fixed-snapshot Actions payload preservation
+
+RDC downloaded all **119 of 119** available Actions ZIP artifacts in the fixed snapshot (272,311,282 bytes). Every downloaded ZIP matched its API SHA-256 digest and passed ZIP CRC verification, without extraction or execution. The private receipts manifest SHA-256 is `4e1276ae9f628dc943a6e4c5ef047b5ba62c274b1b39a0d8a6bb177c6d02552f`; snapshot SHA-256 is `890610ffd8b81f6513068189061e671304c4a563aae50efae6205c7153b865ec`. The API returned zero releases and zero release assets at this check. The updated artifact metadata index binds the verified IDs; later CI runs can create new artifacts outside this snapshot.
+
+The enhanced provenance workflow [49066371211](https://github.com/onnxscibroccoli/broccoli-core/actions/runs/49066371211) and offline Python CI [49066374579](https://github.com/onnxscibroccoli/broccoli-core/actions/runs/49066374579) passed on `bc6b19827ac67128b79472c3ffda0c9b0a288463`. Downloaded catalog artifact 16656111515 contained 63 refs, 958 commits, 10,852 objects, 279,649 tree edges, **7,640 historical file path versions and 3,092 tool-candidate path versions**. These counts describe the fetched CI ref set, not the wider private reconciled archive. All 61 original branch tips were checked by the CI gate. No live tool execution or production deployment is certified.
