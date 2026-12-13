@@ -1321,5 +1321,15 @@
     "union_path_versions": 3101,
     "private_additional_versions": 9,
     "runtime_acceptance": "NOT_RUN"
+  },
+  "declared_tool_audit": {
+    "path": "docs/DECLARED_TOOLS_AUDIT.json",
+    "registry_path_versions": 44,
+    "unique_registry_blobs": 7,
+    "commands": 29,
+    "home_entrypoints": 31,
+    "home_missing_exact_git_basename": 17,
+    "baseline_bin_entries": 12,
+    "runtime_acceptance": "NOT_RUN"
   }
 }

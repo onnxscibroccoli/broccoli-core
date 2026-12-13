@@ -286,3 +286,7 @@ The provenance workflow emits `historical-paths.jsonl` for every distinct reacha
 [HISTORICAL_TOOL_PATHS.jsonl](HISTORICAL_TOOL_PATHS.jsonl) permanently records 3,092 path/version candidates across 2,407 distinct paths from verified CI artifact 16656111515, source `bc6b19827ac67128b79472c3ffda0c9b0a288463`. SHA-256 `4de0d757c2e3af494dd6853c5a4e5df9b4fa0b04162136d5013864de0f4be275`. It contains metadata from already accessible GitHub history, not recovered file payloads or execution instructions. Current availability and live acceptance require separate review. CI regenerates a fresh catalog on pushes to main and this audit branch.
 
 The [reconciliation receipt](HISTORICAL_RECONCILIATION_RECEIPT.json) accounts for all 2,407 distinct tool-candidate paths across the compared snapshots and nine privately preserved versions across five already-listed paths. Private payloads are not published; capability acceptance remains separate.
+
+## Declared tool reconciliation
+
+The [second-pass declared tool audit](DECLARED_TOOLS_AUDIT.md) separates historical command names, home-directory entry points and baseline bin files from generic file candidates. 17 declared entry points lack an exact historical basename match. The [machine-readable audit](DECLARED_TOOLS_AUDIT.json) retains those unresolved entries rather than silently omitting them.
