@@ -414,5 +414,33 @@
     ],
     "count": 14
   },
-  "command_vocabulary_union": 42
+  "command_vocabulary_union": 42,
+  "additional_source_cli_surfaces": [
+    {
+      "path": "bin/broccoli",
+      "implementation": "runtime/prod.py",
+      "commands": [
+        "status",
+        "ask",
+        "ping",
+        "login"
+      ],
+      "status": "source_declared_live_acceptance_not_established"
+    },
+    {
+      "path": "bin/watchme",
+      "implementation": "runtime/watchme/cli.py",
+      "commands": [
+        "help",
+        "start",
+        "step",
+        "stop",
+        "list",
+        "search",
+        "run",
+        "ingest-demo"
+      ],
+      "status": "source_declared_offline_library_live_replay_pending"
+    }
+  ]
 }

@@ -119,3 +119,5 @@ The source at `1b07fb070338f791d6cd4f46f7771b02f1eb2dcf` declares 14 commands in
 | `brocc log` | Recent operational log display. |
 | `brocc user-done` | Compatibility state transition. |
 | `brocc help` | CLI usage documentation. |
+
+Additional source-declared interfaces: `bin/broccoli` delegates to `runtime/prod.py` (status, ask, ping, login); `bin/watchme` delegates to `runtime/watchme/cli.py` (help, start, step, stop, list, search, run, ingest-demo). These are distinct namespaces from the 42-name brocc vocabulary and not added to that count.

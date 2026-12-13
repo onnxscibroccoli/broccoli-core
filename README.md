@@ -170,6 +170,21 @@ Historical experimental/maintenance commands are inventory-only, not supported p
 | `Agent/Broccoli/`, `BroccoliWorkspaceBackup/`, historical mirrors | Preserved engineering lineage; not canonical runtime |
 | `docs/`, `.omnikali/` | Architecture, evidence, tool registries and ecosystem ownership |
 
+## Quick start
+
+For an isolated, non-root development checkout, review [CONTRIBUTING.md](CONTRIBUTING.md), [requirements.txt](requirements.txt) and the current source. The offline regression suite is the supported verification starting point; it needs no provider token or connected phone. Do not run historical mirror scripts as installation commands.
+
+The current launchers expose distinct surfaces:
+
+| Surface | Source-declared interface |
+|---|---|
+| `bin/brocc` | General CLI, provider health, collection and diagnostic entry points |
+| `bin/broccoli` | Local production-provider CLI adapter: status, ask, ping, login |
+| `bin/watchme` | Demonstrated-task CLI: help, start, step, stop, list, search, run, ingest-demo |
+| `tools/android_action_cli.py` | Structured Android action boundary; no trusted mutation authorizer installed by default |
+
+Watch-Me-Do's recorded-task library and simulated replay have offline evidence; live UI replay remains a separate acceptance gate. See [Watch-Me-Do documentation](docs/WATCHME.md).
+
 ## Validation
 
 Clone the repository into an isolated development environment. Inspect the requirements and review the source before running tests. The maintained offline test command is:
