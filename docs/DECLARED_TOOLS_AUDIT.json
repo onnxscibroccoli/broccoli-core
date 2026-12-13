@@ -336,5 +336,83 @@
     "declared_home_without_git_basename": 17,
     "baseline_bin_entries": 12
   },
-  "runtime_acceptance": "NOT_RUN"
+  "runtime_acceptance": "NOT_RUN",
+  "current_cli_source": {
+    "commit": "1b07fb070338f791d6cd4f46f7771b02f1eb2dcf",
+    "path": "bin/brocc",
+    "commands": [
+      {
+        "name": "brocc login",
+        "definition": "Provider authorization entry point; supported entitlement required.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc status",
+        "definition": "Provider health status.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc ping",
+        "definition": "Provider round-trip check; requires authorized connection.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc ask",
+        "definition": "Provider request; requires authorized connection.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc grok status",
+        "definition": "Collection-only local evidence packet; no Grok request.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc probe",
+        "definition": "Android/UI inspection entry point.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc harvest",
+        "definition": "Conversation ingestion entry point; consent and privacy apply.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc read",
+        "definition": "Current thread reading entry point.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc smoke",
+        "definition": "Harvest smoke entry point.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc cycle",
+        "definition": "Explicitly disabled pending stable harvesting.",
+        "status": "disabled_in_source"
+      },
+      {
+        "name": "brocc report",
+        "definition": "Latest report display.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc log",
+        "definition": "Recent operational log display.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc user-done",
+        "definition": "Compatibility state transition.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc help",
+        "definition": "CLI usage documentation.",
+        "status": "source_declared_live_acceptance_not_established"
+      }
+    ],
+    "count": 14
+  },
+  "command_vocabulary_union": 42
 }

@@ -98,3 +98,24 @@ The experimental privileged research and maintenance entries are historical inve
 - Current support: requires reviewed implementation, permissions, tests and current acceptance.
 
 [Machine-readable registry](DECLARED_TOOLS_AUDIT.json) · [Historical path register](HISTORICAL_TOOL_PATHS.jsonl) · [Virtual display investigation](VIRTUAL_DISPLAY_LINEAGE.md)
+
+## Current CLI source audit
+
+The source at `1b07fb070338f791d6cd4f46f7771b02f1eb2dcf` declares 14 commands in `bin/brocc` help, including collection-only `grok status` and explicitly disabled `cycle`. Only `smoke` overlaps the 29 older declarations, giving 42 distinct command names across these two sources. This is a union of declared names, not a count of supported or functioning tools.
+
+| Command | Definition |
+|---|---|
+| `brocc login` | Provider authorization entry point; supported entitlement required. |
+| `brocc status` | Provider health status. |
+| `brocc ping` | Provider round-trip check; requires authorized connection. |
+| `brocc ask` | Provider request; requires authorized connection. |
+| `brocc grok status` | Collection-only local evidence packet; no Grok request. |
+| `brocc probe` | Android/UI inspection entry point. |
+| `brocc harvest` | Conversation ingestion entry point; consent and privacy apply. |
+| `brocc read` | Current thread reading entry point. |
+| `brocc smoke` | Harvest smoke entry point. |
+| `brocc cycle` | Explicitly disabled pending stable harvesting. |
+| `brocc report` | Latest report display. |
+| `brocc log` | Recent operational log display. |
+| `brocc user-done` | Compatibility state transition. |
+| `brocc help` | CLI usage documentation. |

@@ -106,6 +106,27 @@ A tool catalog must distinguish a command, a source file, an archived copy and a
 
 The second-pass declaration audit reconciles **44 registry path versions, seven distinct registry blobs, 29 historical brocc verbs, 31 home entry-point declarations and 12 baseline bin entries**. Seventeen declared home entry points have no exact historical Git basename match in that snapshot and remain explicit recovery targets.
 
+### Current source-declared CLI
+
+The current `bin/brocc` help declares 14 commands. These are separate from the historical tool registries; availability depends on provider, device and authorization state. The cycle command is explicitly disabled. Source declaration is not live acceptance.
+
+| CLI verb | Role |
+|---|---|
+| `brocc login` | Provider authorization entry point; supported entitlement required. |
+| `brocc status` | Provider health status. |
+| `brocc ping` | Provider round-trip check; requires authorized connection. |
+| `brocc ask` | Provider request; requires authorized connection. |
+| `brocc grok status` | Collection-only local evidence packet; no Grok request. |
+| `brocc probe` | Android/UI inspection entry point. |
+| `brocc harvest` | Conversation ingestion entry point; consent and privacy apply. |
+| `brocc read` | Current thread reading entry point. |
+| `brocc smoke` | Harvest smoke entry point. |
+| `brocc cycle` | Explicitly disabled pending stable harvesting. |
+| `brocc report` | Latest report display. |
+| `brocc log` | Recent operational log display. |
+| `brocc user-done` | Compatibility state transition. |
+| `brocc help` | CLI usage documentation. |
+
 ### Historical command vocabulary
 
 `brocc a11y-dump` · `brocc agent` · `brocc agent-context` · `brocc agent-loop-off` · `brocc agent-loop-on` · `brocc agent-loop-once` · `brocc clip-test` · `brocc codevelop` · `brocc codevelop-apply` · `brocc codevelop-sync` · `brocc google-ask` · `brocc google-smoke` · `brocc health-full` · `brocc launch-grok` · `brocc loop-gate` · `brocc loop-off` · `brocc loop-on` · `brocc loop-once` · `brocc mac-ingest` · `brocc pull-clip` · `brocc pull-report` · `brocc pull-rish` · `brocc pulse` · `brocc pulse-start` · `brocc pulse-stop` · `brocc repair` · `brocc smoke` · `brocc sync-storage` · `brocc tools-commit`

@@ -290,3 +290,5 @@ The [reconciliation receipt](HISTORICAL_RECONCILIATION_RECEIPT.json) accounts fo
 ## Declared tool reconciliation
 
 The [second-pass declared tool audit](DECLARED_TOOLS_AUDIT.md) separates historical command names, home-directory entry points and baseline bin files from generic file candidates. 17 declared entry points lack an exact historical basename match. The [machine-readable audit](DECLARED_TOOLS_AUDIT.json) retains those unresolved entries rather than silently omitting them.
+
+The [declaration audit](DECLARED_TOOLS_AUDIT.md) also distinguishes 14 commands declared in the current `bin/brocc` source from the 29 older registry commands; the union contains 42 distinct names, not 42 verified tools.
