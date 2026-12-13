@@ -218,3 +218,7 @@ Preserve source history, avoid broad cleanup, make narrow reproducible changes, 
 The [previous README snapshot](docs/README_PRE_FLAGSHIP_20261212.md) is retained verbatim for provenance.
 
 **Mission: reliable agentic automation for a truly accessible world.**
+
+## Runtime outcome integrity
+
+[Outcome contract](docs/RUNTIME_OUTCOME_CONTRACT.md): unknown requests, missing executors, unimplemented adapters and simulated notifications cannot report live completion. Failed steps stop dependent actions. Current offline acceptance does not certify Android operations, reminder scheduling, calendar integration or memory search.

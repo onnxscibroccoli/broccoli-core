@@ -217,22 +217,34 @@ class IntentSchemaEngine:
 
     def run(self, text: str, dry_run: bool = True) -> Dict[str, Any]:
         sch = self.resolve(text)
-        results = []
+        if not sch.steps:
+            return {"status": "unresolved", "schema": sch.key, "steps": []}
         if dry_run:
             return {"status": "dry", "schema": sch.key, "steps": [s.action for s in sch.steps]}
+        # Validate all executors before any step can change state.
+        missing = [s.action for s in sch.steps if s.action not in self._exec]
+        if missing:
+            return {"status": "blocked", "schema": sch.key, "steps": [],
+                    "missing_executors": missing}
+        results = []
+        failed = False
         for step in sch.steps:
-            fn = self._exec.get(step.action)
-            if fn is None:
-                results.append({"action": step.action, "ok": False, "error": "no executor"})
+            if failed:
+                results.append({"action": step.action, "ok": False, "skipped": True,
+                                "error": "preceding step failed"})
                 continue
             try:
-                ok = bool(fn(step))
+                value = self._exec[step.action](step)
+                # Preserve boolean executor contract; never coerce arbitrary
+                # objects (e.g. a nonempty failure dict) to success.
+                ok = value is True or (isinstance(value, dict) and
+                     value.get("ok") is True and not value.get("simulated") and
+                     not value.get("stub") and not value.get("dry_run"))
                 results.append({"action": step.action, "ok": ok})
             except Exception as exc:
-                results.append({"action": step.action, "ok": False, "error": str(exc)})
-        failed = [r for r in results if not r.get("ok")]
-        return {
-            "status": "done" if not failed else "partial",
-            "schema": sch.key,
-            "steps": results,
-        }
+                ok = False
+                results.append({"action": step.action, "ok": False,
+                                "error": type(exc).__name__})
+            failed = not ok
+        return {"status": "partial" if failed else "done",
+                "schema": sch.key, "steps": results}
