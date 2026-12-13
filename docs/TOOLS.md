@@ -276,3 +276,7 @@ Historical list above retained verbatim; home-directory paths are not confirmed 
 | `tools/write_sanitized_prompt.sh` | file | Present at baseline; execution unverified |
 
 [Machine-readable registry](TOOLS.json) · [Historical tool commit record](TOOLS_COMMIT.json) · [Branch identities](HISTORICAL_REFS.json)
+
+## Historical path coverage
+
+The provenance workflow emits `historical-paths.jsonl` for every distinct reachable file path/version and `tool-paths.jsonl` for tool candidates (directory, suffix or executable mode). This supplements the original command list and current direct `tools/` inventory, including paths deleted from the baseline. These are metadata inventories, not instructions to run historical tools or claims of current support. Local-only recovery objects remain in the private audit catalog pending review.

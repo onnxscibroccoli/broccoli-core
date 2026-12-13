@@ -37,6 +37,7 @@ def main():
         oid, kind, size = line.decode().split()
         objects.append({"oid":oid, "type":kind, "size":int(size)})
     object_count = rows("objects.jsonl", objects)
+    children = {}
     def tree_edges():
         for obj in objects:
             if obj["type"] != "tree":
@@ -46,9 +47,41 @@ def main():
                     continue
                 meta, name = entry.split(b"\t",1)
                 mode, kind, oid = meta.decode().split()
-                yield {"tree":obj["oid"], "mode":mode,"type":kind,"oid":oid,"name":name.decode("utf-8","surrogateescape")}
+                name = name.decode("utf-8", "surrogateescape")
+                children.setdefault(obj["oid"], []).append((mode, kind, oid, name))
+                yield {"tree":obj["oid"], "mode":mode,"type":kind,"oid":oid,"name":name}
     edge_count = rows("tree-edges.jsonl", tree_edges())
-    summary = {"schema":"broccoli-git-provenance-v1","refs":ref_count,"commits":commit_count,"objects":object_count,"tree_edges":edge_count,"scope":"reachable from local refs only; excludes untracked files, remote-only refs, submodule contents, LFS payloads and external artifacts","runtime_acceptance":"NOT_RUN"}
+    # Traverse every distinct commit root, retaining historical path aliases.
+    # Cache tree/prefix pairs rather than dropping identical trees at different paths.
+    def historical_paths():
+        visited = set()
+        emitted = set()
+        stack = [(r.decode().split()[1], "") for r in commits]
+        while stack:
+            tree, prefix = stack.pop()
+            if (tree, prefix) in visited:
+                continue
+            visited.add((tree, prefix))
+            for mode, kind, oid, name in children.get(tree, ()):
+                path = prefix + name
+                if kind == "tree":
+                    stack.append((oid, path + "/"))
+                    continue
+                key = (path, mode, kind, oid)
+                if key in emitted:
+                    continue
+                emitted.add(key)
+                parts = path.lower().split("/")
+                tool_candidate = (
+                    mode == "100755"
+                    or any(p in {"tools", "bin", "scripts"} for p in parts[:-1])
+                    or parts[-1].endswith((".sh", ".py", ".js", ".ts", ".ps1", ".bat", ".cmd", ".awk", ".pl", ".rb"))
+                )
+                yield {"path":path, "mode":mode, "type":kind, "oid":oid, "tool_candidate":tool_candidate}
+    path_count = rows("historical-paths.jsonl", historical_paths())
+    with (out / "historical-paths.jsonl").open(encoding="utf-8") as source:
+        tool_count = rows("tool-paths.jsonl", (r for r in (json.loads(line) for line in source) if r["tool_candidate"]))
+    summary = {"historical_paths":path_count,"tool_path_versions":tool_count,"schema":"broccoli-git-provenance-v1","refs":ref_count,"commits":commit_count,"objects":object_count,"tree_edges":edge_count,"scope":"reachable from local refs only; excludes untracked files, remote-only refs, submodule contents, LFS payloads and external artifacts","runtime_acceptance":"NOT_RUN"}
     (out / "summary.json").write_text(json.dumps(summary,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(summary,sort_keys=True))
 

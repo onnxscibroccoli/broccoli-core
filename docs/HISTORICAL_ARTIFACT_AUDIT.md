@@ -27,8 +27,22 @@ Current baseline tool entries and July historical command lists are in [TOOLS.md
 5. Publish source-bound build hashes and test receipts; only label capabilities production-ready after fresh acceptance.
 6. Update README, tool registry, requirements and change evidence for each restored capability.
 
-No production deployment, historical branch merge, device mutation, credential publication or live privileged execution is authorized by this catalog. Main is unchanged by the catalog branch. Untracked/modified file contents, archived mirrors, unverified tools and historical release assets remain outstanding. A Git bundle preserves reachable ref history but is not a backup of untracked or dirty working tree bytes.
+No production deployment, historical branch merge, device mutation, credential publication or live privileged execution is authorized by this catalog. Main is unchanged by the catalog branch. Unverified tools, ignored local file contents, remaining external archives and historical release assets remain outstanding. A Git bundle preserves reachable ref history but is not a backup of untracked or dirty working tree bytes.
 
 ## GitHub CI and artifact index
 
 Historical provenance workflow [run 49066067402](https://github.com/onnxscibroccoli/broccoli-core/actions/runs/49066067402) completed successfully on `f614423df64e234f1d4536c5eb2abec79ab72721`. This validates Git integrity and metadata generation only. The [Actions artifact index](HISTORICAL_ACTIONS_ARTIFACTS.json) records 118 artifact metadata entries from the two returned API pages. Payload download, hash verification, release assets and artifacts no longer listed remain outstanding.
+
+## RDC reconciliation receipt
+
+- Both December 7 SD-card mirrors: 880 commits and 10,154 reachable objects each. Each contained 61 objects missing from the original live checkout's reachable set.
+- A new isolated bare repository reconciled both SD mirrors, all original device refs, and 62 current GitHub heads/tags without changing the original checkout or remote main.
+- Reconciled result: 718 refs, 1,007 commits, 11,011 reachable objects; full Git fsck and all-ref bundle verification passed.
+- All 10,841 objects reachable from the fetched GitHub heads/tags were present in the combined repository. 170 additional local/archive objects are not reachable from that GitHub snapshot: 50 commits, 92 trees and 28 blobs. These are preserved and cataloged privately; no claim that they are absent from every GitHub hidden ref.
+- Private additional-object manifest SHA-256: `1dbb3c96bbf5c6027cee93408b82f1c98f2b69ad813a39ba8ecfa9f58c910c3c`.
+- Original object store (including two dangling objects reported by fsck) preserved in a 124 MiB tar; SHA-256 verification passed. The 66 MiB reconciled bundle is verified separately.
+- The tracked dirty diff (22,669 bytes) and all 28 nonignored untracked files (4,477,321 bytes of regular files, archive member count verified) were backed up privately. 696 ignored paths were separately indexed, not copied wholesale.
+- RDC provenance generator completed for the original live checkout: 435 refs, 998 commits, 10,930 objects, 284,286 tree edges. The revised generator additionally resolves unique historical path versions and marks tool candidates using filename/directory/mode metadata; candidate status is not an execution approval.
+- Existing offline Python CI passed for both the initial PR revision (run 49066097011) and the Actions-index revision (run 49066162084). These do not certify live Android, build signing, deployment, or historical tool restoration.
+
+The 170 additional objects and ignored path index require classification and review before any remote publication. Do not overwrite or merge recovered refs into production merely to increase a count.
