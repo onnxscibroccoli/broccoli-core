@@ -1305,5 +1305,14 @@
       "sha": "97921f6bce1b60eb004f9e1248a193e072bcd5ce",
       "status": "present_at_baseline_not_runtime_verified"
     }
-  ]
+  ],
+  "historical_path_register": {
+    "path": "docs/HISTORICAL_TOOL_PATHS.jsonl",
+    "source_commit": "bc6b19827ac67128b79472c3ffda0c9b0a288463",
+    "source_artifact_id": 16656111515,
+    "path_versions": 3092,
+    "distinct_paths": 2407,
+    "sha256": "4de0d757c2e3af494dd6853c5a4e5df9b4fa0b04162136d5013864de0f4be275",
+    "runtime_acceptance": "NOT_RUN"
+  }
 }

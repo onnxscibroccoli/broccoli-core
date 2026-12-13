@@ -2,10 +2,6 @@ name: Historical Git provenance
 on:
   push:
     branches: [main, 'audit/historical-artifact-catalog-20261212']
-    paths:
-      - 'scripts/historical_catalog.py'
-      - 'docs/HISTORICAL_REFS.json'
-      - '.github/workflows/historical-provenance.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +14,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Test provenance behavior against synthetic Git history
+        run: python3 -m unittest discover -s tests -p test_historical_catalog.py -v
       - name: Check Git integrity
         run: git fsck --full --no-reflogs
       - name: Generate metadata-only catalog

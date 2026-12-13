@@ -280,3 +280,7 @@ Historical list above retained verbatim; home-directory paths are not confirmed 
 ## Historical path coverage
 
 The provenance workflow emits `historical-paths.jsonl` for every distinct reachable file path/version and `tool-paths.jsonl` for tool candidates (directory, suffix or executable mode). This supplements the original command list and current direct `tools/` inventory, including paths deleted from the baseline. These are metadata inventories, not instructions to run historical tools or claims of current support. Local-only recovery objects remain in the private audit catalog pending review.
+
+## Versioned historical tool-path register
+
+[HISTORICAL_TOOL_PATHS.jsonl](HISTORICAL_TOOL_PATHS.jsonl) permanently records 3,092 path/version candidates across 2,407 distinct paths from verified CI artifact 16656111515, source `bc6b19827ac67128b79472c3ffda0c9b0a288463`. SHA-256 `4de0d757c2e3af494dd6853c5a4e5df9b4fa0b04162136d5013864de0f4be275`. It contains metadata from already accessible GitHub history, not recovered file payloads or execution instructions. Current availability and live acceptance require separate review. CI regenerates a fresh catalog on pushes to main and this audit branch.
