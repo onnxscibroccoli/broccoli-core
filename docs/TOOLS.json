@@ -23,5 +23,1287 @@
     "repair",
     "smoke",
     "sync-storage"
+  ],
+  "baseline_commit": "7d113c2ec733e38383657b756a8cc6b2f7043b2f",
+  "inventory_scope": "direct tools/ entries at baseline; historical command lists retained; all-ref metadata generated separately",
+  "historical_tool_commit": {
+    "schema": "broccoli-tools-commit-v1",
+    "committed_ts": "2026-07-10 02:39:37",
+    "verified_clip": "CLIP_V2_023838",
+    "persistent_loop": true,
+    "mode": "codev",
+    "brocc_verbs": [
+      "agent",
+      "agent-loop-on",
+      "agent-loop-off",
+      "agent-loop-once",
+      "codevelop",
+      "codevelop-sync",
+      "codevelop-apply",
+      "clip-test",
+      "loop-gate",
+      "tools-commit"
+    ],
+    "entrypoints": {
+      "clip": "~/broccoli_clipboard.py",
+      "agent_loop": "~/broccoli_agent_loop.py",
+      "gate": "~/broccoli_loop_gate.py"
+    }
+  },
+  "baseline_tools": [
+    {
+      "path": "tools/__init__.py",
+      "type": "file",
+      "sha": "c657adb1fb931ddd86380e6cc976914b75b362a5",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/a11y_probe_rish.sh",
+      "type": "file",
+      "sha": "abc9db85c5fa417b59e4d8b0817b14b5b17fb052",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/a11y_round_fallback.sh",
+      "type": "file",
+      "sha": "ab39cdbec67ab27b6db3e5a7850e3981be6d39f8",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/a11y_round_once.sh",
+      "type": "file",
+      "sha": "b8ffcb5a1815a4df105bef0ec9bf17e37e0d0f52",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/a11y_send_round.sh",
+      "type": "file",
+      "sha": "2ed0a4fbb6b4c8c21974965d5f6813ad5e4a55ac",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/accessibility_governor.sh",
+      "type": "file",
+      "sha": "fe16ee6dae07cfde29aaac18e1b202652dc913ce",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/actions.py",
+      "type": "file",
+      "sha": "1e78066848e788df900db77dab8349a2929a43b4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/adaptive_planner.sh",
+      "type": "file",
+      "sha": "27939d0c107062c595b6cbcb0dacf8d5b998d144",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/adb_send_probe.sh",
+      "type": "file",
+      "sha": "4f52762c215f8c6889a81db29cc9d57c917511a9",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_apply_reply.sh",
+      "type": "file",
+      "sha": "832f0c037b0afdca46030d98c877104632712c73",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_consume_iteration.sh",
+      "type": "file",
+      "sha": "d9b439be997e4071aed96e3cfeeaa753c7ae078b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_daemon.sh",
+      "type": "file",
+      "sha": "513f39025c80b073fffacf72d56710aa09a48107",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_ensure_running.sh",
+      "type": "file",
+      "sha": "440de8dcfdc90c8fd9f580fdbd787776fe23ab44",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_git_vault.sh",
+      "type": "file",
+      "sha": "68bfd0b89f92223d1a6fcc741d87dfd5c0ba263a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_handler.sh",
+      "type": "file",
+      "sha": "c1bd7d37b5e7757391815b09f6c552ffa1a69fb3",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_health.sh",
+      "type": "file",
+      "sha": "b2e95efa77b510c7c46546141541e2387de079d2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_loop.sh",
+      "type": "file",
+      "sha": "758ddc2838ae00c8d719c189fcb97c337a9e240a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_research_private.sh",
+      "type": "file",
+      "sha": "ae03e67e8513e8603e299f5dc131f46177d58940",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_should_wire.sh",
+      "type": "file",
+      "sha": "8b0bbde6d2778d050a3c5491639944ae3077ddf2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_tick.sh",
+      "type": "file",
+      "sha": "71e9d169d67450e645a208fa8e4e1757ee23499e",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_turn_grok_feed.sh",
+      "type": "file",
+      "sha": "022dc08c0e5a7b52af82782417083a4415010e31",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_watch_grok_chat.sh",
+      "type": "file",
+      "sha": "353a84654157cced7b25870e83304140cbdd179e",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_wire_rish.sh",
+      "type": "file",
+      "sha": "2ae8fe7034fa4d1fb1f6b2d03c7fe26e7523b43a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agent_wrap.sh",
+      "type": "file",
+      "sha": "e2b04b878a974d7f9784460b1aa52c1bf7ebd32b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/agentic_run_once.py",
+      "type": "file",
+      "sha": "13a92a21f5a40e2af5aafa82efdb7ac5597d7109",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/aim_ui_dump.sh",
+      "type": "file",
+      "sha": "9e81d4c10cedd4912b1be3a1e9dcf290f932f2c6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/android_action_cli.py",
+      "type": "file",
+      "sha": "397526341b651e9923d732d8894f6cc6515d372c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/android_action_policy.py",
+      "type": "file",
+      "sha": "ff08bcd5e08083564c904277d2d205f4d25207d2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/android_transport.py",
+      "type": "file",
+      "sha": "ee2de0bdd6e6b0394f511582314f941900f358a4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/apk_inspector.py",
+      "type": "file",
+      "sha": "7a8e7ed3cf915c2bb5f01e1df058100955d88546",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/apply_inbox_patch.sh",
+      "type": "file",
+      "sha": "9000dd971dc62fd60037d98a62bf42f0427a50dc",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/autonomy_supervised.sh",
+      "type": "file",
+      "sha": "c4b96f3687397c2d674346fd17731b14ad302b97",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/b_cli.sh",
+      "type": "file",
+      "sha": "fb2cf1992566d04150d1ff9e2bd8076e888e6d9a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/bin_research.py",
+      "type": "file",
+      "sha": "1807b8ab473d3d3a263826f4dad27320c2e5262c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/bootstrap_git_hygiene.sh",
+      "type": "file",
+      "sha": "954ca8574a2ef714f8e9a046f4f2a30744268207",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/brocc_loop.sh",
+      "type": "file",
+      "sha": "745e7922b9d010be2196302aeac51c31cde8123a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli-daemon.sh",
+      "type": "file",
+      "sha": "62ddb1d8303bdca6d8d5f2d69f9a240545e12386",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_agent.py",
+      "type": "file",
+      "sha": "d526b79376d23a45fe167af471ca48c9876ed08c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_agentic_loop.py",
+      "type": "file",
+      "sha": "fa7b3ae3c4200b5772a98db4839d669371a9846f",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_agentic_selftest.py",
+      "type": "file",
+      "sha": "5fed9b56d2d74ae580cecac29a10e90ec797768d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_always_on.sh",
+      "type": "file",
+      "sha": "e8ce25bf7cbc923a4d4de850b4f247621a848b6a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_always_on_loop.sh",
+      "type": "file",
+      "sha": "cb94731a92385723fac072f2ee84c6aeb0fd5090",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_always_on_stop.sh",
+      "type": "file",
+      "sha": "5fec59977b4402bc81a905b77ef9ab8144326519",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_brain.py",
+      "type": "file",
+      "sha": "26886c3c843ea700a970d19d0bc72448ec72e073",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_conv_archive.py",
+      "type": "file",
+      "sha": "19575ec99fdaf834e0093af9f07d6ce827248a47",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_drive_sync_daemon.sh",
+      "type": "file",
+      "sha": "d21bbc4aaca651408c48f8d8e7a884af6efc78f4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_entry.sh",
+      "type": "file",
+      "sha": "59454c622624a7b7d06c6192d466f528f6bbd485",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_full_ready.sh",
+      "type": "file",
+      "sha": "675486aa60694558c947b3cd9508c03b7dcb1851",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_heal_daemon.sh",
+      "type": "file",
+      "sha": "00522524ee4dd99ef6f5c0e6feb713aefef79142",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_heal_supervisor.sh",
+      "type": "file",
+      "sha": "e8102b82acd1ec7274c2dce077f3005afd5334ab",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_infinite_dev_loop.py",
+      "type": "file",
+      "sha": "57bbfeaae43053ce5a67c8011674db933fce3497",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_offload_mem.sh",
+      "type": "file",
+      "sha": "efcbafc823528c7e3bdd50bb0f2c50229c95cc81",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_package_probe.sh",
+      "type": "file",
+      "sha": "2751238ade51ffb1d51df857d7c2d138f0340cf2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_rish_wire.sh",
+      "type": "file",
+      "sha": "998d9c6d26b42a5f30ec802aa8c73cdf8a1c3bda",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_storage_healer.sh",
+      "type": "file",
+      "sha": "fe5a797d5406f2b381bcdd83910760035c9db9cd",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_supervisor.sh",
+      "type": "file",
+      "sha": "bd4bd1f8c0acdfdc7179371240b2cdbe5aa6e717",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_supervisor_loop.sh",
+      "type": "file",
+      "sha": "0618c50c7d0f7f053300000b14333c019484bde6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/broccoli_worker.sh",
+      "type": "file",
+      "sha": "794745e0d63c07645fbeb272b7ae0e8fec5d34f2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/build_code_index.sh",
+      "type": "file",
+      "sha": "3e3b02502772a384bcb334905e16cfa7a149f7db",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/build_dependency_report.py",
+      "type": "file",
+      "sha": "72b86613761247daa77c38b3b8b20ea0db8e3acc",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/build_dependency_report_v2.py",
+      "type": "file",
+      "sha": "cd3a7758c56f8719ba0854b795a20bf14135f543",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/build_grok_feed.sh",
+      "type": "file",
+      "sha": "84f85cc52f34a44fb9b8236e2d46f7fcba404ac9",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/build_production_dependency_map.py",
+      "type": "file",
+      "sha": "bb0828d192b396166df71684f327637b61510105",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/build_repair_wire_prompt.sh",
+      "type": "file",
+      "sha": "852f8ec4141b0e2dce141da5d1f780cb8cb97231",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/canonical_runtime_analyzer.py",
+      "type": "file",
+      "sha": "168e21a30c8039584fc50316b25a213526701256",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/chat_assist_once.sh",
+      "type": "file",
+      "sha": "f785508b69c5f826ff8ac78e68e504b4bc6353a5",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/chat_focus_first.sh",
+      "type": "file",
+      "sha": "2e5178249713c4a30532ef29b8f1426e26a52e87",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/chat_focus_rish.py",
+      "type": "file",
+      "sha": "5f2c525df0dfaf36ccce59869ff4a66f9bde3602",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/code_roots.txt",
+      "type": "file",
+      "sha": "d211367492f716a75838f5f6c8d1c29709e6d9be",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/codev_loop.sh",
+      "type": "file",
+      "sha": "4d13b49bb993cb77720f082786934302d98ad138",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/codevel_boot.sh",
+      "type": "file",
+      "sha": "564f8c850b180017b60baa91765ea8232b27ebba",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/codevel_wire.sh",
+      "type": "file",
+      "sha": "5824a5a639e9ee5b0c281a013d919fb2838c0e41",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/codevel_wire_fast.sh",
+      "type": "file",
+      "sha": "370b68a735f8552f5d576c8fbe26d59c63d6dc39",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/collab_rish_loop.sh",
+      "type": "file",
+      "sha": "62ddb1d8303bdca6d8d5f2d69f9a240545e12386",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/conflict_analyzer.py",
+      "type": "file",
+      "sha": "a7e1973eb9e12ae69576024dc128c846ca9ead60",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/consume_response.sh",
+      "type": "file",
+      "sha": "92b3a71d51e5525a20e89fe3cbb52a336f40a84d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/coordinator_run.sh",
+      "type": "file",
+      "sha": "f88f9f47329efeaef1d454bd4e8563b2612007e6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/create_canonical_manifest.py",
+      "type": "file",
+      "sha": "07389b067f668c5dc3546d01ffcca0645b19d8e2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/create_quarantine_manifest.py",
+      "type": "file",
+      "sha": "c845627291c1a121c7fc67b1d95485eac62b11a9",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/create_quarantine_structure.py",
+      "type": "file",
+      "sha": "6f1756d2b1d5bdb51c2444fb1ed25b13d79c9dee",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/debug_send_dump.sh",
+      "type": "file",
+      "sha": "a63cff969bf7aa70132b8e8a16255fccf4781364",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/deliver_to_mac.sh",
+      "type": "file",
+      "sha": "c2b6b5289dcd5be0b962e53559541c18e69160c5",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/dependency_analyzer.py",
+      "type": "file",
+      "sha": "630528b967027a2db35aaa01a973f75f1f62efcd",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/detect_interject.sh",
+      "type": "file",
+      "sha": "45e4fb372e78c164febd66d0699c7ed9061e8cfc",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/dev_round.sh",
+      "type": "file",
+      "sha": "3ac1931100f99c836725ab27143eaf99df51dd13",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/device_innovate_smoke.py",
+      "type": "file",
+      "sha": "94e34836b91dda0edf5da8cfe31a590cb037f8a4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/dirtyinit_transport.py",
+      "type": "file",
+      "sha": "9adeccafbbbc539aec13e533b22010c33c4388c4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/discover_directories.sh",
+      "type": "file",
+      "sha": "c6c268c05a12d19cf210f5cd919990079645204b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/dismiss_tos_grok.sh",
+      "type": "file",
+      "sha": "80cc023c8ce6575a7cdcdd3f933958df52fa862a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/drive_sync.py",
+      "type": "file",
+      "sha": "7cc15fa2af8182510f47b79cc8445cfad6ffb9f6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/drive_sync_governor.sh",
+      "type": "file",
+      "sha": "3b82fed81b5240751c8df629c38d3e095867e9ed",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/drive_sync_heartbeat.sh",
+      "type": "file",
+      "sha": "f49279cfb54567b48021fc80922eb253f2e61f91",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/drive_upload_mem.py",
+      "type": "file",
+      "sha": "1c0d219caa04db9436d2feeffa71234c50f42fb3",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/dump_send_row.sh",
+      "type": "file",
+      "sha": "60f01691c4c2b51c48939a97d5a2c326b94d0195",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/end_to_end_smoke.sh",
+      "type": "file",
+      "sha": "f0d5fbde5f6ba635c432809ba1f25cbd74d81134",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/extract_chat_from_xml.py",
+      "type": "file",
+      "sha": "44c6540fe2bb717fcb47f05a04dc7c459cc06a3b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/extract_grok_code.py",
+      "type": "file",
+      "sha": "ac59b03558a8b716f7db9a451cd145306fdb8215",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/find_send_tap.py",
+      "type": "file",
+      "sha": "0a3ea35daa3140d3aacfb0b071b1bf72c9d6030e",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/find_tasks.sh",
+      "type": "file",
+      "sha": "73bfb16195368fb984a7a44f86a08fb8e886e89c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/gap_analyze.py",
+      "type": "file",
+      "sha": "0fd6d1b0592be6295488b30944bc3d1c88b47115",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/gap_enqueue_chat.sh",
+      "type": "file",
+      "sha": "76ad068f25d23438cfd2b5a19ba2b1bbd8de3eb5",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/gap_watch.sh",
+      "type": "file",
+      "sha": "108d39f626a239ca83e9763f8f4657793c42b6b0",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/gemini_device_snapshot.sh",
+      "type": "file",
+      "sha": "4ed4dcc3976c1c7d07c0b13fd1b024931d1e21aa",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/go_install.sh",
+      "type": "file",
+      "sha": "e1439f23217cc57a725d2f391effdd1d532707df",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/google_secondary_test.py",
+      "type": "file",
+      "sha": "7e2e17ca5bc0bcd5fac701f5be5724a5fbf06bdf",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/governor_supervisor.sh",
+      "type": "file",
+      "sha": "0608542dab1773924ef6a170dae77bcc3b82de45",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/grok_foreground_then.sh",
+      "type": "file",
+      "sha": "349f15c99bc3ae9d43dea91787a3a9b9abf9abe3",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/grok_pull_to_agent.sh",
+      "type": "file",
+      "sha": "0e4f72b63a3b747e47cebcd986485d6196ebb404",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/grok_smoke_validate.py",
+      "type": "file",
+      "sha": "6e63b46a028f72ba4de9a5c9d59a2f83057b4aa8",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/heal_cycle.sh",
+      "type": "file",
+      "sha": "9edb83bb9831e0f3f1a2410ac5f926bb2c7a314c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/heal_daemon.sh",
+      "type": "file",
+      "sha": "00522524ee4dd99ef6f5c0e6feb713aefef79142",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/heal_debug_all.py",
+      "type": "file",
+      "sha": "6d8c5a6cff592478c9537abbc787920e5d29479d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/heal_debug_all.sh",
+      "type": "file",
+      "sha": "61d4dfeb4f867a50c16e68a7e559aa1345b3de8b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/heal_research.sh",
+      "type": "file",
+      "sha": "90d99c448dc1e3cca0e3ded10e154c6b21d1eb8e",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/heal_supervisor.sh",
+      "type": "file",
+      "sha": "d51699ab279a4fb81fa31d072d1c4e1c46eda67e",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/heal_wire_fallback.sh",
+      "type": "file",
+      "sha": "20d9df6c8b9d20f0e9d00046431884c09101b174",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/inbox_to_queue.sh",
+      "type": "file",
+      "sha": "76fbfeea100feb4d564a76b805ccb17f98d40dd0",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/install_a11y_apk.sh",
+      "type": "file",
+      "sha": "0f139975d657ea75a84e22c9fc5babd7b4c43129",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/inventory_md_tasks.py",
+      "type": "file",
+      "sha": "3852a96beff334b0bcaabf872e226653f36dde98",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/inventory_md_tasks.sh",
+      "type": "file",
+      "sha": "c1f18e58855aaa3659e1a82ae2c221f2daa3fd43",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/investigate_system.py",
+      "type": "file",
+      "sha": "4ed3314571fc132bb6f0956730d7c2738852a393",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/investigate_system.sh",
+      "type": "file",
+      "sha": "e86219e79d890b80bc6f2e471b7c466ef93cae9b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/knowledge_governor.sh",
+      "type": "file",
+      "sha": "0a7145d4a8f124b5307b13b3a991a600bdd5523f",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/knowledge_graph.sh",
+      "type": "file",
+      "sha": "7049650d4189c88ddc930621b25c405cf1eb82ed",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/loop_ok_path.sh",
+      "type": "file",
+      "sha": "36c02a57a4f28b744cfd034f8970ca1b63cb1d80",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/media_housekeeping.sh",
+      "type": "file",
+      "sha": "3e03535431fff573f3f7a1b538b3b66861e6682a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/metrics_dashboard.sh",
+      "type": "file",
+      "sha": "aac5b8d08d2d09ea541be77af3787d26d62b4ec7",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/metrics_governor.sh",
+      "type": "file",
+      "sha": "12d5e48e47527ba65988b46464ff1dad05650b89",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/notif_probe.sh",
+      "type": "file",
+      "sha": "12dd4523d846aa6525962dd087e6bf22134fa272",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/notify_from_dump.sh",
+      "type": "file",
+      "sha": "40ed1ea57664b082750bfb98057256df4d7e28fb",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/notify_persistent_agent.sh",
+      "type": "file",
+      "sha": "3e49d2201382cf1de23212b25e0951266e1d506c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/notify_status.sh",
+      "type": "file",
+      "sha": "f758c4378cf593aaf142c250869f7a30e061b444",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/notify_toast.sh",
+      "type": "file",
+      "sha": "779587d33011094dfcdc28d97dcc861787fc9354",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/notify_watch.sh",
+      "type": "file",
+      "sha": "acdf1f82f3794a38f576d56c8979892a8ea4d2ec",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/one_round_adb.sh",
+      "type": "file",
+      "sha": "f2165f982235d5d916987c2141306cdaa42eee97",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/open_a11y_settings.sh",
+      "type": "file",
+      "sha": "e34a2fa2c5c67825e37901856f504211b43f16ed",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/open_codevel.sh",
+      "type": "file",
+      "sha": "caa8e9d0f12bc97c5a4f8e06f790ce14ec577931",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/parse_grok_ui.py",
+      "type": "file",
+      "sha": "ef9e17ebd6a13f8818547f4ca2653dc9d2be5f9c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/phrase_grok_dump.py",
+      "type": "file",
+      "sha": "468236b71296d06f25527ef53870f7af9832d2f2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/poll_loop.sh",
+      "type": "file",
+      "sha": "f72405b4cc8a99f1906515d9a0f9e33a360b30f4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/prepare_mac_bundle.sh",
+      "type": "file",
+      "sha": "a101ed9b33a526f51a4d13f82259b93078886a8a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/prepare_mac_bundle_redacted.sh",
+      "type": "file",
+      "sha": "bb02f9fc7566b2990c23bf2086e2555922920d7d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/production_governor.sh",
+      "type": "file",
+      "sha": "be51c32b44191dcce743c8649c9646bb654bc517",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/pull_mac_output.sh",
+      "type": "file",
+      "sha": "42937e57271838d0dc713fe440b9746bda352ff6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/pull_spec_gemini.sh",
+      "type": "file",
+      "sha": "8df1744d8331f4b17a717e95b4adecaede91dee1",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/pull_wire_from_dump.py",
+      "type": "file",
+      "sha": "e3ce8c264808d7154229bf82ee7425ab832959a1",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/push_chat_lines_to_inbox.sh",
+      "type": "file",
+      "sha": "866a84c937e6421f15b248e0944efa3a08b42e3f",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/rdc_termux_anchor.sh",
+      "type": "file",
+      "sha": "fe629d705584832e448a8231fbd0f8001c8997c7",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/read_mission.sh",
+      "type": "file",
+      "sha": "7c91b47b8a7459b5bc515c93c851008841d393a9",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/recovery_manager.sh",
+      "type": "file",
+      "sha": "8795a68c95a0ac714b88bee1a3f9fc9a6c31098d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/recv_copy.sh",
+      "type": "file",
+      "sha": "7ac2460fe715d5402cbd712675420ff96f881c35",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/redact.sh",
+      "type": "file",
+      "sha": "4b4301c5b14e81a735ad734dadd03be7c16fe91d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/reinit_agent.sh",
+      "type": "file",
+      "sha": "2f5bcba7ee8a6a2bd7ae4c3f8447caf8f89e42ac",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/reply_to_next_action.py",
+      "type": "file",
+      "sha": "2bfe5817b3b59c484b7f698286729e566e38eb43",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/repo_consumer.sh",
+      "type": "file",
+      "sha": "fcb4ffe624f3c9643172281ba53dd0997d4309a4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/repo_dispatch.sh",
+      "type": "file",
+      "sha": "4097eefb9095a1e7231fdcea43478bb98e549bc1",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/repo_emit.sh",
+      "type": "file",
+      "sha": "e604608f9b8d5ebb552725f129f4738f785e4c04",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/repo_governor.sh",
+      "type": "file",
+      "sha": "0bf5547fa1fb2f6812a7745303f8a95a28405e5f",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/repo_policy.sh",
+      "type": "file",
+      "sha": "e2181208a859e9001353ecc3140b5935f7212567",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/report_to_queue.sh",
+      "type": "file",
+      "sha": "1f2f337622d1b127ff004727c8224ba46cd3a163",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/repository_census.py",
+      "type": "file",
+      "sha": "687bea12d517fb907bbc91d068a9f76d10deeb45",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/repository_health.sh",
+      "type": "file",
+      "sha": "70b7fbd9a1abf1015fc21de66e18285fdedbcb0d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/rish_grok_once.sh",
+      "type": "file",
+      "sha": "d0fe274e94329cb80d8ce0eb0b8dd6d001f05ba1",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/rish_grok_round.sh",
+      "type": "file",
+      "sha": "4a193af09dc53186536a2a339a656c118315cf84",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/rish_transport_probe.py",
+      "type": "file",
+      "sha": "eb25b6691a7d6f706816ec42502f8335e8599fa7",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/rotate_processed_events.sh",
+      "type": "file",
+      "sha": "9cd6a72e80e13a080baecbc7bdedf787470c5a84",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/run_doc.sh",
+      "type": "file",
+      "sha": "e8ac5ed0dcfe6f966fdf5709cdf789b847c8f19f",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/run_grok_smoke.sh",
+      "type": "file",
+      "sha": "1fa8d9011bce7396b18f3790b46c5a652dfca46c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/run_infinite.sh",
+      "type": "file",
+      "sha": "b2d54dc38f4a907d1497a73aabe05cfc408f8d1a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/run_version_walk.sh",
+      "type": "file",
+      "sha": "cec0d8fe0bf861d52a7ea1a10c4a7461017ee340",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/runtime_health_governor.sh",
+      "type": "file",
+      "sha": "98ed30df082790b41e6c99ff20a213606ed3016b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/runtime_path_analyzer.py",
+      "type": "file",
+      "sha": "6d2946886846b30f99d87ecb5f0f3aaa0383b3f2",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/safe_wire_message.sh",
+      "type": "file",
+      "sha": "a20dd6f9c0fb4ee2e61e03783918afdfd7aeb6c8",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/scheduler_governor.sh",
+      "type": "file",
+      "sha": "952fc0ebedb5179a36a527c876d31035bce7d1e7",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/search_notif_codebase.py",
+      "type": "file",
+      "sha": "67c68ec0a8a59e8eab3ff5ed848ca62d25e880bf",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/send_now.sh",
+      "type": "file",
+      "sha": "ad24bc4705db7c19680ed0292bef542c823dcdf3",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/setup_vault_interactive.sh",
+      "type": "file",
+      "sha": "e50cc2627d093122e6c552c76a6289d4cedfa390",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/setup_wizard.sh",
+      "type": "file",
+      "sha": "921b9ba7f102f6da8a51b7d55a3c8b6a28ae7bbc",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/show_queue.sh",
+      "type": "file",
+      "sha": "979b4bf236866f6b77718900c6dbb883a6ec0bfe",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/smoke_boot.sh",
+      "type": "file",
+      "sha": "272058c920c612b6f9decba6e4d976690f30b60c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/start_agentic_now.sh",
+      "type": "file",
+      "sha": "ee84976087cf07e0bb4ebc9468b158ebfaebc905",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/start_dev_task.sh",
+      "type": "file",
+      "sha": "3fa760d666b628f87310c01e6cbf42eb655fc906",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/start_infinite_loop.sh",
+      "type": "file",
+      "sha": "a1ef6a0e6499ff951caa73e8fae582e10b21995a",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/stop_all_automation.sh",
+      "type": "file",
+      "sha": "b085f5fbd1492f05fcacb4918684a03dc955cd42",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/sync_history",
+      "type": "dir",
+      "sha": "6997dc9b714300d2d173da8228f8de954a9ed761",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/system_bootstrap.sh",
+      "type": "file",
+      "sha": "9c08cf4a738a6d1272750bf2d1248d95a0581a9c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/termux_disk_clean.sh",
+      "type": "file",
+      "sha": "3e6fba9adc905983be58ccb5b7b548ace2df6d64",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/termux_disk_investigate.sh",
+      "type": "file",
+      "sha": "f6d3b146d836a708714c62cec715c5a71fd37104",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/termux_run_command.py",
+      "type": "file",
+      "sha": "ae24d8a953218b54c981d26e185fd237ca70ecd6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/toast_user.sh",
+      "type": "file",
+      "sha": "9f54a902d0b5a1e8d802baa4d32b7e93c51410d6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/ui_dump_chat.py",
+      "type": "file",
+      "sha": "29828af06bef3a6597149e3b6c2ed5859a87cbe6",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/ui_dump_loop.py",
+      "type": "file",
+      "sha": "0c25a12a2b68a390a80fdeabaed430b86dfe983d",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/ui_probe_send.sh",
+      "type": "file",
+      "sha": "a628e54ab5ca8a77336de3d2c5b8a777d7d1ddde",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/ui_snapshot_save.sh",
+      "type": "file",
+      "sha": "62663132af2caf5c94f5d393d5985dfe906bdce4",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/ui_state.py",
+      "type": "file",
+      "sha": "8ef1c61b37a8cb74bab26973ac250ae410cc2e2f",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/user_touch_watch.sh",
+      "type": "file",
+      "sha": "d9d043addeab9178b0a1b71130e3d3b3da986e91",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/version_manager.sh",
+      "type": "file",
+      "sha": "0d8bc6b9632fc94f4b0ce38a45f701eb7275524b",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/version_walk_heal.py",
+      "type": "file",
+      "sha": "f02b36cd9a2d150e23ecfcd7acc1b02f68372178",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_build_prompt.sh",
+      "type": "file",
+      "sha": "ee664f9060684acc809ac710f27fcef838315215",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_daemon.sh",
+      "type": "file",
+      "sha": "78dc73edce00188c015ef8e9f56e925f561e027e",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_diag.sh",
+      "type": "file",
+      "sha": "16566e2911101660f3eb885df2c595990e4ffeb8",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_latency_test.sh",
+      "type": "file",
+      "sha": "8491133a9299e6b445c04cd046d1e7cc7ffb645c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_loop_full.sh",
+      "type": "file",
+      "sha": "c97872e05f1c9c5376c0b0a9fbc5067e2a803c0e",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_send_fast.sh",
+      "type": "file",
+      "sha": "771ae9731dff4360d0eee7ec2915bfa2286daae9",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_send_immediate.sh",
+      "type": "file",
+      "sha": "548b6d113ef6979e61ab2cd0bd08a1c211e5db09",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_send_ui.sh",
+      "type": "file",
+      "sha": "9ce3550993b0e59967f2ece42abecc020c807aa8",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/wire_ui_loop.sh",
+      "type": "file",
+      "sha": "e35283a3a2ef995e536de3cd8be2d150e84f0cee",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/workflow_governor.sh",
+      "type": "file",
+      "sha": "d32e8c1c6f963b469b5c339083803e240e67809c",
+      "status": "present_at_baseline_not_runtime_verified"
+    },
+    {
+      "path": "tools/write_sanitized_prompt.sh",
+      "type": "file",
+      "sha": "97921f6bce1b60eb004f9e1248a193e072bcd5ce",
+      "status": "present_at_baseline_not_runtime_verified"
+    }
   ]
 }

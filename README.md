@@ -139,3 +139,8 @@ python3 scripts/autojs_run.py smoke
 ```
 
 The legacy `read` and `fsm` modes require `/sdcard/broccoli/autojs/grok_read_chat.js` and `/sdcard/broccoli/autojs/grok_button_fsm.js`. If those payloads are absent, the adapter now fails immediately instead of waiting for an output file that cannot be produced. The side-effect-free `smoke` check uses a bounded two-attempt retry for cold-start or transient Rish launch failures because AutoJS/Shizuku can be reclaimed under memory pressure; `read` and `fsm` remain single-shot to avoid duplicate UI actions. The primary production-capable Android path remains Rish + UIAutomator / accessibility surfaces; AutoJS should not be made a hard dependency.
+
+
+## Historical artifact recovery and CI/CD audit (2026-12-12)
+
+Preservation precedes consolidation. The device's all-ref Git bundle was created and verified without modifying its working tree. The [historical audit](docs/HISTORICAL_ARTIFACT_AUDIT.md), [branch snapshot](docs/HISTORICAL_REFS.json), [tool registry](docs/TOOLS.md) and [machine-readable tool registry](docs/TOOLS.json) distinguish recovered metadata, historical claims and current acceptance. The read-only provenance generator in `scripts/historical_catalog.py` catalogs reachable Git objects and tree relationships without executing archived code. Physical-device acceptance, release/attachment recovery, review of untracked artifacts and complete cross-archive reconciliation remain open; do not label this inventory a production release.
