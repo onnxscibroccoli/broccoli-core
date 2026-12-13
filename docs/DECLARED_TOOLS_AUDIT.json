@@ -1,0 +1,446 @@
+{
+  "schema": "broccoli-declared-tool-audit-v1",
+  "source_scope": "44 registry path versions, seven unique registry blobs, across the fixed 718-ref reconciled local catalog; three corroborating Google Drive TOOLS.md copies",
+  "baseline": "December 12 reconciled snapshot (not the newest main tree)",
+  "method": "Deduplicate declared brocc verbs and explicit home paths; match historical filenames exactly; do not infer executable availability from file suffixes or copies.",
+  "declared_commands": [
+    {
+      "name": "brocc a11y-dump",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc agent",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc agent-context",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc agent-loop-off",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc agent-loop-on",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc agent-loop-once",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc clip-test",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc codevelop",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc codevelop-apply",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc codevelop-sync",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc google-ask",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc google-smoke",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc health-full",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc launch-grok",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc loop-gate",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc loop-off",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc loop-on",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc loop-once",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc mac-ingest",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc pull-clip",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc pull-report",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc pull-rish",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc pulse",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc pulse-start",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc pulse-stop",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc repair",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc smoke",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc sync-storage",
+      "status": "historically_documented_not_currently_accepted"
+    },
+    {
+      "name": "brocc tools-commit",
+      "status": "historically_documented_not_currently_accepted"
+    }
+  ],
+  "home_entrypoints": [
+    {
+      "name": "~/broccoli_a11y.py",
+      "matching_historical_paths": 16,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_accept.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_agent.py",
+      "matching_historical_paths": 21,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_agent_context.py",
+      "matching_historical_paths": 16,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_agent_loop.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_bootstrap.py",
+      "matching_historical_paths": 18,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_brocc.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_clean_stdout.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_clip_prompt.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_clipboard.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_clipboard_test.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_compose.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_docs_build.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_google_job.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_google_smoke.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_grok_send_doc.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_loop_gate.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_mac_ingest.py",
+      "matching_historical_paths": 16,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_phone_grok_send.py",
+      "matching_historical_paths": 2,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_pull_clip.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_pulse.py",
+      "matching_historical_paths": 18,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_reply_ok.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_report.py",
+      "matching_historical_paths": 2,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_research.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_rish_pull.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_secondary_display.py",
+      "matching_historical_paths": 18,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_storage_sync.py",
+      "matching_historical_paths": 6,
+      "status": "historical_basename_match_not_identity_proof"
+    },
+    {
+      "name": "~/broccoli_task.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_thread_append.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_ui.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot"
+    },
+    {
+      "name": "~/broccoli_user_wait.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof"
+    }
+  ],
+  "baseline_bin_entries": [
+    {
+      "path": "bin/brocc",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/broccoli",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/broccoli-dirtyinit",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/broccoli-rish",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/broccoli-supervisor",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/broccoli-sync",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/killall_broccoli",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/omnikali-mcp-supervisor",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/take-origin",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/watchme",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/wire",
+      "status": "tracked_path_not_currently_accepted"
+    },
+    {
+      "path": "bin/xai-oauth",
+      "status": "tracked_path_not_currently_accepted"
+    }
+  ],
+  "counts": {
+    "registry_path_versions": 44,
+    "unique_registry_blobs": 7,
+    "declared_commands": 29,
+    "declared_home_entrypoints": 31,
+    "declared_home_without_git_basename": 17,
+    "baseline_bin_entries": 12
+  },
+  "runtime_acceptance": "NOT_RUN",
+  "current_cli_source": {
+    "commit": "1b07fb070338f791d6cd4f46f7771b02f1eb2dcf",
+    "path": "bin/brocc",
+    "commands": [
+      {
+        "name": "brocc login",
+        "definition": "Provider authorization entry point; supported entitlement required.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc status",
+        "definition": "Provider health status.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc ping",
+        "definition": "Provider round-trip check; requires authorized connection.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc ask",
+        "definition": "Provider request; requires authorized connection.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc grok status",
+        "definition": "Collection-only local evidence packet; no Grok request.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc probe",
+        "definition": "Android/UI inspection entry point.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc harvest",
+        "definition": "Conversation ingestion entry point; consent and privacy apply.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc read",
+        "definition": "Current thread reading entry point.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc smoke",
+        "definition": "Harvest smoke entry point.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc cycle",
+        "definition": "Explicitly disabled pending stable harvesting.",
+        "status": "disabled_in_source"
+      },
+      {
+        "name": "brocc report",
+        "definition": "Latest report display.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc log",
+        "definition": "Recent operational log display.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc user-done",
+        "definition": "Compatibility state transition.",
+        "status": "source_declared_live_acceptance_not_established"
+      },
+      {
+        "name": "brocc help",
+        "definition": "CLI usage documentation.",
+        "status": "source_declared_live_acceptance_not_established"
+      }
+    ],
+    "count": 14
+  },
+  "command_vocabulary_union": 42,
+  "additional_source_cli_surfaces": [
+    {
+      "path": "bin/broccoli",
+      "implementation": "runtime/prod.py",
+      "commands": [
+        "status",
+        "ask",
+        "ping",
+        "login"
+      ],
+      "status": "source_declared_live_acceptance_not_established"
+    },
+    {
+      "path": "bin/watchme",
+      "implementation": "runtime/watchme/cli.py",
+      "commands": [
+        "help",
+        "start",
+        "step",
+        "stop",
+        "list",
+        "search",
+        "run",
+        "ingest-demo"
+      ],
+      "status": "source_declared_offline_library_live_replay_pending"
+    }
+  ]
+}

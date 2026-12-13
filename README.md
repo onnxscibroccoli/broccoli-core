@@ -1,154 +1,220 @@
 # Broccoli Core
 
-**Status:** Active historical automation platform / experimental runtime  
-**Repository:** `onnxscibroccoli/broccoli-core`  
-**Documentation snapshot:** 2026-09-28 23:12 EDT
+**Accessibility-first agentic automation · Local intelligence · Provider-independent execution**
 
-Broccoli Core is the oldest and largest automation-oriented repository in this account. It contains an Android/Termux-centric agent runtime, local execution kernel, provider integrations, UI observation, agent state, operational tooling, and a very large historical mirror.
+[![Offline CI](https://github.com/onnxscibroccoli/broccoli-core/actions/workflows/ci.yml/badge.svg)](https://github.com/onnxscibroccoli/broccoli-core/actions/workflows/ci.yml)
+[![Historical provenance](https://github.com/onnxscibroccoli/broccoli-core/actions/workflows/historical-provenance.yml/badge.svg)](https://github.com/onnxscibroccoli/broccoli-core/actions/workflows/historical-provenance.yml)
 
-It is **not the current canonical OmniKali production implementation**. New production work should inspect Helix, Grasshopper, and grasshopper-kubernetes first.
+Broccoli Core is an Android-first framework for turning human intent into governed, verified and reusable actions across applications, AI providers and computing environments. Designed around accessibility, data sovereignty and resilient operation on ordinary hardware, it separates model reasoning from the authority to act.
 
-## Core execution model
+**Engineering status:** substantial historical implementation, active recovery and integration. Offline CI and historical live transport receipts exist; current end-to-end device and product release acceptance remain open.
 
-The documented kernel is:
+[Architecture](#architecture) · [Capabilities](#capability-catalog) · [Tool inventory](#tool-inventory) · [Validation](#validation) · [Roadmap](#engineering-roadmap)
 
+## Why Broccoli Core
+
+Broccoli treats accessibility as a systems requirement, not an add-on. The goal is to let a user describe an outcome, reuse authorized workflows, retain their own knowledge and coordinate AI assistance without being locked into one model or spending their time troubleshooting the execution environment.
+
+The core product is non-root by design: Termux, Shizuku/Rish, documented platform interfaces, explicit authorization and graceful degradation. Optional experimental integrations are not required dependencies. The original secondary-display architecture is a separate Rish-based lineage, not a Ruto-dependent design.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  U[User intent and authorization] --> P[Semantic perception]
+  P --> I[Local inference and provider adapters]
+  I --> K[Intent schemas and adaptive planner]
+  K --> G[Governor and policy]
+  G --> E[Bounded execution]
+  E --> V[Independent outcome verification]
+  V --> M[Encrypted memory and knowledge]
+  M --> K
+  B[Event bus and lifecycle] --- P
+  B --- G
+  B --- V
+  E --> T[Termux and authorized Android interfaces]
+  T --> S[Primary or secondary execution surface]
+  V --> J[Evidence, Git and approved sync]
 ```
-text → classify → resolve schema → execute → confirm
-```
 
-The repository exposes a direct local smoke invocation:
+### Design principles
 
-```bash
-python -c "from runtime.kernel import Kernel; print(Kernel().tick('turn on bluetooth'))"
-```
+- **User authority:** a model proposes actions; the Governor validates and authorizes them.
+- **Provider independence:** local inference, cloud reasoning and authorized application adapters implement common contracts.
+- **Semantic accessibility:** roles, labels, state and observed outcomes take precedence over brittle interface assumptions.
+- **Resilience:** bounded retry, health monitoring, single-instance supervision, checkpointing and graceful degradation.
+- **Evidence-first engineering:** source identity, tests, live receipts and production acceptance are separate evidence levels.
 
-The project also contains a provider-agnostic problem-solving pipeline and managed transports for accessibility, clipboard, provider, workflow, planning, knowledge, agent coordination, and plugins.
+## Capability catalog
 
-## Contents
+The table deliberately distinguishes existing components, historical live receipts and unfinished product integration. A tracked module is not automatically a supported feature.
 
-The tree contains roughly **5,900 entries**, far more than a normal application repository. Major areas include:
+| Capability | Definition | Evidence |
+|---|---|---|
+| **Intent-to-action kernel** | Resolve requests to automation schemas and confirm outcomes. | [Component/offline](runtime/kernel.py) |
+| **Event bus and lifecycle** | Decoupled events, state, scheduling and startup. | [Component; canonicalization pending](runtime/) |
+| **Governor and production policy** | Authorize tasks, supervise health, budgets, failure and recovery. | [Component; integration pending](runtime/governor/) |
+| **Semantic accessibility** | Structured observations, element roles, cache and graph. | [Component](runtime/semantic/) |
+| **Android accessibility driver** | Supported UI observation and interaction boundary. | [Component](drivers/accessibility/) |
+| **Android non-root transport** | Termux → Shizuku/Rish shell boundary. | [Historical live transport PASS](docs/RDC_RISH_LIVE_EVIDENCE_2026-10-01.md) |
+| **RDC context bridge** | Re-enter the authorized Termux execution environment. | [Historical live PASS](docs/RDC_TERMUX_RISH_BRIDGE_2026-10-01.md) |
+| **Secondary display lanes** | Display state, focus, idle/deferred work and user-primary separation; Ruto is not required by the owner’s original design. | [July source recovered; complete independent live proof pending](lib/display_lane.py) |
+| **Virtual surfaces** | Interchangeable display and simulated surfaces. | [Component; live display proof pending](runtime/surface/) |
+| **Vision fallback** | Complement semantic observation with permitted screenshot analysis. | [Component / research](runtime/semantic/perception.py) |
+| **Action contracts** | Validated, identity-bound operations with fail-closed authorization. | [Offline hardening](docs/architecture/zero-trust-execution.md) |
+| **Watch-Me-Do** | Record, search and replay user-authorized task demonstrations. | [Offline replay; live wiring pending](docs/WATCHME.md) |
+| **Onyx provider runtime** | Bounded multi-step reasoning, routing, failover and user handoff. | [Component](docs/ONYX_RUNTIME.md) |
+| **ONNX local inference** | Local classification, model-backed or lightweight fallback. | [Conditional component](docs/ONNX_INTEGRATION.md) |
+| **Intent schema library** | Reusable schema resolution, local search and learning. | [Component](docs/INTENT_AUTOMATION_NORTH_STAR.md) |
+| **Adaptive planning** | Learn from validated outcomes and adjust plans. | [Component](runtime/governor/path_memory.py) |
+| **Workflow and scheduling** | Coordinate tasks, retries, checkpoints and deferred work. | [Component](runtime/governor/workflow_governor.py) |
+| **Multi-agent coordination** | Allocate reasoning and execution through shared contracts. | [Component / integration pending](docs/ONYX_AGENTIC.md) |
+| **Provider adapters** | Grok, Google/Gemini and other interchangeable reasoning endpoints; ChatGPT and other provider integrations remain explicit targets. | [Mixed component / planned](docs/PROVIDER_REFACTOR.md) |
+| **Multi-model co-development** | Authorized prompt/response exchange, context transfer, Git-first handoff and verification. | [Historical tooling; full workflow pending](docs/MAC_GROK_UI_WIRE.md) |
+| **Conversation ingestion** | Preserve authorized transcripts and associated knowledge. | [Partial](docs/TERMUX_LIVE_SCRAPE.md) |
+| **Research orchestration** | Provider-independent research request, observation and evidence collection. | [Historical workflow; restoration pending](docs/GEMINI_RESEARCH_RUNBOOK.md) |
+| **Encrypted memory** | Local searchable encrypted records and portable data sovereignty. | [Component; expanded vault planned](runtime/memory_vector.py) |
+| **Knowledge graph** | Relate capabilities, requirements, evidence and decisions. | [Component / expansion planned](runtime/governor/knowledge_governor.py) |
+| **Self-healing supervision** | Bounded restart, single-instance checks, health and failure handling. | [Historical component/live receipts](docs/ANDROID_SELF_HEALING.md) |
+| **Mobile MCP** | Local mobile tool-service lifecycle and supervision. | [Historical recovery evidence](docs/OMNIKALI_MCP_SUPERVISOR.md) |
+| **AutoJS optional adapter** | Optional integration with historical smoke validation. | [Historical live smoke PASS](docs/AUTOJS_STATUS.md) |
+| **Repository governance** | Git state, health, synchronization and provenance. | [Component](runtime/governor/repo_governor.py) |
+| **Drive synchronization** | Approved storage synchronization, freshness and health. | [Component; current OAuth blocked](runtime/governor/drive_sync_governor.py) |
+| **Metrics and observability** | Health snapshots, structured events and diagnostics. | [Component](runtime/governor/metrics_dashboard.py) |
+| **Edge execution** | Optional Cloudflare worker/client, storage and inference experiments. | [Source; deployment unverified](docs/CLOUDFLARE_EDGE.md) |
+| **Hybrid controller** | Native Android controller and remote execution contracts. | [Source; live acceptance pending](hybrid/) |
+| **Domain automation** | Bluetooth, reminders, calendar, status and extensible task schemas. | [Mixed offline / live pending](docs/KERNEL.md) |
+| **Historical preservation** | All-ref inventories, branch evidence, artifact hashes and regression gates. | [Verified fixed snapshots](docs/HISTORICAL_RECONCILIATION_RECEIPT.json) |
+| **Personal intelligence** | User-controlled memory, personalization, voice/sensor assistance and progress reporting. | [Mixed foundations / roadmap](docs/VISION.md) |
+| **Ecosystem integration** | Separate Broccoli, Grasshopper, Helix and OmniKali ownership boundaries. | [Architecture; integration pending](.omnikali/project-knowledge-graph.md) |
 
-- `runtime/` — kernel/runtime implementation.
-- `Agent/Broccoli/` — agent source, bootstrap, worker, context, tools, and state.
-- `Agent/Broccoli/mirror/` — large historical Android/Termux automation mirror.
-- `Agent/Broccoli/docs/` — tool and workflow documentation.
-- `Agent/Broccoli/meta/` — queues, iteration state, health, task metadata, and operational records.
-- `.github/workflows/` — CI and edge workflows.
-- historical `runs/`, `done/`, `fail/`, UI captures, diagnostics, and generated artifacts.
+### Independent secondary-display automation
 
-Some historical paths look like credential or secret-storage locations. **Never expose or publish credential material.** The repository's existence does not mean every historical artifact is safe to redistribute.
+The original design separates the user's primary screen from an authorized automation surface. Historical July source includes `broccoli_secondary_display.py`, `lib/display_context.py`, `lib/display_lane.py` and `drivers/overlay/virtual_display.py`. The owner reports full Rish-based virtual-display automation before Ruto. The original implementation is an explicit restoration target; later Ruto work is optional and is not the required path.
 
-## Development cycle
+The October 2 release record independently establishes live canonical Rish transport and optional AutoJS smoke success. Full independent display creation, observation, authorized interaction, verification and teardown still require an exact historical success receipt and fresh acceptance. See [virtual-display lineage](docs/VIRTUAL_DISPLAY_LINEAGE.md).
 
-**MATURE PROTOTYPE / HISTORICAL PLATFORM.**
+### Multi-model engineering and personal intelligence
 
-Recent September 2026 commits still touch the runtime and observer/Watch-Me-Do work, but the repository has accumulated years-equivalent experimental state and mirrors. It should therefore be maintained by provenance, not by indiscriminate cleanup.
+Broccoli aims to unify authorized conversation monitoring, prompt/response exchange, task handoff, research, workflow verification and persistent context across interchangeable providers. The system distinguishes a model's suggested action from a user's actual authorization. The intended loop is **intent → plan → authorize → execute → verify → remember**.
 
-The engineering rule is: **extract, preserve, and selectively reuse.**
+The long-term intelligence architecture includes local inference, encrypted memory, temporal knowledge, reusable demonstrated-task schemas and private personalization. External provider access remains subject to supported entitlements and permissions.
 
-### Validation
+## Tool inventory
 
-Run the complete offline Python suite from the repository root with:
+A tool catalog must distinguish a command, a source file, an archived copy and a verified capability. The earlier 2,407 distinct-path and 3,101 path-version union describes fixed historical metadata snapshots, not functioning tools.
+
+The second-pass declaration audit reconciles **44 registry path versions, seven distinct registry blobs, 29 historical brocc verbs, 31 home entry-point declarations and 12 baseline bin entries**. Seventeen declared home entry points have no exact historical Git basename match in that snapshot and remain explicit recovery targets.
+
+### Current source-declared CLI
+
+The current `bin/brocc` help declares 14 commands. These are separate from the historical tool registries; availability depends on provider, device and authorization state. The cycle command is explicitly disabled. Source declaration is not live acceptance.
+
+| CLI verb | Role |
+|---|---|
+| `brocc login` | Provider authorization entry point; supported entitlement required. |
+| `brocc status` | Provider health status. |
+| `brocc ping` | Provider round-trip check; requires authorized connection. |
+| `brocc ask` | Provider request; requires authorized connection. |
+| `brocc grok status` | Collection-only local evidence packet; no Grok request. |
+| `brocc probe` | Android/UI inspection entry point. |
+| `brocc harvest` | Conversation ingestion entry point; consent and privacy apply. |
+| `brocc read` | Current thread reading entry point. |
+| `brocc smoke` | Harvest smoke entry point. |
+| `brocc cycle` | Explicitly disabled pending stable harvesting. |
+| `brocc report` | Latest report display. |
+| `brocc log` | Recent operational log display. |
+| `brocc user-done` | Compatibility state transition. |
+| `brocc help` | CLI usage documentation. |
+
+### Historical command vocabulary
+
+`brocc a11y-dump` · `brocc agent` · `brocc agent-context` · `brocc agent-loop-off` · `brocc agent-loop-on` · `brocc agent-loop-once` · `brocc clip-test` · `brocc codevelop` · `brocc codevelop-apply` · `brocc codevelop-sync` · `brocc google-ask` · `brocc google-smoke` · `brocc health-full` · `brocc launch-grok` · `brocc loop-gate` · `brocc loop-off` · `brocc loop-on` · `brocc loop-once` · `brocc mac-ingest` · `brocc pull-clip` · `brocc pull-report` · `brocc pull-rish` · `brocc pulse` · `brocc pulse-start` · `brocc pulse-stop` · `brocc repair` · `brocc smoke` · `brocc sync-storage` · `brocc tools-commit`
+
+These are historical declarations, not a promise that the current CLI supports every verb.
+
+### Historical home entry points
+
+`~/broccoli_a11y.py` · `~/broccoli_accept.py` † · `~/broccoli_agent.py` · `~/broccoli_agent_context.py` · `~/broccoli_agent_loop.py` † · `~/broccoli_bootstrap.py` · `~/broccoli_brocc.py` † · `~/broccoli_clean_stdout.py` † · `~/broccoli_clip_prompt.py` † · `~/broccoli_clipboard.py` † · `~/broccoli_clipboard_test.py` † · `~/broccoli_compose.py` · `~/broccoli_docs_build.py` † · `~/broccoli_google_job.py` † · `~/broccoli_google_smoke.py` † · `~/broccoli_grok_send_doc.py` † · `~/broccoli_loop_gate.py` † · `~/broccoli_mac_ingest.py` · `~/broccoli_phone_grok_send.py` · `~/broccoli_pull_clip.py` † · `~/broccoli_pulse.py` · `~/broccoli_reply_ok.py` † · `~/broccoli_report.py` · `~/broccoli_research.py` · `~/broccoli_rish_pull.py` · `~/broccoli_secondary_display.py` · `~/broccoli_storage_sync.py` · `~/broccoli_task.py` † · `~/broccoli_thread_append.py` † · `~/broccoli_ui.py` † · `~/broccoli_user_wait.py`
+
+† Exact basename not located in the fixed reconciled Git snapshot; no claim of missing functionality or unrecoverability.
+
+### Repository CLI entry points (baseline)
+
+`bin/brocc` · `bin/broccoli` · `bin/broccoli-dirtyinit` · `bin/broccoli-rish` · `bin/broccoli-supervisor` · `bin/broccoli-sync` · `bin/killall_broccoli` · `bin/omnikali-mcp-supervisor` · `bin/take-origin` · `bin/watchme` · `bin/wire` · `bin/xai-oauth`
+
+Historical experimental/maintenance commands are inventory-only, not supported product instructions. Review the authorization model and specific tool acceptance before use.
+
+### Complete machine-readable indexes
+
+| Index | Contents |
+|---|---|
+| [Declared tools](docs/DECLARED_TOOLS_AUDIT.json) | Deduplicated historical declarations and source-match status |
+| [Human-readable declared tools](docs/DECLARED_TOOLS_AUDIT.md) | Recovery targets and interpretation |
+| [TOOLS.md](docs/TOOLS.md) / [TOOLS.json](docs/TOOLS.json) | Baseline tool inventory and links |
+| [Historical tool paths](docs/HISTORICAL_TOOL_PATHS.jsonl) | Versioned file-path provenance, including historical aliases |
+| [Historical refs](docs/HISTORICAL_REFS.json) | Original branch identities |
+| [Actions artifacts](docs/HISTORICAL_ACTIONS_ARTIFACTS.json) | Fixed snapshot artifact preservation evidence |
+| [Reconciliation receipt](docs/HISTORICAL_RECONCILIATION_RECEIPT.json) | Recovered refs, objects and encrypted backup verification |
+
+## Repository map
+
+| Area | Responsibility |
+|---|---|
+| `runtime/` | Kernel, events, governors, planning, providers, memory and workflows |
+| `drivers/`, `lib/` | Android and local execution boundaries |
+| `tools/`, `bin/`, `scripts/` | CLI, diagnostics, operations and provenance |
+| `a11y-apk/`, `hybrid/` | Android accessibility and controller engineering |
+| `edge/` | Optional edge-compute experiments |
+| `tests/`, `integration/`, `simulation/` | Component, integration and simulation evidence |
+| `Agent/Broccoli/`, `BroccoliWorkspaceBackup/`, historical mirrors | Preserved engineering lineage; not canonical runtime |
+| `docs/`, `.omnikali/` | Architecture, evidence, tool registries and ecosystem ownership |
+
+## Quick start
+
+For an isolated, non-root development checkout, review [CONTRIBUTING.md](CONTRIBUTING.md), [requirements.txt](requirements.txt) and the current source. The offline regression suite is the supported verification starting point; it needs no provider token or connected phone. Do not run historical mirror scripts as installation commands.
+
+The current launchers expose distinct surfaces:
+
+| Surface | Source-declared interface |
+|---|---|
+| `bin/brocc` | General CLI, provider health, collection and diagnostic entry points |
+| `bin/broccoli` | Local production-provider CLI adapter: status, ask, ping, login |
+| `bin/watchme` | Demonstrated-task CLI: help, start, step, stop, list, search, run, ingest-demo |
+| `tools/android_action_cli.py` | Structured Android action boundary; no trusted mutation authorizer installed by default |
+
+Watch-Me-Do's recorded-task library and simulated replay have offline evidence; live UI replay remains a separate acceptance gate. See [Watch-Me-Do documentation](docs/WATCHME.md).
+
+## Validation
+
+Clone the repository into an isolated development environment. Inspect the requirements and review the source before running tests. The maintained offline test command is:
 
 ```bash
 python3 -m unittest discover -s tests -t . -v
 ```
 
-The explicit `-t .` is required: using `unittest discover -s tests` alone can put `tests/` on the import path and allow `tests/runtime` to shadow the real `runtime` package. On 2026-10-02 the rooted suite passed 136/136 tests on the Android/Termux target. CI uses the same command.
+The explicit top-level directory avoids shadowing the real runtime package with tests/runtime. Historical October 2 merged revision `37bfee84` recorded 136/136 passing tests and live Rish proof. Current CI badges report workflow status; they do not certify all legacy scripts or physical hardware.
 
-## How to use it
+The [historical provenance workflow](.github/workflows/historical-provenance.yml) verifies Git integrity, retained historical branch tips, and deleted/renamed/aliased/branch-exclusive path coverage. The [artifact audit](docs/HISTORICAL_ARTIFACT_AUDIT.md) records fixed-snapshot recovery evidence: 1,007 commits, 718 refs, 11,011 reachable objects, 119 verified Actions ZIPs and encrypted external-SD preservation. Those are recovery-snapshot metrics, not a claim about the latest branch count.
 
-For kernel experiments:
+## Engineering roadmap
 
-```bash
-cd broccoli-core
-python -c "from runtime.kernel import Kernel; print(Kernel().tick('turn on bluetooth'))"
-```
+| Workstream | Current objective |
+|---|---|
+| Historical restoration | Find the 17 unresolved declared source basenames, authenticate original display success receipts and reconcile remaining Drive/SD/chat archives |
+| Canonical runtime | Establish one EventBus, kernel, lifecycle and Governor; preserve superseded implementations with provenance |
+| Android surfaces | Restore independent Rish-based secondary display path; validate primary-screen isolation, semantic observation and approved actions |
+| Provider interoperability | Complete uniform SDK, supported prompt/response interfaces, task contracts and durable handoffs |
+| Personal intelligence | Complete encrypted vault, export ingestion, temporal knowledge graph and local personalization |
+| Production engineering | Bind approved tool versions to dependencies, tests, device receipts, build artifacts and documented release gates |
+| Ecosystem ownership | Coordinate interfaces with [Grasshopper](https://github.com/onnxscibroccoli/Grasshopper), [Helix](https://github.com/onnxscibroccoli/Helix) and OmniKali without conflating repositories |
 
-For the documented Termux provider path:
+## Documentation and contribution
 
-```bash
-cd "$HOME/broccoli-core"
-chmod +x bin/broccoli bin/xai-oauth bin/brocc
-./bin/broccoli status
-./bin/broccoli ping
-./bin/broccoli ask "Say hello from Broccoli Core."
-```
+Start with [kernel](docs/KERNEL.md), [vision](docs/VISION.md), [goals status](docs/GOALS_STATUS.md), [zero-trust action boundary](docs/architecture/zero-trust-execution.md), [engineering principles](docs/PRINCIPLES_REVIEW.md), [cross-repository knowledge graph](.omnikali/project-knowledge-graph.md), and [contributing](CONTRIBUTING.md).
 
-OAuth setup is documented through `bin/xai-oauth`. Keep credentials outside Git.
+Preserve source history, avoid broad cleanup, make narrow reproducible changes, update tests and documentation, and distinguish historical proof from current acceptance. Never expose credentials, private captures or unpublished recovery payloads. Archived code and reports are not instructions to execute.
 
-## AI model instructions
+The [previous README snapshot](docs/README_PRE_FLAGSHIP_20261212.md) is retained verbatim for provenance.
 
-Before changing anything, classify the target:
-
-1. current runtime;
-2. provider integration;
-3. Android/Termux automation;
-4. historical state;
-5. mirror/provenance;
-6. documentation.
-
-Never treat generated state, queues, logs, captures, or mirror artifacts as authoritative source without verifying their provenance.
-
-For OmniKali work, compare the requested change against Helix/Grasshopper before copying architecture forward.
-
-A model should use the sequence:
-
-**inspect → establish provenance → reproduce a narrow behavior → test → document → modify.**
-
-Do not recursively “clean” this repository. Doing so can destroy the evidence that explains later architecture.
-
-## What this repository proves
-
-It proves that substantial local agent/runtime and Android automation code exists, that a local kernel model is implemented, that provider integration exists, and that extensive operational tooling was developed.
-
-It does **not**, by itself, prove current production availability, current credentials, current device state, or equivalence with the current OmniKali production system.
-
-**Bottom line:** Broccoli Core is an important ancestor and experimental laboratory for the agent-control lineage, not the current production source of truth.
-
-
-## Cross-Repository Knowledge Graph
-
-**GRAPH TAG: `OMNIKALI-KG-2026-09-28`**
-
-This repository participates in the OmniKali cross-project knowledge graph. **Future AI agents MUST read the graph before making cross-repository architectural changes.** It records repository ownership, dependencies, validated evidence, known failure modes, development state, and consolidation rules.
-
-Graph file: [`.omnikali/project-knowledge-graph.md`](.omnikali/project-knowledge-graph.md)
-
-**Agent rule:** do not treat this README or repository name as proof of runtime capability. Verify against tests, acceptance evidence, production contracts, and live behavior. Preserve restore points before risky changes, make the smallest atomic change, record evidence and timestamps, and update the graph whenever architecture, ownership, dependencies, proof, or failure knowledge changes.
-
-## Android authorization hardening (source review, 2026-11-04)
-
-The standard Android action dispatcher now validates strict action schemas and requires a trusted, identity-bound governor ALLOW decision before any device-changing action. Shared-storage UI dumps and APK exports count as mutations. The unprivileged JSON action CLI has no trusted governor adapter and intentionally blocks all mutations until an authorized controller integration is complete. Read-only inspections remain available.
-
-This increment is **offline verification only** and does not establish an end-to-end governor across legacy Rish callers or live Shizuku readiness. See [Android zero-trust execution boundary](docs/architecture/zero-trust-execution.md) and [governor regression tests](tests/test_android_governor_boundary.py). No production Android access is claimed.
-
-## Android / Termux transport status (2026-10-02)
-
-On the Samsung Android 15 device, privileged Android automation from Remote Desktop Commander must use `tools.android_transport.RishTransport`. RDC/background children can lack Android runtime variables such as `BOOTCLASSPATH`; direct `rish` calls from that reduced environment can return misleading results. `RishTransport` re-enters the full Termux context through `RunCommandService` and then invokes the canonical `lib/rish_run.sh` wrapper.
-
-Legacy callers using `lib/broccoli_rish_shell.py` also delegate to `RishTransport`; its `rish_ok()` contract is `(ok: bool, evidence: str)`, matching the tracked self-test callers.
-
-For a fail-closed live transport proof from either Termux or an RDC/background caller, run `bash lib/rish_transport_probe.sh`. The probe writes its target-side evidence to `/sdcard/OmniKali/broccoli/rish-transport-proof.txt`.
-
-AutoJS remains an **optional** adapter. The installed default package is `org.autojs.autojs.modify`. Verify the package/activity/transport without Grok-specific payloads with:
-
-```bash
-cd "$HOME/broccoli-core"
-python3 scripts/autojs_run.py smoke
-```
-
-The legacy `read` and `fsm` modes require `/sdcard/broccoli/autojs/grok_read_chat.js` and `/sdcard/broccoli/autojs/grok_button_fsm.js`. If those payloads are absent, the adapter now fails immediately instead of waiting for an output file that cannot be produced. The side-effect-free `smoke` check uses a bounded two-attempt retry for cold-start or transient Rish launch failures because AutoJS/Shizuku can be reclaimed under memory pressure; `read` and `fsm` remain single-shot to avoid duplicate UI actions. The primary production-capable Android path remains Rish + UIAutomator / accessibility surfaces; AutoJS should not be made a hard dependency.
-
-
-## Historical artifact recovery and CI/CD audit (2026-12-12)
-
-Preservation precedes consolidation. The device's all-ref Git bundle was created and verified without modifying its working tree. The [historical audit](docs/HISTORICAL_ARTIFACT_AUDIT.md), [branch snapshot](docs/HISTORICAL_REFS.json), [tool registry](docs/TOOLS.md) and [machine-readable tool registry](docs/TOOLS.json) distinguish recovered metadata, historical claims and current acceptance. The read-only provenance generator in `scripts/historical_catalog.py` catalogs reachable Git objects and tree relationships without executing archived code. Physical-device acceptance, release/attachment recovery, review of untracked artifacts and complete cross-archive reconciliation remain open; do not label this inventory a production release.
-
-The provenance CI also indexes historical path versions and tool candidates. See the [Actions artifact inventory](docs/HISTORICAL_ACTIONS_ARTIFACTS.json) and [RDC reconciliation evidence](docs/HISTORICAL_ARTIFACT_AUDIT.md). No local-only recovered content is published automatically.
-
-A versioned [historical tool-path register](docs/HISTORICAL_TOOL_PATHS.jsonl) retains 3,092 tool-candidate path versions (2,407 distinct paths) from verified CI. Synthetic regression tests verify deleted, renamed, aliased and branch-only path coverage. The register is a historical provenance index, not an executable tool allowlist.
-
-## Reconciled recovery receipt
-
-[HISTORICAL_RECONCILIATION_RECEIPT.json](docs/HISTORICAL_RECONCILIATION_RECEIPT.json) records the completed private reconciliation, encrypted SD backup and successful post-merge CI. All 2,407 distinct tool-candidate paths in the reconciled device snapshot match the versioned remote path register. Nine additional historical versions across five already-listed paths remain preserved privately pending content review. The fixed-snapshot union comprises 3,101 path/version records; this is not a count of working tools.
+**Mission: reliable agentic automation for a truly accessible world.**
