@@ -218,3 +218,7 @@ Preserve source history, avoid broad cleanup, make narrow reproducible changes, 
 The [previous README snapshot](docs/README_PRE_FLAGSHIP_20261212.md) is retained verbatim for provenance.
 
 **Mission: reliable agentic automation for a truly accessible world.**
+
+### Runtime contract hardening
+
+The canonical in-process EventBus has explicit unsubscribe, idempotent subscription, once-per-publication callback delivery, failure isolation and aggregate counters without logging payloads or exception text. See [EventBus contract](docs/EVENTBUS_CONTRACT.md). CI also exercises reviewed pytest-style offline contracts in addition to unittest discovery. This is not a durable message queue or authorization mechanism.
