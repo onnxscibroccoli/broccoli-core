@@ -1314,5 +1314,12 @@
     "distinct_paths": 2407,
     "sha256": "4de0d757c2e3af494dd6853c5a4e5df9b4fa0b04162136d5013864de0f4be275",
     "runtime_acceptance": "NOT_RUN"
+  },
+  "historical_reconciliation_receipt": {
+    "path": "docs/HISTORICAL_RECONCILIATION_RECEIPT.json",
+    "common_distinct_tool_paths": 2407,
+    "union_path_versions": 3101,
+    "private_additional_versions": 9,
+    "runtime_acceptance": "NOT_RUN"
   }
 }

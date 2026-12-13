@@ -1,0 +1,69 @@
+{
+  "schema": "broccoli-historical-reconciliation-receipt-v1",
+  "main_merge_commit": "c49b6bc6062a5fc8c9ba1deb88ad2db12c1e27cd",
+  "main_ci": {
+    "provenance_run": 49067311901,
+    "offline_ci_run": 49067311851,
+    "status": "PASS"
+  },
+  "local_reconciled_snapshot": {
+    "refs": 718,
+    "commits": 1007,
+    "objects": 11011,
+    "tree_edges": 286441,
+    "historical_path_versions": 7663,
+    "tool_path_versions": 3100,
+    "distinct_tool_paths": 2407
+  },
+  "tool_comparison": {
+    "fixed_remote_tool_versions": 3092,
+    "common_versions": 3091,
+    "private_additional_versions": 9,
+    "fixed_ci_only_versions": 1,
+    "union_versions": 3101,
+    "common_distinct_paths": 2407,
+    "private_only_distinct_paths": 0,
+    "fixed_ci_only_distinct_paths": 0,
+    "private_delta_manifest_sha256": "20018d756817f8f430095b01812a785f5448a52d71a54039027c5cd6c4986b09",
+    "private_version_counts": [
+      {
+        "path": "roofmeasure/build.sh",
+        "versions": 3
+      },
+      {
+        "path": "roofmeasure/www/lib/structures.js",
+        "versions": 1
+      },
+      {
+        "path": "roofmeasure/www/tags.js",
+        "versions": 2
+      },
+      {
+        "path": "runtime/drivers/accessibility/hidden_backend.py",
+        "versions": 1
+      },
+      {
+        "path": "runtime/drivers/accessibility/public_backend.py",
+        "versions": 2
+      }
+    ],
+    "private_payload_publication": "NOT_PERFORMED_PENDING_REVIEW"
+  },
+  "private_sd_backup": {
+    "format": "BCREC1",
+    "cipher": "AES-256-GCM",
+    "bytes": 807075875,
+    "ciphertext_sha256": "59b464f2a4f48c45514a8930416c669ea10dc5942b57fe39e624bfa1bffebae3",
+    "plaintext_sha256": "ce8033b6d48fdec017fc259a2e100114d353894399b4db64a3e603b72296471d",
+    "authenticated_readback": "PASS",
+    "excluded_pending_catalog": false,
+    "key_retained_privately": true
+  },
+  "ignored_files": {
+    "preserved": 696,
+    "source_hash_comparison": "PASS"
+  },
+  "drive_sync": "BLOCKED_EMPTY_OAUTH_TOKEN",
+  "runtime_acceptance": "NOT_RUN",
+  "scope": "Fixed snapshots, not exhaustive future or deleted external artifacts. No private source payloads or decryption keys published."
+}
