@@ -219,6 +219,10 @@ The [previous README snapshot](docs/README_PRE_FLAGSHIP_20261212.md) is retained
 
 **Mission: reliable agentic automation for a truly accessible world.**
 
+## Runtime outcome integrity
+
+[Outcome contract](docs/RUNTIME_OUTCOME_CONTRACT.md): unknown requests, missing executors, unimplemented adapters and simulated notifications cannot report live completion. Failed steps stop dependent actions. Current offline acceptance does not certify Android operations, reminder scheduling, calendar integration or memory search.
+
 ### Runtime contract hardening
 
 The canonical in-process EventBus has explicit unsubscribe, idempotent subscription, once-per-publication callback delivery, failure isolation and aggregate counters without logging payloads or exception text. See [EventBus contract](docs/EVENTBUS_CONTRACT.md). CI also exercises reviewed pytest-style offline contracts in addition to unittest discovery. This is not a durable message queue or authorization mechanism.

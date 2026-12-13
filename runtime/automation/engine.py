@@ -21,8 +21,16 @@ class AutomationEngine:
             return {"ok": False, "intent": intent, "error": "no action registered"}
         try:
             result = fn(ctx)
+            if not isinstance(result, dict):
+                return {"ok": False, "intent": intent, "error": "invalid action result"}
+            result = dict(result)
             result.setdefault("intent", intent)
-            result.setdefault("ok", False)
+            # A simulated or unfinished action is never a live completion.
+            if result.get("stub") or (result.get("simulated") and not ctx.get("dry_run")):
+                result["ok"] = False
+                result.setdefault("error", "no verified live outcome")
+            else:
+                result["ok"] = result.get("ok") is True
             return result
         except Exception as exc:
             return {"ok": False, "intent": intent, "error": str(exc)}
@@ -62,16 +70,18 @@ class AutomationEngine:
         return notify(text)
 
     def _reminder_stub(self, ctx: Dict[str, Any]) -> Dict[str, Any]:
-        return {"action": "reminder", "scheduled": ctx.get("text", ""), "stub": True, "ok": True}
+        return {"action": "reminder", "stub": True, "ok": False, "error": "reminder scheduler not integrated"}
 
     def _calendar_stub(self, ctx: Dict[str, Any]) -> Dict[str, Any]:
-        return {"action": "calendar", "opened": True, "stub": True, "ok": True}
+        return {"action": "calendar", "stub": True, "ok": False, "error": "calendar adapter not integrated"}
 
     def _memory_stub(self, ctx: Dict[str, Any]) -> Dict[str, Any]:
-        return {"action": "memory", "query": ctx.get("text", ""), "stub": True, "ok": True}
+        return {"action": "memory", "stub": True, "ok": False, "error": "memory search adapter not integrated"}
 
     def _status(self, ctx: Dict[str, Any]) -> Dict[str, Any]:
         return {"action": "status", "ok": True, "message": "Broccoli Core online."}
 
     def health(self) -> Dict[str, Any]:
-        return {"registered_intents": sorted(self._actions.keys())}
+        return {"registered_intents": sorted(self._actions.keys()),
+                "unimplemented_intents": sorted(name for name, fn in self._actions.items()
+                                                if fn in (self._reminder_stub, self._calendar_stub, self._memory_stub))}
