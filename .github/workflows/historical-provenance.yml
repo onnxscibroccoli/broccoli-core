@@ -1,0 +1,44 @@
+name: Historical Git provenance
+on:
+  push:
+    branches: [main, 'audit/historical-artifact-catalog-20261212']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test provenance behavior against synthetic Git history
+        run: python3 -m unittest discover -s tests -p test_historical_catalog.py -v
+      - name: Check Git integrity
+        run: git fsck --full --no-reflogs
+      - name: Generate metadata-only catalog
+        run: |
+          python3 scripts/historical_catalog.py --repo . --out "$RUNNER_TEMP/provenance"
+          python3 - "$RUNNER_TEMP/provenance" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          s = json.loads((p / "summary.json").read_text())
+          for k, f in (("refs","refs"),("commits","commits"),("objects","objects"),("tree_edges","tree-edges"),("historical_paths","historical-paths"),("tool_path_versions","tool-paths")):
+              assert s[k] > 0
+              with (p / (f + ".jsonl")).open() as inp:
+                  assert sum(1 for line in inp if json.loads(line)) == s[k]
+          baseline = json.loads(pathlib.Path("docs/HISTORICAL_REFS.json").read_text())
+          with (p / "commits.jsonl").open() as inp:
+              commits = {json.loads(line)["commit"] for line in inp}
+          missing = [b["name"] for b in baseline["branches"] if b["sha"] not in commits]
+          assert not missing, f"Missing historical branch tips: {missing}"
+          print("Catalog counts, JSON and historical branch tips PASS")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: git-provenance-${{ github.sha }}
+          path: ${{ runner.temp }}/provenance
+          if-no-files-found: error
+          retention-days: 30

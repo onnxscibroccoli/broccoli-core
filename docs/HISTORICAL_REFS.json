@@ -1,0 +1,249 @@
+{
+  "baseline": "7d113c2ec733e38383657b756a8cc6b2f7043b2f",
+  "branches": [
+    {
+      "name": "accubook/voice-mode-v1",
+      "sha": "8847568d472902bf9f48dd540be7d67c050cf89f"
+    },
+    {
+      "name": "accubook/voice-mode-v1-temp",
+      "sha": "d98f9d574d82a1ca54bf1f0dfda7491fa37f36fd"
+    },
+    {
+      "name": "agent/grok-broccoli-runtime-consolidation-20261111",
+      "sha": "9516408f32a5e3a38a876c5c1225883b0654ee78"
+    },
+    {
+      "name": "alpha-testing",
+      "sha": "284b0cfadf501c3db5da0409abf73c5870f403fa"
+    },
+    {
+      "name": "c-off-device-loop",
+      "sha": "da7ed253b66bb8ee6055770180798c6119aa072e"
+    },
+    {
+      "name": "cern-signal-pipeline",
+      "sha": "c96df0634c064f4ed1df8ace4fa02c6e5891ea5a"
+    },
+    {
+      "name": "docs/agent-handoff-contract-20261118",
+      "sha": "78f32c8c95e1905b8e6d7b14121ea350b8ff1f0c"
+    },
+    {
+      "name": "docs/ownership-modularization-2026-10-04",
+      "sha": "2755cf34e074054e0c6e583f3dc4e4f0844e7b59"
+    },
+    {
+      "name": "feat/accubook-csv-contact-migration-20261107",
+      "sha": "5f2dc4c7414b50b0d2c8ef6cbf3b480eda0f46cb"
+    },
+    {
+      "name": "feat/accubook-custom-workflows-20261107",
+      "sha": "6e595513e8fed81cd156f2d7c123b438de243f61"
+    },
+    {
+      "name": "feat/accubook-integrated-crm-20261106",
+      "sha": "d0ee234f24659562a0cf7a97fdeadc219fb7f0d1"
+    },
+    {
+      "name": "feat/accubook-inventory-layers-20261107",
+      "sha": "8754f8931eb02d54fd01a93455e22a210d41e347"
+    },
+    {
+      "name": "feat/accubook-inventory-ledger-20261107",
+      "sha": "2c547cadda030de8f1dd4d89fd93b9bccf0f5974"
+    },
+    {
+      "name": "feat/accubook-local-annotations-jiggle-20261107",
+      "sha": "4dfe34b1ba200d3ef0d71c2400ab8a81fca8ecf8"
+    },
+    {
+      "name": "feat/accubook-modular-reporting-20261107",
+      "sha": "4f939446e9babca7b82bf1e89359bf08fac2c88f"
+    },
+    {
+      "name": "feat/accubook-offline-android-debug-20261105",
+      "sha": "78d15374349166b8755f8ad76ae855c69208cb30"
+    },
+    {
+      "name": "feat/accubook-onboarding-foundation-20261107",
+      "sha": "2833707420e63b98be1ac8866e3fcfeb7e47fbf4"
+    },
+    {
+      "name": "feat/accubook-security-accounting-ux-20261106",
+      "sha": "e99b70c024131981f7b602df9420b80c1cd2c53e"
+    },
+    {
+      "name": "feat/accubook-v05-frictionless-reporting-20261107",
+      "sha": "87d2ffa0cfa10b9a6eb49d3e6cddc8e9500faa98"
+    },
+    {
+      "name": "feat/accubook-v05-report-privacy-20261107",
+      "sha": "96b24262265e83faa9cf4616fe42a15472446dd5"
+    },
+    {
+      "name": "feat/accubook-workflows-20261106",
+      "sha": "d9cc6ced8cd61de64cb41779105f026c64465016"
+    },
+    {
+      "name": "feat/android-agent-action-cli",
+      "sha": "22e7fafd651ce2f13aa314c7858448f6b0a3afa9"
+    },
+    {
+      "name": "feat/android-agent-action-contract",
+      "sha": "58dc022acafda3e236bb5257565e2e044035d91e"
+    },
+    {
+      "name": "feat/android-mcp-supervisor",
+      "sha": "44b8c9b3602d8e4f7f7176bb78b5145b6df0a3d3"
+    },
+    {
+      "name": "feat/android-termux-rdc-supervisor",
+      "sha": "853349eabe157bde049105e9758ae70c99423296"
+    },
+    {
+      "name": "feat/application-intelligence-boundary",
+      "sha": "c3e7efd4aa3d79837b1cee493d1b65b634457f7a"
+    },
+    {
+      "name": "feat/cern-ecosystem-audit",
+      "sha": "ae483b8f85d2443c1b6c53ee74c9fcb33bb6bdee"
+    },
+    {
+      "name": "feat/encrypt-embed-reminders",
+      "sha": "3abc3cd501578240f301b482d278b446d38a9e26"
+    },
+    {
+      "name": "feat/hybrid-controller-20261014",
+      "sha": "63ac5cb13a1cef6e3d5196a40f32ae01d501da17"
+    },
+    {
+      "name": "feat/kernel-remember-harvest",
+      "sha": "a4072e3d793bf938ee58a2eb1ff4228a846b43f9"
+    },
+    {
+      "name": "feat/m3-vector-store-init",
+      "sha": "bd5293a8d2e1eb958dc553ef52e30975aa4019e1"
+    },
+    {
+      "name": "feat/ollama-ci-observatory-20261013",
+      "sha": "7b1d9d59edb5d035519e18d3fe0e11134b319724"
+    },
+    {
+      "name": "feat/omnikali-android-workstation",
+      "sha": "a3775b33e7d0554bd180650a674bb7c88e32f49d"
+    },
+    {
+      "name": "feat/parallax-acoustic-v2",
+      "sha": "a31d0acf3087ca218e7e0469fba2d657db9d74f5"
+    },
+    {
+      "name": "feat/parallax-distortion-apk",
+      "sha": "242f10f490b4476beae9e255d41c94f3a990153f"
+    },
+    {
+      "name": "feat/parallax-public-release-1.9.0",
+      "sha": "bef01924cccd4e810123bab0b78c9e326cafec87"
+    },
+    {
+      "name": "feat/parallax-v2-distinct-package",
+      "sha": "b76c7927e46de3ee528cca32dab83478fc8b4ab7"
+    },
+    {
+      "name": "feat/parallax-v21-sonar-overlay",
+      "sha": "5e0f8e213684eae21d37234ad6cc61b810bab971"
+    },
+    {
+      "name": "feat/parallax-v22-debug-provenance-20261111",
+      "sha": "38eb9dc7ffc66f58071b540a27af50e28c30fcbc"
+    },
+    {
+      "name": "feat/parallax-v22-sensing-bells-20261110",
+      "sha": "02b2eb622012dc1565f39e501a801ea5b38da307"
+    },
+    {
+      "name": "feat/portfolio-five-minute-watch-20261111",
+      "sha": "9173924ab10bbc427b6d6d0d7064ecd8f4ab4aee"
+    },
+    {
+      "name": "feat/portfolio-pr-inventory-20261111",
+      "sha": "6204fb869bb897339357f224e0f1ff06bfc55fc7"
+    },
+    {
+      "name": "feat/rdc-termux-rish-bridge",
+      "sha": "dded260145cf66de7a19c623847d4ffc32f106c1"
+    },
+    {
+      "name": "feat/retire-legacy-physical-rish-20261007",
+      "sha": "514d1ec6e03461b0b4f1e9a6ba5ad21ce675cc69"
+    },
+    {
+      "name": "feat/rish-canonical-live-evidence-20261006",
+      "sha": "2c42dc7061a5a27ab649e52ba192c74b6da38898"
+    },
+    {
+      "name": "feat/rish-canonical-wrapper",
+      "sha": "04deaeb32250bc8c87279aa6057d6ea59fc9f168"
+    },
+    {
+      "name": "feat/rish-controller-registry-20261019",
+      "sha": "2d3b595a3391736bc41ad17ffd2d266a84a8abbe"
+    },
+    {
+      "name": "feat/rish-rdc-transport-diagnostics",
+      "sha": "c0508b92bbf4d23f9719e8ce23c74773ff5f8df1"
+    },
+    {
+      "name": "feat/roofmeasure-dev",
+      "sha": "44a3392e97df82cb725324fd9030154525f1fc4a"
+    },
+    {
+      "name": "feat/ruto-virtual-surface",
+      "sha": "6c474d9a6f8da56826db6330d843526cdec2f4c0"
+    },
+    {
+      "name": "feature/agentic-takeover-v1",
+      "sha": "ffc961a16d8db344156d1ae85fea43c0918dda9d"
+    },
+    {
+      "name": "fix/accubook-emulator-smoke-section-tabs-20261107",
+      "sha": "61d2d62e0d22cbcd7e7875459571af939387cdd5"
+    },
+    {
+      "name": "fix/actions-logic-2026-10-03",
+      "sha": "13d4383d2160c214921b14d4b2897c024612aeb1"
+    },
+    {
+      "name": "fix/autojs-smoke-transient-rish",
+      "sha": "ed201ff6218653b58dbff5d11a5a4b4a3acaf720"
+    },
+    {
+      "name": "fix/parallax-overlay-nav-bar-insets",
+      "sha": "592fbda1830276dea39c4286b4a73da8c4f6f6c8"
+    },
+    {
+      "name": "fix/portfolio-inventory-main-snapshot-20261111",
+      "sha": "54efb189fcf04d090f3965860c454cdbe2445bcb"
+    },
+    {
+      "name": "grok-devops-phase1",
+      "sha": "d7a13162d6592f8124e19438d1f896dd60847463"
+    },
+    {
+      "name": "hardening/broccoli-action-boundary",
+      "sha": "5b44aee123b2143dc6121d0a9e00814fadce39c2"
+    },
+    {
+      "name": "hardening/broccoli-transport",
+      "sha": "e067cc084c5db664de55ddfdfedcf05316d0593e"
+    },
+    {
+      "name": "main",
+      "sha": "7d113c2ec733e38383657b756a8cc6b2f7043b2f"
+    },
+    {
+      "name": "portfolio/reviewer-readiness-20261111",
+      "sha": "f695a44b92e6aa53ab969f2ff7a99d5cbcbed62b"
+    }
+  ]
+}
