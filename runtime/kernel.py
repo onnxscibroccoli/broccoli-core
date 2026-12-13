@@ -30,7 +30,7 @@ class Kernel:
             def _fn(step: Step) -> bool:
                 ctx = dict(step.params or {})
                 ctx.setdefault("text", (step.params or {}).get("text", ""))
-                return bool(self.actions.run(name, ctx).get("ok"))
+                return self.actions.run(name, ctx).get("ok") is True
             return _fn
 
         for action in (

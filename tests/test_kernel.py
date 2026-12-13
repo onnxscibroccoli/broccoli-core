@@ -12,8 +12,9 @@ def test_kernel_bluetooth_dry():
     assert "action" not in out  # no second actuator
 
 
-def test_kernel_unknown_still_ticks():
+def test_kernel_unknown_is_unresolved():
     k = Kernel()
     out = k.tick("asdf qwer", dry_run=True)
-    assert out["ok"] is True
+    assert out["ok"] is False
     assert out["intent"] == "unknown"
+    assert out["schema_run"]["status"] == "unresolved"
