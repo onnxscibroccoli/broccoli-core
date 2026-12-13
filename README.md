@@ -148,3 +148,7 @@ Preservation precedes consolidation. The device's all-ref Git bundle was created
 The provenance CI also indexes historical path versions and tool candidates. See the [Actions artifact inventory](docs/HISTORICAL_ACTIONS_ARTIFACTS.json) and [RDC reconciliation evidence](docs/HISTORICAL_ARTIFACT_AUDIT.md). No local-only recovered content is published automatically.
 
 A versioned [historical tool-path register](docs/HISTORICAL_TOOL_PATHS.jsonl) retains 3,092 tool-candidate path versions (2,407 distinct paths) from verified CI. Synthetic regression tests verify deleted, renamed, aliased and branch-only path coverage. The register is a historical provenance index, not an executable tool allowlist.
+
+## Reconciled recovery receipt
+
+[HISTORICAL_RECONCILIATION_RECEIPT.json](docs/HISTORICAL_RECONCILIATION_RECEIPT.json) records the completed private reconciliation, encrypted SD backup and successful post-merge CI. All 2,407 distinct tool-candidate paths in the reconciled device snapshot match the versioned remote path register. Nine additional historical versions across five already-listed paths remain preserved privately pending content review. The fixed-snapshot union comprises 3,101 path/version records; this is not a count of working tools.

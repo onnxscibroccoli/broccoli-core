@@ -56,3 +56,7 @@ The enhanced provenance workflow [49066371211](https://github.com/onnxscibroccol
 ## Follow-up preservation and acceptance
 
 The final December 12 provenance and offline regression runs 49066601418 and 49066605033 both passed. The original 696 ignored paths were privately archived and verified file-by-file against source hashes (696/696, 2,662,400-byte tar). Private archive SHA-256: `e2c15050af9839addbefa6eff622feaeaa14274cbbdddf585b9957d6db3aebf7`. No ignored content is published. Workflow-run metadata snapshot contains 1,689 records. The permanent tool-path register is now versioned in Git. The Termux rclone Drive connection has an empty OAuth token; cloud synchronization has not occurred.
+
+## Post-merge receipt
+
+PR #122 merged as `c49b6bc6062a5fc8c9ba1deb88ad2db12c1e27cd`; main provenance run 49067311901 and offline CI 49067311851 both passed. The reconciled private catalog completed with 7,663 historical path versions and 3,100 tool-candidate versions. All 2,407 distinct tool paths agree with the fixed GitHub registry. The encrypted external-SD backup passed authenticated readback, including the completed reconciled catalog. See [the machine-readable receipt](HISTORICAL_RECONCILIATION_RECEIPT.json). The private nine-version delta is derived from the two preserved catalogs; the underlying contents are not published. Cloud sync remains blocked by missing authorization. This does not establish historical tool execution or deployment readiness.
