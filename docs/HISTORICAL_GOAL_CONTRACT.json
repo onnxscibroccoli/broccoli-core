@@ -1258,84 +1258,85 @@
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/brocc",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "coordination"
     },
     {
       "path": "bin/broccoli",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/broccoli",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "providers"
     },
     {
       "path": "bin/broccoli-dirtyinit",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/broccoli-dirtyinit",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "HISTORICAL_EXPERIMENT_ONLY",
+      "production_disposition": "PRESERVE_PROVENANCE_ONLY_NON_ROOT_PRODUCT_EXCLUDED"
     },
     {
       "path": "bin/broccoli-rish",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/broccoli-rish",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "rish"
     },
     {
       "path": "bin/broccoli-supervisor",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/broccoli-supervisor",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "recovery"
     },
     {
       "path": "bin/broccoli-sync",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/broccoli-sync",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "sync"
     },
     {
       "path": "bin/killall_broccoli",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/killall_broccoli",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "recovery"
     },
     {
       "path": "bin/omnikali-mcp-supervisor",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/omnikali-mcp-supervisor",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "mobile_mcp"
     },
     {
       "path": "bin/take-origin",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/take-origin",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "sync"
     },
     {
       "path": "bin/watchme",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/watchme",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "watchme"
     },
     {
       "path": "bin/wire",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/wire",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "clipboard"
     },
     {
       "path": "bin/xai-oauth",
       "status": "tracked_path_not_currently_accepted",
       "name": "bin/xai-oauth",
       "kind": "baseline_bin",
-      "goal": "UNCLASSIFIED"
+      "goal": "providers"
     },
     {
       "name": "broccoli status",
@@ -1410,12 +1411,12 @@
       "goal": "watchme"
     }
   ],
-  "classification_note": "Goal labels on tool declarations are provisional name-based routing, not verified equivalence. UNCLASSIFIED remains visible. No source or command removed. No device tests or benchmark performed.",
+  "classification_note": "Goal labels on tool declarations are provisional name-based routing, not verified equivalence. UNCLASSIFIED remains visible. No source or command removed. No device tests or benchmark performed. Baseline bin associations are provisional; the historical privileged experiment is recorded separately, not an active product feature.",
   "selection_policy": "Preserve original artifacts, prefer historically proven direct Shizuku/Rish under supported permissions, compare equivalent implementations using outcome correctness, latency, resources, failure behavior, authorization and isolation. Never replace merely because newer. Preserve alternatives in history; no forced routing or unsupported access.",
   "counts": {
     "goals": 28,
     "tool_declarations": 98,
-    "unclassified": 12
+    "unclassified": 0
   },
   "device_acceptance": "DEFERRED_BY_OWNER"
 }
