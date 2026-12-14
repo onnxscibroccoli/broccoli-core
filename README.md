@@ -226,3 +226,7 @@ The [previous README snapshot](docs/README_PRE_FLAGSHIP_20261212.md) is retained
 ### Runtime contract hardening
 
 The canonical in-process EventBus has explicit unsubscribe, idempotent subscription, once-per-publication callback delivery, failure isolation and aggregate counters without logging payloads or exception text. See [EventBus contract](docs/EVENTBUS_CONTRACT.md). CI also exercises reviewed pytest-style offline contracts in addition to unittest discovery. This is not a durable message queue or authorization mechanism.
+
+### Historical capability continuity
+
+The [historical goal contract](docs/HISTORICAL_GOAL_CONTRACT.md) maps the original eight-phase runtime roadmap, competing M0–M10 milestone schemes and tool declarations to stable capability IDs. Original direct Shizuku/Rish remains the preferred restoration candidate, with alternatives evaluated only against equivalent authorized outcomes and measured resource costs. The [machine-readable contract](docs/HISTORICAL_GOAL_CONTRACT.json) preserves unresolved goals and missing tools instead of silently dropping them.
