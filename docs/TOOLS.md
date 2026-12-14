@@ -296,3 +296,7 @@ The [declaration audit](DECLARED_TOOLS_AUDIT.md) also distinguishes 14 commands 
 ## Goal continuity crosswalk
 
 See [HISTORICAL_GOAL_CONTRACT.json](HISTORICAL_GOAL_CONTRACT.json) for all 98 declaration rows from the declared-tool audit and provisional capability associations. This supplements rather than replaces historical path and tool inventories. No new runtime acceptance is asserted.
+
+## Branch-specific recovery leads
+
+[Historical branch lineage](HISTORICAL_BRANCH_LINEAGE.md) preserves name-similarity leads for missing historical tools. No exact missing basename was recovered in the 14 selected branch tips. Alias candidates are not verified equivalence.
