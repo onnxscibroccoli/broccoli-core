@@ -1,0 +1,856 @@
+{
+  "schema": "broccoli-historical-branch-lineage-v1",
+  "baseline": "81856caec90b1bc6893fbd8b98ab073d95cd9e07",
+  "branch_refs": [
+    {
+      "name": "accubook/voice-mode-v1-temp",
+      "commit": "d98f9d574d82a1ca54bf1f0dfda7491fa37f36fd"
+    },
+    {
+      "name": "accubook/voice-mode-v1",
+      "commit": "8847568d472902bf9f48dd540be7d67c050cf89f"
+    },
+    {
+      "name": "agent/grok-broccoli-runtime-consolidation-20261111",
+      "commit": "9516408f32a5e3a38a876c5c1225883b0654ee78"
+    },
+    {
+      "name": "alpha-testing",
+      "commit": "284b0cfadf501c3db5da0409abf73c5870f403fa"
+    },
+    {
+      "name": "audit/historical-artifact-catalog-20261212",
+      "commit": "75345f72944c1b5916ed408e0c98bcb21ef2f5f7"
+    },
+    {
+      "name": "audit/historical-goal-contract-pass1",
+      "commit": "27b9be07991002cc36c6023f1f5ccd157072cec4"
+    },
+    {
+      "name": "audit/historical-reconciliation-receipt-20261212",
+      "commit": "b5fe05f71c45372119fa2ce2b99b0cd51b9281ba"
+    },
+    {
+      "name": "c-off-device-loop",
+      "commit": "da7ed253b66bb8ee6055770180798c6119aa072e"
+    },
+    {
+      "name": "cern-signal-pipeline",
+      "commit": "c96df0634c064f4ed1df8ace4fa02c6e5891ea5a"
+    },
+    {
+      "name": "docs/agent-handoff-contract-20261118",
+      "commit": "78f32c8c95e1905b8e6d7b14121ea350b8ff1f0c"
+    },
+    {
+      "name": "docs/flagship-capability-audit-20261212",
+      "commit": "8f34553f81b7718199da295b3584bbbbb192d090"
+    },
+    {
+      "name": "docs/ownership-modularization-2026-10-04",
+      "commit": "2755cf34e074054e0c6e583f3dc4e4f0844e7b59"
+    },
+    {
+      "name": "feat/accubook-csv-contact-migration-20261107",
+      "commit": "5f2dc4c7414b50b0d2c8ef6cbf3b480eda0f46cb"
+    },
+    {
+      "name": "feat/accubook-custom-workflows-20261107",
+      "commit": "6e595513e8fed81cd156f2d7c123b438de243f61"
+    },
+    {
+      "name": "feat/accubook-integrated-crm-20261106",
+      "commit": "d0ee234f24659562a0cf7a97fdeadc219fb7f0d1"
+    },
+    {
+      "name": "feat/accubook-inventory-layers-20261107",
+      "commit": "8754f8931eb02d54fd01a93455e22a210d41e347"
+    },
+    {
+      "name": "feat/accubook-inventory-ledger-20261107",
+      "commit": "2c547cadda030de8f1dd4d89fd93b9bccf0f5974"
+    },
+    {
+      "name": "feat/accubook-local-annotations-jiggle-20261107",
+      "commit": "4dfe34b1ba200d3ef0d71c2400ab8a81fca8ecf8"
+    },
+    {
+      "name": "feat/accubook-modular-reporting-20261107",
+      "commit": "4f939446e9babca7b82bf1e89359bf08fac2c88f"
+    },
+    {
+      "name": "feat/accubook-offline-android-debug-20261105",
+      "commit": "78d15374349166b8755f8ad76ae855c69208cb30"
+    },
+    {
+      "name": "feat/accubook-onboarding-foundation-20261107",
+      "commit": "2833707420e63b98be1ac8866e3fcfeb7e47fbf4"
+    },
+    {
+      "name": "feat/accubook-security-accounting-ux-20261106",
+      "commit": "e99b70c024131981f7b602df9420b80c1cd2c53e"
+    },
+    {
+      "name": "feat/accubook-v05-frictionless-reporting-20261107",
+      "commit": "87d2ffa0cfa10b9a6eb49d3e6cddc8e9500faa98"
+    },
+    {
+      "name": "feat/accubook-v05-report-privacy-20261107",
+      "commit": "96b24262265e83faa9cf4616fe42a15472446dd5"
+    },
+    {
+      "name": "feat/accubook-workflows-20261106",
+      "commit": "d9cc6ced8cd61de64cb41779105f026c64465016"
+    },
+    {
+      "name": "feat/android-agent-action-cli",
+      "commit": "22e7fafd651ce2f13aa314c7858448f6b0a3afa9"
+    },
+    {
+      "name": "feat/android-agent-action-contract",
+      "commit": "58dc022acafda3e236bb5257565e2e044035d91e"
+    },
+    {
+      "name": "feat/android-mcp-supervisor",
+      "commit": "44b8c9b3602d8e4f7f7176bb78b5145b6df0a3d3"
+    },
+    {
+      "name": "feat/android-termux-rdc-supervisor",
+      "commit": "853349eabe157bde049105e9758ae70c99423296"
+    },
+    {
+      "name": "feat/application-intelligence-boundary",
+      "commit": "c3e7efd4aa3d79837b1cee493d1b65b634457f7a"
+    },
+    {
+      "name": "feat/cern-ecosystem-audit",
+      "commit": "ae483b8f85d2443c1b6c53ee74c9fcb33bb6bdee"
+    },
+    {
+      "name": "feat/encrypt-embed-reminders",
+      "commit": "3abc3cd501578240f301b482d278b446d38a9e26"
+    },
+    {
+      "name": "feat/hybrid-controller-20261014",
+      "commit": "63ac5cb13a1cef6e3d5196a40f32ae01d501da17"
+    },
+    {
+      "name": "feat/kernel-remember-harvest",
+      "commit": "a4072e3d793bf938ee58a2eb1ff4228a846b43f9"
+    },
+    {
+      "name": "feat/m3-vector-store-init",
+      "commit": "bd5293a8d2e1eb958dc553ef52e30975aa4019e1"
+    },
+    {
+      "name": "feat/ollama-ci-observatory-20261013",
+      "commit": "7b1d9d59edb5d035519e18d3fe0e11134b319724"
+    },
+    {
+      "name": "feat/omnikali-android-workstation",
+      "commit": "a3775b33e7d0554bd180650a674bb7c88e32f49d"
+    },
+    {
+      "name": "feat/parallax-acoustic-v2",
+      "commit": "a31d0acf3087ca218e7e0469fba2d657db9d74f5"
+    },
+    {
+      "name": "feat/parallax-distortion-apk",
+      "commit": "242f10f490b4476beae9e255d41c94f3a990153f"
+    },
+    {
+      "name": "feat/parallax-public-release-1.9.0",
+      "commit": "bef01924cccd4e810123bab0b78c9e326cafec87"
+    },
+    {
+      "name": "feat/parallax-v2-distinct-package",
+      "commit": "b76c7927e46de3ee528cca32dab83478fc8b4ab7"
+    },
+    {
+      "name": "feat/parallax-v21-sonar-overlay",
+      "commit": "5e0f8e213684eae21d37234ad6cc61b810bab971"
+    },
+    {
+      "name": "feat/parallax-v22-debug-provenance-20261111",
+      "commit": "38eb9dc7ffc66f58071b540a27af50e28c30fcbc"
+    },
+    {
+      "name": "feat/parallax-v22-sensing-bells-20261110",
+      "commit": "02b2eb622012dc1565f39e501a801ea5b38da307"
+    },
+    {
+      "name": "feat/portfolio-five-minute-watch-20261111",
+      "commit": "9173924ab10bbc427b6d6d0d7064ecd8f4ab4aee"
+    },
+    {
+      "name": "feat/portfolio-pr-inventory-20261111",
+      "commit": "6204fb869bb897339357f224e0f1ff06bfc55fc7"
+    },
+    {
+      "name": "feat/rdc-termux-rish-bridge",
+      "commit": "dded260145cf66de7a19c623847d4ffc32f106c1"
+    },
+    {
+      "name": "feat/retire-legacy-physical-rish-20261007",
+      "commit": "514d1ec6e03461b0b4f1e9a6ba5ad21ce675cc69"
+    },
+    {
+      "name": "feat/rish-canonical-live-evidence-20261006",
+      "commit": "2c42dc7061a5a27ab649e52ba192c74b6da38898"
+    },
+    {
+      "name": "feat/rish-canonical-wrapper",
+      "commit": "04deaeb32250bc8c87279aa6057d6ea59fc9f168"
+    },
+    {
+      "name": "feat/rish-controller-registry-20261019",
+      "commit": "2d3b595a3391736bc41ad17ffd2d266a84a8abbe"
+    },
+    {
+      "name": "feat/rish-rdc-transport-diagnostics",
+      "commit": "c0508b92bbf4d23f9719e8ce23c74773ff5f8df1"
+    },
+    {
+      "name": "feat/roofmeasure-dev",
+      "commit": "44a3392e97df82cb725324fd9030154525f1fc4a"
+    },
+    {
+      "name": "feat/ruto-virtual-surface",
+      "commit": "6c474d9a6f8da56826db6330d843526cdec2f4c0"
+    },
+    {
+      "name": "feature/agentic-takeover-v1",
+      "commit": "ffc961a16d8db344156d1ae85fea43c0918dda9d"
+    },
+    {
+      "name": "fix/accubook-emulator-smoke-section-tabs-20261107",
+      "commit": "61d2d62e0d22cbcd7e7875459571af939387cdd5"
+    },
+    {
+      "name": "fix/actions-logic-2026-10-03",
+      "commit": "13d4383d2160c214921b14d4b2897c024612aeb1"
+    },
+    {
+      "name": "fix/autojs-smoke-transient-rish",
+      "commit": "ed201ff6218653b58dbff5d11a5a4b4a3acaf720"
+    },
+    {
+      "name": "fix/eventbus-lifecycle-ci-20261212",
+      "commit": "5c6c42141c08ee7c8f48505159db71fc87c3c6a5"
+    },
+    {
+      "name": "fix/parallax-overlay-nav-bar-insets",
+      "commit": "592fbda1830276dea39c4286b4a73da8c4f6f6c8"
+    },
+    {
+      "name": "fix/portfolio-inventory-main-snapshot-20261111",
+      "commit": "54efb189fcf04d090f3965860c454cdbe2445bcb"
+    },
+    {
+      "name": "fix/runtime-outcome-contract-20261212",
+      "commit": "3fb1b85fc5f00f1514d6b05f14bcbf06b56cd106"
+    },
+    {
+      "name": "grok-devops-phase1",
+      "commit": "d7a13162d6592f8124e19438d1f896dd60847463"
+    },
+    {
+      "name": "hardening/broccoli-action-boundary",
+      "commit": "5b44aee123b2143dc6121d0a9e00814fadce39c2"
+    },
+    {
+      "name": "hardening/broccoli-transport",
+      "commit": "e067cc084c5db664de55ddfdfedcf05316d0593e"
+    },
+    {
+      "name": "main",
+      "commit": "81856caec90b1bc6893fbd8b98ab073d95cd9e07"
+    },
+    {
+      "name": "portfolio/reviewer-readiness-20261111",
+      "commit": "f695a44b92e6aa53ab969f2ff7a99d5cbcbed62b"
+    }
+  ],
+  "reviewed_branches": [
+    {
+      "branch": "agent/grok-broccoli-runtime-consolidation-20261111",
+      "commit": "9516408f32a5e3a38a876c5c1225883b0654ee78",
+      "tree_entries": 6034,
+      "exact_missing_basename_matches": 0,
+      "note": "Principal architect analysis and disjoint agent scopes; static evidence only.",
+      "artifacts": [
+        {
+          "path": "docs/GROK_RUNTIME_CONSOLIDATION.md",
+          "blob": "f30a805f8a5b19c20bbbd72636cebe877c62e671",
+          "evidence": "CONTENT_RETRIEVED"
+        },
+        {
+          "path": "docs/GROK_AGENT_DISTRIBUTION.md",
+          "blob": "5483853464792f5f69bb8f0dbbb2f38517ec507a",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "alpha-testing",
+      "commit": "284b0cfadf501c3db5da0409abf73c5870f403fa",
+      "tree_entries": 5785,
+      "exact_missing_basename_matches": 0,
+      "note": "Static curated reference catalog, optional star filtering and durable workspace goals.",
+      "artifacts": [
+        {
+          "path": "runtime/knowledge/references/README.md",
+          "blob": "71a826e08f99149bb805b4624aaff7b311d6f1e1",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "c-off-device-loop",
+      "commit": "da7ed253b66bb8ee6055770180798c6119aa072e",
+      "tree_entries": 5814,
+      "exact_missing_basename_matches": 0,
+      "note": "Off-device task plane, thin client and durable workspace spike; deployment not established.",
+      "artifacts": [
+        {
+          "path": "runtime/off_device/C1.md",
+          "blob": "082c05f7b13962dcaa3fdf817689a48ace490535",
+          "evidence": "CONTENT_RETRIEVED"
+        },
+        {
+          "path": "runtime/off_device/spike/SPIKE.md",
+          "blob": "3b2c9a0a4035348ee1eb864c440d980b15800999",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "feat/application-intelligence-boundary",
+      "commit": "c3e7efd4aa3d79837b1cee493d1b65b634457f7a",
+      "tree_entries": 5932,
+      "exact_missing_basename_matches": 0,
+      "note": "Single-instance supervisor, verified process identity, recovery and distinct reboot acceptance.",
+      "artifacts": [
+        {
+          "path": "docs/ANDROID_SELF_HEALING.md",
+          "blob": "1b6bf492048311c957998adca63a2a279f2a9b7c",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "feat/encrypt-embed-reminders",
+      "commit": "3abc3cd501578240f301b482d278b446d38a9e26",
+      "tree_entries": 5884,
+      "exact_missing_basename_matches": 0,
+      "note": "Optional encrypted vector index candidate; compatibility and key lifecycle remain open.",
+      "artifacts": [
+        {
+          "path": "runtime/memory/vectors.py",
+          "blob": "ac6562bf2ccd0e8d7389bb07d791b2b7d2b1b64d",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "feat/hybrid-controller-20261014",
+      "commit": "63ac5cb13a1cef6e3d5196a40f32ae01d501da17",
+      "tree_entries": 6023,
+      "exact_missing_basename_matches": 0,
+      "note": "Optional controller transport tests and strict certificate compatibility change (tip metadata).",
+      "artifacts": [
+        {
+          "path": "hybrid/tests/test_transport.py",
+          "blob": null,
+          "evidence": "PATH_OR_TIP_METADATA"
+        }
+      ]
+    },
+    {
+      "branch": "feat/kernel-remember-harvest",
+      "commit": "a4072e3d793bf938ee58a2eb1ff4228a846b43f9",
+      "tree_entries": 5877,
+      "exact_missing_basename_matches": 0,
+      "note": "Memory-search schema and query-parameter candidate; compare with current runtime outcomes.",
+      "artifacts": [
+        {
+          "path": "runtime/intent_schema.py",
+          "blob": "a5a87ea1ec53cf89e8036e4cea573d07e09cc53b",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "feat/retire-legacy-physical-rish-20261007",
+      "commit": "514d1ec6e03461b0b4f1e9a6ba5ad21ce675cc69",
+      "tree_entries": 5957,
+      "exact_missing_basename_matches": 0,
+      "note": "Historical report: 251 archived paths preserved and guarded; 143 offline tests reported passing.",
+      "artifacts": [
+        {
+          "path": "docs/PHYSICAL_RISH_RETIREMENT.md",
+          "blob": "a9baf0d65026d845697f24c795602a57d462d348",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "feat/rish-canonical-live-evidence-20261006",
+      "commit": "2c42dc7061a5a27ab649e52ba192c74b6da38898",
+      "tree_entries": 5955,
+      "exact_missing_basename_matches": 0,
+      "note": "Historical receipt distinguishes direct Termux wrapper PASS from separate RDC caller PASS; not display proof.",
+      "artifacts": [
+        {
+          "path": "docs/validation/RISH_CANONICAL_LIVE_EVIDENCE_2026-10-06.md",
+          "blob": "35dcd3183f36a64cbf0c5675f41f50e78896d932",
+          "evidence": "CONTENT_RETRIEVED"
+        }
+      ]
+    },
+    {
+      "branch": "feat/rish-canonical-wrapper",
+      "commit": "04deaeb32250bc8c87279aa6057d6ea59fc9f168",
+      "tree_entries": 5917,
+      "exact_missing_basename_matches": 0,
+      "note": "Canonical wrapper candidate (tip metadata).",
+      "artifacts": [
+        {
+          "path": "lib/rish_run.sh",
+          "blob": null,
+          "evidence": "PATH_OR_TIP_METADATA"
+        }
+      ]
+    },
+    {
+      "branch": "feat/rish-controller-registry-20261019",
+      "commit": "2d3b595a3391736bc41ad17ffd2d266a84a8abbe",
+      "tree_entries": 6026,
+      "exact_missing_basename_matches": 0,
+      "note": "Optional controller registry, tests-only claim in tip metadata.",
+      "artifacts": [
+        {
+          "path": "tests/test_rish_controller_registry.py",
+          "blob": null,
+          "evidence": "PATH_OR_TIP_METADATA"
+        },
+        {
+          "path": "tools/rish_controller_registry.py",
+          "blob": null,
+          "evidence": "PATH_OR_TIP_METADATA"
+        }
+      ]
+    },
+    {
+      "branch": "feat/ruto-virtual-surface",
+      "commit": "6c474d9a6f8da56826db6330d843526cdec2f4c0",
+      "tree_entries": 5941,
+      "exact_missing_basename_matches": 0,
+      "note": "Later optional Ruto branch; not prerequisite for original direct display lineage.",
+      "artifacts": [
+        {
+          "path": "tools/rish_display.py",
+          "blob": null,
+          "evidence": "PATH_OR_TIP_METADATA"
+        }
+      ]
+    },
+    {
+      "branch": "feature/agentic-takeover-v1",
+      "commit": "ffc961a16d8db344156d1ae85fea43c0918dda9d",
+      "tree_entries": 5789,
+      "exact_missing_basename_matches": 0,
+      "note": "Historical state machine and authorization-gate objective; prompt is only a short description.",
+      "artifacts": [
+        {
+          "path": "prompts/AGENTIC_TAKEOVER.md",
+          "blob": "093a371713640fe7aa1ce9e2be6d1566edeafdce",
+          "evidence": "CONTENT_RETRIEVED"
+        },
+        {
+          "path": "tests/test_agentic_takeover.py",
+          "blob": null,
+          "evidence": "PATH_OR_TIP_METADATA"
+        }
+      ]
+    },
+    {
+      "branch": "grok-devops-phase1",
+      "commit": "d7a13162d6592f8124e19438d1f896dd60847463",
+      "tree_entries": 5941,
+      "exact_missing_basename_matches": 0,
+      "note": "Collection-only status entry point (tip metadata).",
+      "artifacts": [
+        {
+          "path": "bin/brocc",
+          "blob": null,
+          "evidence": "PATH_OR_TIP_METADATA"
+        }
+      ]
+    }
+  ],
+  "availability": {
+    "as_of": "2026-12-14",
+    "source": "owner statement",
+    "scope": "project access; not public service outage",
+    "aws": "CURRENTLY_UNAVAILABLE",
+    "oci": "CURRENTLY_UNAVAILABLE",
+    "policy": "No AWS/OCI dependency for current local Android or offline CI; retain historical goals; other cloud services optional and separately verified."
+  },
+  "missing_exact_targets": [
+    "broccoli_accept.py",
+    "broccoli_agent_loop.py",
+    "broccoli_brocc.py",
+    "broccoli_clean_stdout.py",
+    "broccoli_clip_prompt.py",
+    "broccoli_clipboard.py",
+    "broccoli_clipboard_test.py",
+    "broccoli_docs_build.py",
+    "broccoli_google_job.py",
+    "broccoli_google_smoke.py",
+    "broccoli_grok_send_doc.py",
+    "broccoli_loop_gate.py",
+    "broccoli_pull_clip.py",
+    "broccoli_reply_ok.py",
+    "broccoli_task.py",
+    "broccoli_thread_append.py",
+    "broccoli_ui.py"
+  ],
+  "alias_candidates": [
+    {
+      "target": "broccoli_task.py",
+      "path": "BroccoliWorkspaceBackup/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clip_prompt.py",
+      "path": "BroccoliWorkspaceBackup/clip_promt.py",
+      "blob": "d37eaee1836a5e0c5af7371a622f788d47fc48fd",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clipboard.py",
+      "path": "BroccoliWorkspaceBackup/clipboard.sh",
+      "blob": "9d6ddcc9552cb1c9ba0def02b8e8ec3e5ff5ce4c",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "BroccoliWorkspaceBackup/tools/agent_loop.sh",
+      "blob": "758ddc2838ae00c8d719c189fcb97c337a9e240a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "BroccoliWorkspaceBackup/state/walk_stage_5/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "BroccoliWorkspaceBackup/state/walk_stage_4/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "BroccoliWorkspaceBackup/state/walk_stage_2/broccoli_ui_dump.py",
+      "blob": "ae9048703b58586712b2e049b014d4ace1bd8edc",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "BroccoliWorkspaceBackup/state/walk_stage_1/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "BroccoliWorkspaceBackup/state/walk_stage_0/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "BroccoliWorkspaceBackup/state/walk_stage/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clipboard.py",
+      "path": "BroccoliWorkspaceBackup/modules/clipboard_read.py",
+      "blob": "36f5c756f20b2fd0c885a8bf25f18f4990699f39",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "BroccoliWorkspaceBackup/lib/agent_loop.py",
+      "blob": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "BroccoliWorkspaceBackup/lib/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "BroccoliWorkspaceBackup/lib/_pinned_from_walk/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_205153/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_205026/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_204900/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_203923/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_203609/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_203142/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_202834/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_202834/broccoli/lib/agent_loop.py",
+      "blob": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_202630/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_202630/broccoli/lib/agent_loop.py",
+      "blob": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_195027/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_195027/broccoli/lib/agent_loop.py",
+      "blob": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_194820/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_194646/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_194028/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_191110/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_191110/broccoli/tools/agent_loop.sh",
+      "blob": "758ddc2838ae00c8d719c189fcb97c337a9e240a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_190956/broccoli/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_190956/broccoli/tools/agent_loop.sh",
+      "blob": "758ddc2838ae00c8d719c189fcb97c337a9e240a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/pull/bundle_20260707_190956/broccoli/lib/agent_loop.py",
+      "blob": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "Agent/Broccoli/mirror/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/mirror/tools/agent_loop.sh",
+      "blob": "758ddc2838ae00c8d719c189fcb97c337a9e240a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "Agent/Broccoli/mirror/lib/agent_loop.py",
+      "blob": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clip_prompt.py",
+      "path": "clip_promt.py",
+      "blob": "d37eaee1836a5e0c5af7371a622f788d47fc48fd",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clipboard.py",
+      "path": "clipboard.sh",
+      "blob": "9d6ddcc9552cb1c9ba0def02b8e8ec3e5ff5ce4c",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "lib/agent_loop.py",
+      "blob": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "lib/_pinned_from_walk/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "lib/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clipboard.py",
+      "path": "modules/clipboard_read.py",
+      "blob": "36f5c756f20b2fd0c885a8bf25f18f4990699f39",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "state/walk_stage_5/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "state/walk_stage_1/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "state/walk_stage_0/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "state/walk_stage/broccoli_ui_dump.py",
+      "blob": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_ui.py",
+      "path": "state/walk_stage_2/broccoli_ui_dump.py",
+      "blob": "ae9048703b58586712b2e049b014d4ace1bd8edc",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_agent_loop.py",
+      "path": "tools/agent_loop.sh",
+      "blob": "758ddc2838ae00c8d719c189fcb97c337a9e240a",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_task.py",
+      "path": "state/walk_stage_4/broccoli_task_queue.py",
+      "blob": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clipboard.py",
+      "path": "runtime/clipboard/clipboard_command_loop.sh",
+      "blob": "c2ae2ab958d02dbe12c869273b9eb461c038d938",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clipboard.py",
+      "path": "modules/clipboard_read.py",
+      "blob": "63d801b40baffbc740bb692dd2d3b6ca7c9a4a48",
+      "status": "NAME_SIMILARITY_ONLY"
+    },
+    {
+      "target": "broccoli_clipboard.py",
+      "path": "BroccoliWorkspaceBackup/modules/clipboard_read.py",
+      "blob": "c1651d1f58c290e50c699f592615d07b1acf735c",
+      "status": "NAME_SIMILARITY_ONLY"
+    }
+  ],
+  "counts": {
+    "branch_refs": 67,
+    "reviewed_branches": 14,
+    "missing_exact_targets": 17,
+    "exact_matches_in_reviewed_tips": 0,
+    "alias_path_versions": 54,
+    "alias_paths": 52,
+    "targets_with_alias_candidates": 5
+  },
+  "device_acceptance": "DEFERRED",
+  "limitations": "14 selected branch-tip trees checked, not complete all-commit semantic review. Name similarity is not functional equivalence. Null blob indicates metadata-only lead. No device tests, cloud deployment or benchmarks."
+}

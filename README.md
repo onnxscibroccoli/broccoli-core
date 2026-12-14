@@ -230,3 +230,7 @@ The canonical in-process EventBus has explicit unsubscribe, idempotent subscript
 ### Historical capability continuity
 
 The [historical goal contract](docs/HISTORICAL_GOAL_CONTRACT.md) maps the original eight-phase runtime roadmap, competing M0–M10 milestone schemes and tool declarations to stable capability IDs. Original direct Shizuku/Rish remains the preferred restoration candidate, with alternatives evaluated only against equivalent authorized outcomes and measured resource costs. The [machine-readable contract](docs/HISTORICAL_GOAL_CONTRACT.json) preserves unresolved goals and missing tools instead of silently dropping them.
+
+### Branch lineage and infrastructure availability
+
+[Historical branch lineage (pass 2)](docs/HISTORICAL_BRANCH_LINEAGE.md) records historical source candidates and missing-tool recovery leads. AWS and OCI are currently unavailable to this project as of 2026-12-14. Preserve historical targets without requiring either for local Android development or offline CI. Direct Shizuku/Rish remains the preferred restoration candidate; alternate controllers and cloud services are optional.
