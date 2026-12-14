@@ -1,0 +1,1422 @@
+{
+  "schema": "broccoli-historical-goal-contract-v1",
+  "baseline_commit": "126a5827ed06bd1f639eea22493664164e8325af",
+  "scope": "Pass 1: main source tree and directly inspected historical specifications/issues; existing all-ref catalog is linked, not replaced.",
+  "source_docs": [
+    {
+      "path": "docs/ROADMAP.md",
+      "blob": "5012620f35caa4678e41b7af2fd72be490345bd7"
+    },
+    {
+      "path": "docs/VISION.md",
+      "blob": "728f547409c5d74ca72dd43c4f26f39eb105c9f0"
+    },
+    {
+      "path": "docs/INTENT_AUTOMATION_NORTH_STAR.md",
+      "blob": "3cd5f7de0a5cb3db1f8e1e3aec379555c1f9636b"
+    },
+    {
+      "path": "runtime/PHASE4_ROADMAP.md",
+      "blob": "81ece498fa9d8071c3ebc25cd8cfe84c4629c689"
+    },
+    {
+      "path": "research/ROADMAP.md",
+      "blob": "4bce6210fc5b204099b35799f53d69fbd05508d9"
+    },
+    {
+      "path": "spec/BUILD_SPEC.md",
+      "blob": "0f902260370a2d38c019d70f1b8695f5f9d9cfd0"
+    },
+    {
+      "path": "docs/GOALS_STATUS.md",
+      "blob": "018df300826d90b98890e1748092d8ecacfb2d6f"
+    },
+    {
+      "path": "docs/DECLARED_TOOLS_AUDIT.json",
+      "blob": "c9ccff2d38f4a0aaa362f50b0985db89dddd4649"
+    },
+    {
+      "path": "docs/TOOLS_COMMIT.json",
+      "blob": "72b74647be1002b4a1623562b686319e35df2811"
+    },
+    {
+      "path": "docs/RISH_TRANSPORT_BOUNDARY.md",
+      "blob": "39521badc30c9c5d18c99d199b35008f175c9eaf"
+    },
+    {
+      "path": "docs/RDC_RISH_LIVE_EVIDENCE_2026-10-01.md",
+      "blob": "c297f3f1f91a4bd9664f68fb8da09cebf922a8a8"
+    },
+    {
+      "path": "docs/VIRTUAL_DISPLAY_LINEAGE.md",
+      "blob": "53e120037ecb59ae800121abd5fd6524c7623c7e"
+    },
+    {
+      "path": "docs/RUNTIME_OUTCOME_CONTRACT.md",
+      "blob": "20bace07cddc5d983d5f02c999780e091c9c5fe2"
+    }
+  ],
+  "milestone_crosswalk": [
+    {
+      "source": "docs/ROADMAP.md",
+      "mapping": {
+        "M1": "providers",
+        "M2": "ingest",
+        "M3": "vectors",
+        "M4": "accounts",
+        "M5": "bluetooth",
+        "M6": "sensors",
+        "M7": "calendar",
+        "M8": "memory",
+        "M9": "personal_model"
+      },
+      "note": "Roadmap issue numbers are shifted for M1–M7 relative to actual issue titles."
+    },
+    {
+      "source": "issues/28",
+      "mapping": {
+        "M0": "providers",
+        "M1": "providers",
+        "M2": "ingest",
+        "M3": "memory,vectors",
+        "M4": "bluetooth",
+        "M5": "intent,providers",
+        "M6": "calendar",
+        "M7": "sensors",
+        "M8": "personal_model",
+        "M9": "progress",
+        "M10": "edge"
+      },
+      "note": "Historical checkmarks retained as claims; not current acceptance."
+    },
+    {
+      "source": "issues/29–37,49",
+      "mapping": {
+        "M1": "providers (#35)",
+        "M2": "ingest (#29)",
+        "M3": "vectors (#30)",
+        "M4": "accounts (#31)",
+        "M5": "bluetooth (#32)",
+        "M6": "sensors (#33)",
+        "M7": "calendar (#34)",
+        "M8": "memory (#36)",
+        "M9": "personal_model (#37)",
+        "M10": "intent (#49)"
+      }
+    },
+    {
+      "source": "issues/38–48",
+      "mapping": {
+        "M1": "memory (#40)",
+        "M2": "ingest (#41)",
+        "M3": "vectors (#42)",
+        "M4": "intent (#43)",
+        "M5": "bluetooth (#44)",
+        "M6": "sensors (#45)",
+        "M7": "calendar (#46)",
+        "M10": "edge (#48)"
+      },
+      "note": "Duplicate issue numbers and differing names are not deletion or closure instructions."
+    }
+  ],
+  "goals": [
+    {
+      "id": "foundation",
+      "title": "Event-driven foundation",
+      "requirement": "EventBus, shared publisher, runtime and lifecycle",
+      "issues": [
+        2
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/eventbus/bus.py",
+          "blob": "c064a98a6c9416d2f66ca4d866183bc4f4e95bb2"
+        },
+        {
+          "path": "runtime/lifecycle.py",
+          "blob": "5b5d3a651a037daf0c825f716068368a7c205405"
+        },
+        {
+          "path": "runtime/bootstrap.py",
+          "blob": "f823e72c04e5b49dd7a647c397da24a5782b625f"
+        }
+      ],
+      "evidence": "COMPONENT_OFFLINE",
+      "acceptance": "One runtime authority and clean startup/shutdown"
+    },
+    {
+      "id": "sync",
+      "title": "Repository and Drive governance",
+      "requirement": "Repository health, Git synchronization, approved encrypted Drive synchronization",
+      "issues": [
+        2
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/governor/repo_governor.py",
+          "blob": "d54e019f3056e731283c631a56bc22d67dea7870"
+        },
+        {
+          "path": "runtime/governor/drive_sync_governor.py",
+          "blob": "dd6e09c1c3a965966721465e684a113a042e0fd5"
+        },
+        {
+          "path": "bin/broccoli-sync",
+          "blob": "2646bb8085236fa334642668b6aaf14b0cad78b8"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Verify authorized round trip, conflict handling and backup"
+    },
+    {
+      "id": "recovery",
+      "title": "Runtime supervision",
+      "requirement": "Health, heartbeat, component transitions, bounded recovery",
+      "issues": [
+        2
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/governor/runtime_health_governor.py",
+          "blob": "d3e520c45d56bac12d380404d5f300377d6ccfb1"
+        },
+        {
+          "path": "runtime/autonomy/recovery.py",
+          "blob": "9ca402b0777c05f2ae64f5000490f33dee6116e6"
+        },
+        {
+          "path": "runtime/governor/governor_supervisor.py",
+          "blob": "954040dc8403abd01f88938ee874cc58e8b52d9f"
+        }
+      ],
+      "evidence": "COMPONENT_OFFLINE",
+      "acceptance": "Fault injection and verified recovery without duplicate processes"
+    },
+    {
+      "id": "accessibility",
+      "title": "Semantic accessibility",
+      "requirement": "Observer, semantic model, cache, incremental diff, window state",
+      "issues": [
+        2
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/drivers/accessibility/observer.py",
+          "blob": "0a7975c39ecf3e31c00bfec031a47944673e414b"
+        },
+        {
+          "path": "runtime/drivers/accessibility/semantic.py",
+          "blob": "bfa1ccee6458d2b5ba6e081d82b26c7aa4827db7"
+        },
+        {
+          "path": "runtime/drivers/accessibility/cache.py",
+          "blob": "1326023514c05a067d64938f6e02b00758b0ce31"
+        },
+        {
+          "path": "runtime/drivers/accessibility/diff.py",
+          "blob": "79800e9db4c03be71705dd9d4b5cba2b89cc2a3f"
+        }
+      ],
+      "evidence": "COMPONENT_OFFLINE",
+      "acceptance": "Fresh observations, semantic correctness and permission-denied behavior"
+    },
+    {
+      "id": "perception",
+      "title": "Adaptive perception",
+      "requirement": "Persistent semantic cache, capability profile, path memory, incremental graph, vision fallback",
+      "issues": [],
+      "source_candidates": [
+        {
+          "path": "runtime/semantic/cache.py",
+          "blob": "d6e9c1a7fdfaff02bd4c379650eeee1d7fb26761"
+        },
+        {
+          "path": "runtime/semantic/graph.py",
+          "blob": "58c712b588c0e167dee432ca741e1b5bb4cce8fa"
+        },
+        {
+          "path": "runtime/semantic/perception.py",
+          "blob": "e8db401963328f9a0744164ad01056e1738c1523"
+        },
+        {
+          "path": "runtime/governor/path_memory.py",
+          "blob": "d4aa44fbedba7dd332f09ffb457023ba93781f70"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Prove freshness and semantic-first fallback"
+    },
+    {
+      "id": "workflow",
+      "title": "Autonomous workflows",
+      "requirement": "Engine, workflow governor, scheduler, verification and bounded retry",
+      "issues": [
+        2
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/workflow/executor.py",
+          "blob": "878aa6e8ab321fcc050cf725f223042111c60d12"
+        },
+        {
+          "path": "runtime/workflow/queue.py",
+          "blob": "bf089e26596cfdb9b933a5db418850f886ffcc5e"
+        },
+        {
+          "path": "runtime/governor/workflow_governor.py",
+          "blob": "e348c023b1ab564d21c5721cade398950b1cd80d"
+        },
+        {
+          "path": "runtime/governor/scheduler_governor.py",
+          "blob": "ab25bad093314b9b365886fd0ee4144d6c42633e"
+        }
+      ],
+      "evidence": "COMPONENT_OFFLINE",
+      "acceptance": "Verify outcomes, cancellation and bounded recovery"
+    },
+    {
+      "id": "knowledge",
+      "title": "Knowledge and context",
+      "requirement": "Knowledge graph, learning, persistent context and adaptive planner",
+      "issues": [
+        2
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/memory/knowledge_graph.py",
+          "blob": "f1af91cfa59c654170168bd941868002a013a903"
+        },
+        {
+          "path": "runtime/knowledge_learning.py",
+          "blob": "f4a7453920cb52d63bb5e95c54d656dc79caae16"
+        },
+        {
+          "path": "runtime/planner/adaptive.py",
+          "blob": "0100dfd102bfff9cdc1268561fd5f81d08f6a4cc"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Persistent provenance and validated feedback"
+    },
+    {
+      "id": "providers",
+      "title": "Provider-independent runtime",
+      "requirement": "Provider SDK, failover, offline Echo and bounded Onyx loop",
+      "issues": [
+        2,
+        28,
+        35
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/providers/base.py",
+          "blob": "c13d0c3cd09dc66ad12ae3d496ed23c022135fd4"
+        },
+        {
+          "path": "runtime/providers/manager.py",
+          "blob": "47cddb28817d60aad7cac0a4234e77ddceb7cb69"
+        },
+        {
+          "path": "runtime/providers/echo.py",
+          "blob": "d65c3192e0c402edbd7b4ad19e161ebaf76b3aa3"
+        },
+        {
+          "path": "runtime/onyx.py",
+          "blob": "958cf6951100b70e22bec87e89999259e7a6c0d5"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Adapter conformance, explicit entitlement and offline fallback"
+    },
+    {
+      "id": "coordination",
+      "title": "Multi-agent and tool coordination",
+      "requirement": "Governor, distributed coordination, plugins and tool registry",
+      "issues": [
+        2,
+        114
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/agents/coordinator.py",
+          "blob": "ba584a8428a57aacd7af71e54a5a50ecd7548cdc"
+        },
+        {
+          "path": "runtime/plugin_loader.py",
+          "blob": "b816ac6bb829febfe2f73b26418e9cb4fd5a0fe0"
+        },
+        {
+          "path": "runtime/capabilities/registry.py",
+          "blob": "e06eadbeaf4939948cd22aa70f342747ad564fdb"
+        },
+        {
+          "path": "runtime/governor/engine.py",
+          "blob": "d381c0762b9366e4290ece46f74594879695d65e"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "User-authorized tasks, immutable handoff and artifact verification"
+    },
+    {
+      "id": "production",
+      "title": "Production supervision",
+      "requirement": "Metrics dashboard, recovery escalation, performance and unified bootstrap",
+      "issues": [
+        2
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/governor/metrics_dashboard.py",
+          "blob": "5b3ecedb8101d66b04819af10f0a3ae4485d4bab"
+        },
+        {
+          "path": "runtime/governor/production_governor.py",
+          "blob": "f8d44a8826ded08fe6d92907641ad6bdea0e4e5a"
+        },
+        {
+          "path": "runtime/governor/system_bootstrap.py",
+          "blob": "fd9285722b1409e7e131809acbf196a300c462c8"
+        }
+      ],
+      "evidence": "COMPONENT_OFFLINE",
+      "acceptance": "Fresh health evidence across all required components"
+    },
+    {
+      "id": "ingest",
+      "title": "Universal conversation history",
+      "requirement": "Authorized exports/imports, common schema and cross-provider search",
+      "issues": [
+        28,
+        29,
+        41
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/ingest/adapters.py",
+          "blob": "bf5d3739a481f49cec613ff60c9576f0d07f2188"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Fixture-based normalization, consent, deduplication and encrypted retention"
+    },
+    {
+      "id": "accounts",
+      "title": "Account attribution",
+      "requirement": "Explicit account selection, privacy-preserving identity mapping and conflict handling",
+      "issues": [
+        28,
+        31
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/providers/manager.py",
+          "blob": "47cddb28817d60aad7cac0a4234e77ddceb7cb69"
+        },
+        {
+          "path": "runtime/ingest/adapters.py",
+          "blob": "bf5d3739a481f49cec613ff60c9576f0d07f2188"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Test attribution across independent authorized accounts"
+    },
+    {
+      "id": "memory",
+      "title": "Encrypted local memory",
+      "requirement": "Offline-first store, user-controlled keys, export, deletion and optional encrypted backup",
+      "issues": [
+        28,
+        36,
+        40
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/memory/encrypted_store.py",
+          "blob": "4ea449b603dfc0444cb1a890556f39c843f8fda7"
+        },
+        {
+          "path": "runtime/memory_vector.py",
+          "blob": "2d8ddaf01f4a4d83656ce1d7426e992ea8ad791a"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Verify at-rest protection, migrations, restoration and key lifecycle"
+    },
+    {
+      "id": "vectors",
+      "title": "Vector retrieval",
+      "requirement": "Local embedding, incremental indexing and cross-provider retrieval",
+      "issues": [
+        28,
+        30,
+        42
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/memory/vector_index.py",
+          "blob": "6554410a618a2666ff1cebb00cea0b9612083318"
+        },
+        {
+          "path": "runtime/memory_vector.py",
+          "blob": "2d8ddaf01f4a4d83656ce1d7426e992ea8ad791a"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Relevance, resource limits, encrypted persistence"
+    },
+    {
+      "id": "intent",
+      "title": "Intent-to-automation schema engine",
+      "requirement": "Intent library, Markov/ONNX/model routing, simulation, confirmation and learning",
+      "issues": [
+        28,
+        43,
+        49,
+        52
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/kernel.py",
+          "blob": "30a3d14799394a442cbdb09c7e346375e3b79278"
+        },
+        {
+          "path": "runtime/intent_schema.py",
+          "blob": "f40a6bc55d138633483d9e3e0cd1840f115b3359"
+        },
+        {
+          "path": "runtime/onnx_runtime.py",
+          "blob": "3aa94ffe4ccbd3bdee9d20ed79225e5042f54f44"
+        },
+        {
+          "path": "runtime/automation/engine.py",
+          "blob": "03fd3521abf2a1fc35406ca91af322fb38421832"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Dry/live separation, authorization and observed result"
+    },
+    {
+      "id": "bluetooth",
+      "title": "First live domain action",
+      "requirement": "Bluetooth intent, actual state verification, notification and user revocation",
+      "issues": [
+        28,
+        32,
+        44,
+        52
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/device.py",
+          "blob": "b29ee429f0fa967bc942d72b6a287700923220c7"
+        },
+        {
+          "path": "runtime/automation/engine.py",
+          "blob": "03fd3521abf2a1fc35406ca91af322fb38421832"
+        }
+      ],
+      "evidence": "LIVE_PENDING",
+      "acceptance": "Authorized physical-device test"
+    },
+    {
+      "id": "calendar",
+      "title": "Scheduling and reminders",
+      "requirement": "Calendar availability and events, local reminders, accessible confirmation",
+      "issues": [
+        28,
+        34,
+        46
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/automation/engine.py",
+          "blob": "03fd3521abf2a1fc35406ca91af322fb38421832"
+        }
+      ],
+      "evidence": "STUB_OR_PARTIAL",
+      "acceptance": "Real scheduling, notification delivery and revocation"
+    },
+    {
+      "id": "sensors",
+      "title": "Opt-in personal insights",
+      "requirement": "Local voice, touch, gaze and optional camera inputs for accessibility friction insights",
+      "issues": [
+        28,
+        33,
+        45
+      ],
+      "source_candidates": [],
+      "evidence": "PLANNED_OR_UNLOCATED",
+      "acceptance": "Per-sensor consent, local processing, non-diagnostic evidence and privacy controls"
+    },
+    {
+      "id": "personal_model",
+      "title": "Personal model training",
+      "requirement": "Opt-in local personalization and evaluation of reduced user friction",
+      "issues": [
+        28,
+        37
+      ],
+      "source_candidates": [],
+      "evidence": "PLANNED_OR_UNLOCATED",
+      "acceptance": "User-controlled corpus, no unauthorized data transfer, measured benefit"
+    },
+    {
+      "id": "progress",
+      "title": "Personal progress reports",
+      "requirement": "Private periodic insight summaries from authorized data",
+      "issues": [
+        28,
+        33,
+        45
+      ],
+      "source_candidates": [],
+      "evidence": "PLANNED_OR_UNLOCATED",
+      "acceptance": "User review, uncertainty and no medical diagnosis claims"
+    },
+    {
+      "id": "edge",
+      "title": "Optional edge and federation",
+      "requirement": "Encrypted relay, optional edge inference and heterogeneous user-controlled compute",
+      "issues": [
+        28,
+        48,
+        119
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/cloudflare_edge.py",
+          "blob": "e86a9b905559dbd9878450ab2d0981ecff9e51a5"
+        },
+        {
+          "path": "edge/worker.js",
+          "blob": "76fc77255fb97c09701b01b5af7c82f7cefbfd9b"
+        }
+      ],
+      "evidence": "PARTIAL",
+      "acceptance": "Offline independence and authorized deployment proof"
+    },
+    {
+      "id": "rish",
+      "title": "Original direct Shizuku/Rish bridge",
+      "requirement": "Non-root direct Termux transport; caller-specific adapters remain optional",
+      "issues": [
+        57,
+        70,
+        71
+      ],
+      "source_candidates": [
+        {
+          "path": "lib/rish_run.sh",
+          "blob": "81414aa0f6a9f79db0a346fb8ab459824612cb64"
+        },
+        {
+          "path": "tools/android_transport.py",
+          "blob": "ee2de0bdd6e6b0394f511582314f941900f358a4"
+        },
+        {
+          "path": "drivers/shizuku/rish.py",
+          "blob": "38cb272ae89b5629d828ab30b630fe03cd29c7fb"
+        }
+      ],
+      "evidence": "HISTORICAL_TRANSPORT_RECEIPT",
+      "acceptance": "Reproduce direct route; compare adapters under identical authorized conditions"
+    },
+    {
+      "id": "display",
+      "title": "Independent secondary display",
+      "requirement": "Primary-screen separation, display lifecycle, permission-aware observation and verification",
+      "issues": [
+        66,
+        113
+      ],
+      "source_candidates": [
+        {
+          "path": "drivers/overlay/virtual_display.py",
+          "blob": "078ad9094cf37816cef2a7584c4c41616398fa0d"
+        },
+        {
+          "path": "lib/display_context.py",
+          "blob": "1c34379bd7f39e2460e60f2455b8aa8140c85816"
+        },
+        {
+          "path": "lib/display_lane.py",
+          "blob": "41d6904da0aa65a10a075e8cbfabd923d0f67a3b"
+        },
+        {
+          "path": "runtime/surface/factory.py",
+          "blob": "724cf051023c65ef5d81c6056ddcbab16388d1bc"
+        }
+      ],
+      "evidence": "OWNER_REPORTED_LIVE_NOT_REAUTHENTICATED",
+      "acceptance": "Recover original non-Ruto receipt and test independently"
+    },
+    {
+      "id": "clipboard",
+      "title": "Clipboard and co-development",
+      "requirement": "Consent-scoped clipboard exchange, context, reporting and reviewed code handoff",
+      "issues": [
+        114
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/clipboard/adapter.py",
+          "blob": "db037b19b7349ec2591b72d32b5cf62989c13ddf"
+        },
+        {
+          "path": "runtime/clipboard/supervisor.py",
+          "blob": "1890a7d9545e7aaac754aa5f8d2c6642f58acff8"
+        }
+      ],
+      "evidence": "HISTORICAL_DECLARATION_PARTIAL",
+      "acceptance": "Restore missing declared sources, protect private clipboard contents"
+    },
+    {
+      "id": "harvest",
+      "title": "Conversation capture and research",
+      "requirement": "Authorized conversation observation, normalized ingestion, research status and output capture",
+      "issues": [
+        56,
+        113
+      ],
+      "source_candidates": [
+        {
+          "path": "runtime/ingest/adapters.py",
+          "blob": "bf5d3739a481f49cec613ff60c9576f0d07f2188"
+        },
+        {
+          "path": "runtime/providers/gemini_handoff.py",
+          "blob": "0d23a9883192a90c14436ca3228cfa078475af78"
+        }
+      ],
+      "evidence": "NEGATIVE_OR_PARTIAL_RECEIPT",
+      "acceptance": "Distinguish message content from UI chrome; supported sessions only"
+    },
+    {
+      "id": "watchme",
+      "title": "Watch-Me-Do",
+      "requirement": "User-authorized demonstration recording, search and replay",
+      "issues": [],
+      "source_candidates": [
+        {
+          "path": "runtime/watchme/record.py",
+          "blob": "b9bca5389453140f0ade7349618c82854eb1eae0"
+        },
+        {
+          "path": "runtime/watchme/catalog.py",
+          "blob": "d65b28f379440bbbb47b5a729d222ea7c6dcfd1f"
+        },
+        {
+          "path": "runtime/watchme/replay.py",
+          "blob": "02957bda0007af9712838c7c67894e7fac4e191e"
+        }
+      ],
+      "evidence": "OFFLINE_LIVE_PENDING",
+      "acceptance": "Verified authorized replay without primary-screen disruption"
+    },
+    {
+      "id": "mobile_mcp",
+      "title": "Mobile service supervision",
+      "requirement": "Local tool service lifecycle and independent recovery",
+      "issues": [
+        62
+      ],
+      "source_candidates": [
+        {
+          "path": "bin/omnikali-mcp-supervisor",
+          "blob": "eef5200d124a00c44de44adf6cad56984132566a"
+        }
+      ],
+      "evidence": "HISTORICAL_LIVE_RECEIPT",
+      "acceptance": "Fresh single-instance and recovery checks"
+    },
+    {
+      "id": "release",
+      "title": "Release engineering",
+      "requirement": "Structured diagnostics, regression matrices and source-bound acceptance",
+      "issues": [
+        2,
+        35,
+        47,
+        52,
+        114
+      ],
+      "source_candidates": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "blob": "5189dcb1aaff559c3bae6feb316038760bafb2f1"
+        },
+        {
+          "path": ".github/workflows/historical-provenance.yml",
+          "blob": "056ab46f9e2b82efc523baf085b38d763d46cef0"
+        },
+        {
+          "path": "tests/test_eventbus_contract.py",
+          "blob": "43fadd3a4866f38584d1a3a90a6d8a684ba97708"
+        },
+        {
+          "path": "tests/test_runtime_outcomes.py",
+          "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06"
+        }
+      ],
+      "evidence": "OFFLINE_CI_PASS",
+      "acceptance": "All reviewed tests, device acceptance, reproducible release and rollback"
+    }
+  ],
+  "tool_declarations": [
+    {
+      "name": "brocc a11y-dump",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "accessibility"
+    },
+    {
+      "name": "brocc agent",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc agent-context",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc agent-loop-off",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc agent-loop-on",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc agent-loop-once",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc clip-test",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "clipboard"
+    },
+    {
+      "name": "brocc codevelop",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "clipboard"
+    },
+    {
+      "name": "brocc codevelop-apply",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "clipboard"
+    },
+    {
+      "name": "brocc codevelop-sync",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "sync"
+    },
+    {
+      "name": "brocc google-ask",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc google-smoke",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc health-full",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "recovery"
+    },
+    {
+      "name": "brocc launch-grok",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc loop-gate",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "clipboard"
+    },
+    {
+      "name": "brocc loop-off",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc loop-on",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc loop-once",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc mac-ingest",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "sync"
+    },
+    {
+      "name": "brocc pull-clip",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "clipboard"
+    },
+    {
+      "name": "brocc pull-report",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc pull-rish",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "rish"
+    },
+    {
+      "name": "brocc pulse",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "recovery"
+    },
+    {
+      "name": "brocc pulse-start",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "recovery"
+    },
+    {
+      "name": "brocc pulse-stop",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "recovery"
+    },
+    {
+      "name": "brocc repair",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "recovery"
+    },
+    {
+      "name": "brocc smoke",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc sync-storage",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "sync"
+    },
+    {
+      "name": "brocc tools-commit",
+      "status": "historically_documented_not_currently_accepted",
+      "kind": "historical_command",
+      "goal": "release"
+    },
+    {
+      "name": "~/broccoli_a11y.py",
+      "matching_historical_paths": 16,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "accessibility"
+    },
+    {
+      "name": "~/broccoli_accept.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_agent.py",
+      "matching_historical_paths": 21,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "coordination"
+    },
+    {
+      "name": "~/broccoli_agent_context.py",
+      "matching_historical_paths": 16,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "coordination"
+    },
+    {
+      "name": "~/broccoli_agent_loop.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "coordination"
+    },
+    {
+      "name": "~/broccoli_bootstrap.py",
+      "matching_historical_paths": 18,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "foundation"
+    },
+    {
+      "name": "~/broccoli_brocc.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "release"
+    },
+    {
+      "name": "~/broccoli_clean_stdout.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_clip_prompt.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_clipboard.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_clipboard_test.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_compose.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_docs_build.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_google_job.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "harvest"
+    },
+    {
+      "name": "~/broccoli_google_smoke.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "harvest"
+    },
+    {
+      "name": "~/broccoli_grok_send_doc.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_loop_gate.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_mac_ingest.py",
+      "matching_historical_paths": 16,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "sync"
+    },
+    {
+      "name": "~/broccoli_phone_grok_send.py",
+      "matching_historical_paths": 2,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_pull_clip.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_pulse.py",
+      "matching_historical_paths": 18,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "recovery"
+    },
+    {
+      "name": "~/broccoli_reply_ok.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_report.py",
+      "matching_historical_paths": 2,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "harvest"
+    },
+    {
+      "name": "~/broccoli_research.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "harvest"
+    },
+    {
+      "name": "~/broccoli_rish_pull.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "rish"
+    },
+    {
+      "name": "~/broccoli_secondary_display.py",
+      "matching_historical_paths": 18,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "display"
+    },
+    {
+      "name": "~/broccoli_storage_sync.py",
+      "matching_historical_paths": 6,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "sync"
+    },
+    {
+      "name": "~/broccoli_task.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "coordination"
+    },
+    {
+      "name": "~/broccoli_thread_append.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "clipboard"
+    },
+    {
+      "name": "~/broccoli_ui.py",
+      "matching_historical_paths": 0,
+      "status": "declared_source_not_located_in_fixed_git_snapshot",
+      "kind": "historical_home_entrypoint",
+      "goal": "accessibility"
+    },
+    {
+      "name": "~/broccoli_user_wait.py",
+      "matching_historical_paths": 13,
+      "status": "historical_basename_match_not_identity_proof",
+      "kind": "historical_home_entrypoint",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc login",
+      "definition": "Provider authorization entry point; supported entitlement required.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc status",
+      "definition": "Provider health status.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "providers"
+    },
+    {
+      "name": "brocc ping",
+      "definition": "Provider round-trip check; requires authorized connection.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "providers"
+    },
+    {
+      "name": "brocc ask",
+      "definition": "Provider request; requires authorized connection.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "providers"
+    },
+    {
+      "name": "brocc grok status",
+      "definition": "Collection-only local evidence packet; no Grok request.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "providers"
+    },
+    {
+      "name": "brocc probe",
+      "definition": "Android/UI inspection entry point.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "accessibility"
+    },
+    {
+      "name": "brocc harvest",
+      "definition": "Conversation ingestion entry point; consent and privacy apply.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc read",
+      "definition": "Current thread reading entry point.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc smoke",
+      "definition": "Harvest smoke entry point.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc cycle",
+      "definition": "Explicitly disabled pending stable harvesting.",
+      "status": "disabled_in_source",
+      "kind": "current_source_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc report",
+      "definition": "Latest report display.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc log",
+      "definition": "Recent operational log display.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "harvest"
+    },
+    {
+      "name": "brocc user-done",
+      "definition": "Compatibility state transition.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "coordination"
+    },
+    {
+      "name": "brocc help",
+      "definition": "CLI usage documentation.",
+      "status": "source_declared_live_acceptance_not_established",
+      "kind": "current_source_command",
+      "goal": "foundation"
+    },
+    {
+      "path": "bin/brocc",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/brocc",
+      "kind": "baseline_bin",
+      "goal": "coordination"
+    },
+    {
+      "path": "bin/broccoli",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/broccoli",
+      "kind": "baseline_bin",
+      "goal": "providers"
+    },
+    {
+      "path": "bin/broccoli-dirtyinit",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/broccoli-dirtyinit",
+      "kind": "baseline_bin",
+      "goal": "HISTORICAL_EXPERIMENT_ONLY",
+      "production_disposition": "PRESERVE_PROVENANCE_ONLY_NON_ROOT_PRODUCT_EXCLUDED"
+    },
+    {
+      "path": "bin/broccoli-rish",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/broccoli-rish",
+      "kind": "baseline_bin",
+      "goal": "rish"
+    },
+    {
+      "path": "bin/broccoli-supervisor",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/broccoli-supervisor",
+      "kind": "baseline_bin",
+      "goal": "recovery"
+    },
+    {
+      "path": "bin/broccoli-sync",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/broccoli-sync",
+      "kind": "baseline_bin",
+      "goal": "sync"
+    },
+    {
+      "path": "bin/killall_broccoli",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/killall_broccoli",
+      "kind": "baseline_bin",
+      "goal": "recovery"
+    },
+    {
+      "path": "bin/omnikali-mcp-supervisor",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/omnikali-mcp-supervisor",
+      "kind": "baseline_bin",
+      "goal": "mobile_mcp"
+    },
+    {
+      "path": "bin/take-origin",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/take-origin",
+      "kind": "baseline_bin",
+      "goal": "sync"
+    },
+    {
+      "path": "bin/watchme",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/watchme",
+      "kind": "baseline_bin",
+      "goal": "watchme"
+    },
+    {
+      "path": "bin/wire",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/wire",
+      "kind": "baseline_bin",
+      "goal": "clipboard"
+    },
+    {
+      "path": "bin/xai-oauth",
+      "status": "tracked_path_not_currently_accepted",
+      "name": "bin/xai-oauth",
+      "kind": "baseline_bin",
+      "goal": "providers"
+    },
+    {
+      "name": "broccoli status",
+      "kind": "additional_cli",
+      "status": "source_declared_live_acceptance_not_established",
+      "goal": "providers"
+    },
+    {
+      "name": "broccoli ask",
+      "kind": "additional_cli",
+      "status": "source_declared_live_acceptance_not_established",
+      "goal": "providers"
+    },
+    {
+      "name": "broccoli ping",
+      "kind": "additional_cli",
+      "status": "source_declared_live_acceptance_not_established",
+      "goal": "providers"
+    },
+    {
+      "name": "broccoli login",
+      "kind": "additional_cli",
+      "status": "source_declared_live_acceptance_not_established",
+      "goal": "providers"
+    },
+    {
+      "name": "watchme help",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    },
+    {
+      "name": "watchme start",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    },
+    {
+      "name": "watchme step",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    },
+    {
+      "name": "watchme stop",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    },
+    {
+      "name": "watchme list",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    },
+    {
+      "name": "watchme search",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    },
+    {
+      "name": "watchme run",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    },
+    {
+      "name": "watchme ingest-demo",
+      "kind": "additional_cli",
+      "status": "source_declared_offline_library_live_replay_pending",
+      "goal": "watchme"
+    }
+  ],
+  "classification_note": "Goal labels on tool declarations are provisional name-based routing, not verified equivalence. UNCLASSIFIED remains visible. No source or command removed. No device tests or benchmark performed. Baseline bin associations are provisional; the historical privileged experiment is recorded separately, not an active product feature.",
+  "selection_policy": "Preserve original artifacts, prefer historically proven direct Shizuku/Rish under supported permissions, compare equivalent implementations using outcome correctness, latency, resources, failure behavior, authorization and isolation. Never replace merely because newer. Preserve alternatives in history; no forced routing or unsupported access.",
+  "counts": {
+    "goals": 28,
+    "tool_declarations": 98,
+    "unclassified": 0
+  },
+  "device_acceptance": "DEFERRED_BY_OWNER"
+}
