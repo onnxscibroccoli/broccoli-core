@@ -1,0 +1,201 @@
+{
+  "schema": "broccoli-historical-source-equivalence-v1",
+  "baseline": "81856caec90b1bc6893fbd8b98ab073d95cd9e07",
+  "lineage_parent": "8cc09310bd6dc3f8c98d5573f760d43316633521",
+  "review": "static source content only",
+  "counts": {
+    "alias_path_versions": 54,
+    "unique_blobs": 11,
+    "targets_with_content": 5,
+    "exact_declared_basenames_still_unlocated": 17,
+    "targets_without_alias_candidates": 12,
+    "verified_functional_equivalents": 0
+  },
+  "alias_blobs": [
+    {
+      "sha": "f4dd1ccb5831594d7264b8aea5091f1140241f78",
+      "status": "PARTIAL",
+      "finding": "Task-queue CLI supports context, paste, enqueue and logging; requires historical task_queue library and paths; not proof of exact declared tool.",
+      "targets": [
+        "broccoli_task.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/broccoli_task_queue.py",
+        "BroccoliWorkspaceBackup/state/walk_stage_4/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_205153/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_205026/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_204900/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_203923/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_203609/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_203142/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_202834/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_202630/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_195027/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_194820/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_194646/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_194028/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_191110/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/pull/bundle_20260707_190956/broccoli/broccoli_task_queue.py",
+        "Agent/Broccoli/mirror/broccoli_task_queue.py",
+        "broccoli_task_queue.py",
+        "state/walk_stage_4/broccoli_task_queue.py"
+      ]
+    },
+    {
+      "sha": "d37eaee1836a5e0c5af7371a622f788d47fc48fd",
+      "status": "PARTIAL",
+      "finding": "Whitespace normalization and bounded prompt formatting; no clipboard delivery.",
+      "targets": [
+        "broccoli_clip_prompt.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/clip_promt.py",
+        "clip_promt.py"
+      ]
+    },
+    {
+      "sha": "9d6ddcc9552cb1c9ba0def02b8e8ec3e5ff5ce4c",
+      "status": "PARTIAL",
+      "finding": "Explicit Termux clipboard set/get helper; permission and result verification not established.",
+      "targets": [
+        "broccoli_clipboard.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/clipboard.sh",
+        "clipboard.sh"
+      ]
+    },
+    {
+      "sha": "758ddc2838ae00c8d719c189fcb97c337a9e240a",
+      "status": "LAUNCHER_ONLY",
+      "finding": "Delegates to another entry point; not the continuous loop implementation.",
+      "targets": [
+        "broccoli_agent_loop.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/tools/agent_loop.sh",
+        "Agent/Broccoli/pull/bundle_20260707_191110/broccoli/tools/agent_loop.sh",
+        "Agent/Broccoli/pull/bundle_20260707_190956/broccoli/tools/agent_loop.sh",
+        "Agent/Broccoli/mirror/tools/agent_loop.sh",
+        "tools/agent_loop.sh"
+      ]
+    },
+    {
+      "sha": "128f171ac371ed541d9cdfd2a5f039ae96c32469",
+      "status": "PARTIAL",
+      "finding": "XML capture and structured node parsing; no independent display receipt.",
+      "targets": [
+        "broccoli_ui.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/state/walk_stage_5/broccoli_ui_dump.py",
+        "BroccoliWorkspaceBackup/state/walk_stage_1/broccoli_ui_dump.py",
+        "BroccoliWorkspaceBackup/state/walk_stage_0/broccoli_ui_dump.py",
+        "BroccoliWorkspaceBackup/state/walk_stage/broccoli_ui_dump.py",
+        "BroccoliWorkspaceBackup/lib/broccoli_ui_dump.py",
+        "BroccoliWorkspaceBackup/lib/_pinned_from_walk/broccoli_ui_dump.py",
+        "lib/_pinned_from_walk/broccoli_ui_dump.py",
+        "lib/broccoli_ui_dump.py",
+        "state/walk_stage_5/broccoli_ui_dump.py",
+        "state/walk_stage_1/broccoli_ui_dump.py",
+        "state/walk_stage_0/broccoli_ui_dump.py",
+        "state/walk_stage/broccoli_ui_dump.py"
+      ]
+    },
+    {
+      "sha": "ae9048703b58586712b2e049b014d4ace1bd8edc",
+      "status": "PARTIAL",
+      "finding": "Variant XML capture and parsing with different capture timing/thresholds; no comparative test.",
+      "targets": [
+        "broccoli_ui.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/state/walk_stage_2/broccoli_ui_dump.py",
+        "state/walk_stage_2/broccoli_ui_dump.py"
+      ]
+    },
+    {
+      "sha": "36f5c756f20b2fd0c885a8bf25f18f4990699f39",
+      "status": "PARTIAL_LEGACY",
+      "finding": "Read-only historical clipboard candidate; conflates absent/denied/empty data; no supported authorization proof.",
+      "targets": [
+        "broccoli_clipboard.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/modules/clipboard_read.py",
+        "modules/clipboard_read.py"
+      ]
+    },
+    {
+      "sha": "54366d4a04fe62fee53ece577cfedb15d2dca38a",
+      "status": "LEGACY_NOT_PRODUCTION",
+      "finding": "Continuous loop and completion tracking present; unbounded iterations and unsafe execution coupling preclude direct restoration.",
+      "targets": [
+        "broccoli_agent_loop.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/lib/agent_loop.py",
+        "Agent/Broccoli/pull/bundle_20260707_202834/broccoli/lib/agent_loop.py",
+        "Agent/Broccoli/pull/bundle_20260707_202630/broccoli/lib/agent_loop.py",
+        "Agent/Broccoli/pull/bundle_20260707_195027/broccoli/lib/agent_loop.py",
+        "Agent/Broccoli/pull/bundle_20260707_190956/broccoli/lib/agent_loop.py",
+        "Agent/Broccoli/mirror/lib/agent_loop.py",
+        "lib/agent_loop.py"
+      ]
+    },
+    {
+      "sha": "c2ae2ab958d02dbe12c869273b9eb461c038d938",
+      "status": "PROVENANCE_ONLY",
+      "finding": "Historical clipboard command loop lacks a trusted action-authorization boundary; do not activate.",
+      "targets": [
+        "broccoli_clipboard.py"
+      ],
+      "paths": [
+        "runtime/clipboard/clipboard_command_loop.sh"
+      ]
+    },
+    {
+      "sha": "63d801b40baffbc740bb692dd2d3b6ca7c9a4a48",
+      "status": "PARTIAL_LEGACY",
+      "finding": "Alternate clipboard read transport; no independent permission/result evidence.",
+      "targets": [
+        "broccoli_clipboard.py"
+      ],
+      "paths": [
+        "modules/clipboard_read.py"
+      ]
+    },
+    {
+      "sha": "c1651d1f58c290e50c699f592615d07b1acf735c",
+      "status": "RETIRED",
+      "finding": "Explicit retirement guard; archive only.",
+      "targets": [
+        "broccoli_clipboard.py"
+      ],
+      "paths": [
+        "BroccoliWorkspaceBackup/modules/clipboard_read.py"
+      ]
+    }
+  ],
+  "remaining_exact_targets": [
+    "broccoli_accept.py",
+    "broccoli_agent_loop.py",
+    "broccoli_brocc.py",
+    "broccoli_clean_stdout.py",
+    "broccoli_clip_prompt.py",
+    "broccoli_clipboard.py",
+    "broccoli_clipboard_test.py",
+    "broccoli_docs_build.py",
+    "broccoli_google_job.py",
+    "broccoli_google_smoke.py",
+    "broccoli_grok_send_doc.py",
+    "broccoli_loop_gate.py",
+    "broccoli_pull_clip.py",
+    "broccoli_reply_ok.py",
+    "broccoli_task.py",
+    "broccoli_thread_append.py",
+    "broccoli_ui.py"
+  ],
+  "device_acceptance": "DEFERRED",
+  "runtime_tests_executed": false
+}
