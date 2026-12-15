@@ -304,3 +304,8 @@ See [HISTORICAL_GOAL_CONTRACT.json](HISTORICAL_GOAL_CONTRACT.json) for all 98 de
 ## Source-level alias review
 
 [Pass 3 source equivalence](HISTORICAL_SOURCE_EQUIVALENCE.md) and its [JSON register](HISTORICAL_SOURCE_EQUIVALENCE.json) classify all 54 candidate records across 11 distinct blobs. Exact names remain unresolved; partial functionality is not verified equivalence. No historical execution is authorized by this register.
+
+
+### Pass 4 capability coverage
+
+See [capability integration and acceptance register](HISTORICAL_CAPABILITY_COVERAGE.md) and [machine-readable declaration crosswalk](HISTORICAL_CAPABILITY_COVERAGE.json). All 98 declaration rows are retained; mappings are not certified equivalents or current tool availability.

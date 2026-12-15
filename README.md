@@ -100,6 +100,10 @@ Broccoli aims to unify authorized conversation monitoring, prompt/response excha
 
 The long-term intelligence architecture includes local inference, encrypted memory, temporal knowledge, reusable demonstrated-task schemas and private personalization. External provider access remains subject to supported entitlements and permissions.
 
+### Capability integration and acceptance register
+
+Pass 4 maps all **28 historical capability families** and **98 declaration rows** against a fixed source checkpoint, including 48 distinct test-path candidates. These are traceability links, not proof of test coverage or supported live commands. All current acceptance gates remain open. See [capability coverage and integration contracts](docs/HISTORICAL_CAPABILITY_COVERAGE.md) and [machine-readable coverage](docs/HISTORICAL_CAPABILITY_COVERAGE.json).
+
 ## Tool inventory
 
 A tool catalog must distinguish a command, a source file, an archived copy and a verified capability. The earlier 2,407 distinct-path and 3,101 path-version union describes fixed historical metadata snapshots, not functioning tools.
