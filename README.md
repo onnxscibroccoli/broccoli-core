@@ -234,3 +234,7 @@ The [historical goal contract](docs/HISTORICAL_GOAL_CONTRACT.md) maps the origin
 ### Branch lineage and infrastructure availability
 
 [Historical branch lineage (pass 2)](docs/HISTORICAL_BRANCH_LINEAGE.md) records historical source candidates and missing-tool recovery leads. AWS and OCI are currently unavailable to this project as of 2026-12-14. Preserve historical targets without requiring either for local Android development or offline CI. Direct Shizuku/Rish remains the preferred restoration candidate; alternate controllers and cloud services are optional.
+
+### Source-level historical reconciliation
+
+[Pass 3 source-equivalence checkpoint](docs/HISTORICAL_SOURCE_EQUIVALENCE.md) reviews all 54 alias path/version leads (11 distinct blobs, five declared tools). It retains 17 unresolved exact historical entry points and distinguishes partial candidates, retired paths and provenance-only code from supported capabilities. No new device or production acceptance is asserted. See [tool inventory](docs/TOOLS.md) and [display lineage](docs/VIRTUAL_DISPLAY_LINEAGE.md).

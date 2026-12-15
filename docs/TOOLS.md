@@ -300,3 +300,7 @@ See [HISTORICAL_GOAL_CONTRACT.json](HISTORICAL_GOAL_CONTRACT.json) for all 98 de
 ## Branch-specific recovery leads
 
 [Historical branch lineage](HISTORICAL_BRANCH_LINEAGE.md) preserves name-similarity leads for missing historical tools. No exact missing basename was recovered in the 14 selected branch tips. Alias candidates are not verified equivalence.
+
+## Source-level alias review
+
+[Pass 3 source equivalence](HISTORICAL_SOURCE_EQUIVALENCE.md) and its [JSON register](HISTORICAL_SOURCE_EQUIVALENCE.json) classify all 54 candidate records across 11 distinct blobs. Exact names remain unresolved; partial functionality is not verified equivalence. No historical execution is authorized by this register.
