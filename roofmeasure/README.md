@@ -116,3 +116,7 @@ Rebuilt from this tree and compared with the original v0.1.7 APK
 
 ## Proposed PropertyMeasure site intelligence (development only)
 See [terrain, drainage, vegetation and storm exposure](docs/PROPERTY_TERRAIN_VEGETATION_STORM_INTELLIGENCE.md) for the topographic/downspout workflow, site feature inventory, tree-to-building geometric exposure, weather context and aggregate contractor service planning. These are requirements, not current capabilities. The CURRENT PROVEN APK and all runtime source remain unchanged.
+
+
+## Four independent trade products (development direction)
+See [trade-specific product split and forestry research](docs/TRADE_PRODUCT_SPLIT_AND_FORESTRY_RESEARCH.md). RoofMeasure, PropertyMeasure, GutterMeasure (installation and cleaning), and TreeMeasure (tree care/cleanup) are separate intended products with optional Accubook interoperability. [Staged migration helper](../scripts/bootstrap_measure_suite.sh) preserves inherited code and CI without rewriting it. The four destination repos have not been verified created; current source and device baseline are unchanged.
