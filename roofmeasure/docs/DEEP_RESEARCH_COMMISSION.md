@@ -1,6 +1,8 @@
 # Deep research commission — evidence-driven RoofMeasure / PropertyMeasure and portfolio production engineering
 2026-12-16. Research only: produce implementation-ready findings; do not rewrite the current code or claim tests you have not run.
 
+> **Superseding Gemini commission:** [GEMINI_DEEP_RESEARCH_MASTER.md](GEMINI_DEEP_RESEARCH_MASTER.md) is the consolidated prompt. It takes precedence on the four independent product boundaries and verified staging status.
+
 ## Role and objective
 Act as a principal photogrammetry/LiDAR engineer, computer vision researcher, Android/web architect, accessibility/product designer, CI/CD and verification engineer, and quantitative founder. Goal: convert existing functioning previews into polished commercial products at zero paid SaaS/API/GPU/cloud spend. Start with RoofMeasure gutter-first and cross-source accuracy; then identify transferable engineering methods for the entire portfolio. Use the existing repository and Drive research as primary context, not a greenfield design.
 
