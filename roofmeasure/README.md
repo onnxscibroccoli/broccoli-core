@@ -14,6 +14,12 @@ CI: `.github/workflows/roofmeasure.yml` builds the APK (throwaway CI key), runs 
 (tests/ci_emulator_smoke.sh: install, launch with `--es rm_query 'addr=...&smoke=1'` on debug builds, build the report, save the PDF), and uploads
 APK, PDFs, screenshots and logcat as artifacts. Third-party components: THIRD_PARTY.md. 3-D roof view/editor: "3-D view / edit" button (view3d.js, three.js).
 
+## Development direction — 2026-12-16 (planned, not released)
+
+**CURRENT PROVEN preservation baseline:** last recorded recovered 0.1.7.6 alpha `com.ian.roofmeasure.alpha.c19850954`; do not overwrite the installed app or preserved APK. Exact current handset identity and physical accuracy are not independently reverified. The current development branch is separate from this artifact lineage.
+
+Next priorities: gutter-first usability with a calibrated scale and editable upper/dormer runs; multi-date aerial imagery edge extraction and independently validated LiDAR/footprint fusion; explicit candidate uncertainty; no silent changes to measured or billed geometry. See [development roadmap](docs/MULTISOURCE_FUSION_GUTTER_ROADMAP.md) and [deep research commission](docs/DEEP_RESEARCH_COMMISSION.md). Existing calculation, reporting, packaging and migration policies remain in effect.
+
 ## Experimental feature parallax (0.1.7.6 increment 6)
 
 `www/lib/featurelean.js` estimates a **NOT_PROVEN overlay-only** displacement for lidar deck/dormer
@@ -106,3 +112,11 @@ Rebuilt from this tree and compared with the original v0.1.7 APK
 - classes.dex sha256 ca40ae18b5fe43a9de51f32babc661e7b5b9cfec78e6c04a86da8194407d0d57 (identical).
 - Only META-INF signature files differ (different signing key) — expected.
 - Note: there was no git history; source was recovered from the APK assets plus apk/src (MainActivity.java mtime 01:17 ET, dex-identical).
+
+
+## Proposed PropertyMeasure site intelligence (development only)
+See [terrain, drainage, vegetation and storm exposure](docs/PROPERTY_TERRAIN_VEGETATION_STORM_INTELLIGENCE.md) for the topographic/downspout workflow, site feature inventory, tree-to-building geometric exposure, weather context and aggregate contractor service planning. These are requirements, not current capabilities. The CURRENT PROVEN APK and all runtime source remain unchanged.
+
+
+## Four independent trade products (development direction)
+See [trade-specific product split and forestry research](docs/TRADE_PRODUCT_SPLIT_AND_FORESTRY_RESEARCH.md). RoofMeasure, PropertyMeasure, GutterMeasure (installation and cleaning), and TreeMeasure (tree care/cleanup) are separate intended products with optional Accubook interoperability. [Staged migration helper](../scripts/bootstrap_measure_suite.sh) preserves inherited code and CI without rewriting it. The four destination repos have not been verified created; current source and device baseline are unchanged.

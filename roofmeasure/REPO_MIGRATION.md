@@ -27,3 +27,7 @@ The new repo is a **property-measurement research prototype**, currently impleme
 ## Safe failure behavior
 
 If `property-measure` already exists, the bootstrap helper refuses to overwrite it. Inspect its source, provenance and CI before resuming. If only an issue or branch exists, **do not report extraction complete**. If GitHub CLI lacks authority to create repositories, request an authorized operator to create an empty public destination and use a reviewed copy process; never bypass repository or account permissions.
+
+
+## Superseding four-product extraction direction (2026-12-16)
+The owner now requests independent `roof-measure`, `property-measure`, `gutter-measure`, and `tree-measure` repositories. See [trade split](docs/TRADE_PRODUCT_SPLIT_AND_FORESTRY_RESEARCH.md) and [staged migration helper](../scripts/bootstrap_measure_suite.sh). The earlier single-destination extraction is historical guidance. Preserve both upstream branches, exact runtime and documentation snapshots, existing tests and source history. Do not use the old one-destination helper for new migration. All destinations must pass independent CI and product-specific package isolation before redirecting source or distributing binaries.
