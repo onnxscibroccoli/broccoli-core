@@ -1,0 +1,44 @@
+name: Measurement suite staging verification
+on:
+  push:
+    branches: [docs/roofmeasure-fusion-gutter-roadmap]
+    paths:
+      - scripts/bootstrap_measure_suite.sh
+      - roofmeasure/**
+      - .github/workflows/measure-suite-stage.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: measure-suite-stage-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Syntax and stage only (no remote writes)
+        env:
+          MEASURE_DOC_SHA: ${{ github.sha }}
+        run: |
+          bash -n scripts/bootstrap_measure_suite.sh
+          git config user.name "Measurement CI"
+          git config user.email "measurement-ci@users.noreply.github.com"
+          export GIT_CONFIG_COUNT=2 GIT_CONFIG_KEY_0=user.name GIT_CONFIG_VALUE_0="Measurement CI" GIT_CONFIG_KEY_1=user.email GIT_CONFIG_VALUE_1="measurement-ci@users.noreply.github.com"
+          bash scripts/bootstrap_measure_suite.sh stage "$RUNNER_TEMP/measure-suite"
+      - name: Verify each local snapshot and inherited regression baseline
+        run: |
+          for product in roof-measure property-measure gutter-measure tree-measure; do
+            (
+              cd "$RUNNER_TEMP/measure-suite/$product"
+              test -s docs/MIGRATION_PROVENANCE.md
+              test -s .github/workflows/inherited-baseline.yml
+              test -s .github/workflows/inherited-roofmeasure-full.yml
+              test -z "$(git status --porcelain)"
+              node roofmeasure/tests/featurelean_test.cjs
+              node roofmeasure/tests/pitchbasis_test.cjs
+              node roofmeasure/tests/feature_review_test.cjs
+              python3 -m unittest discover -s roofmeasure/tests -p package_variant_test.py -v
+            )
+          done
