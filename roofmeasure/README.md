@@ -112,3 +112,7 @@ Rebuilt from this tree and compared with the original v0.1.7 APK
 - classes.dex sha256 ca40ae18b5fe43a9de51f32babc661e7b5b9cfec78e6c04a86da8194407d0d57 (identical).
 - Only META-INF signature files differ (different signing key) — expected.
 - Note: there was no git history; source was recovered from the APK assets plus apk/src (MainActivity.java mtime 01:17 ET, dex-identical).
+
+
+## Proposed PropertyMeasure site intelligence (development only)
+See [terrain, drainage, vegetation and storm exposure](docs/PROPERTY_TERRAIN_VEGETATION_STORM_INTELLIGENCE.md) for the topographic/downspout workflow, site feature inventory, tree-to-building geometric exposure, weather context and aggregate contractor service planning. These are requirements, not current capabilities. The CURRENT PROVEN APK and all runtime source remain unchanged.
