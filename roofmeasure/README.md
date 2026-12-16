@@ -14,6 +14,12 @@ CI: `.github/workflows/roofmeasure.yml` builds the APK (throwaway CI key), runs 
 (tests/ci_emulator_smoke.sh: install, launch with `--es rm_query 'addr=...&smoke=1'` on debug builds, build the report, save the PDF), and uploads
 APK, PDFs, screenshots and logcat as artifacts. Third-party components: THIRD_PARTY.md. 3-D roof view/editor: "3-D view / edit" button (view3d.js, three.js).
 
+## Development direction — 2026-12-16 (planned, not released)
+
+**CURRENT PROVEN preservation baseline:** last recorded recovered 0.1.7.6 alpha `com.ian.roofmeasure.alpha.c19850954`; do not overwrite the installed app or preserved APK. Exact current handset identity and physical accuracy are not independently reverified. The current development branch is separate from this artifact lineage.
+
+Next priorities: gutter-first usability with a calibrated scale and editable upper/dormer runs; multi-date aerial imagery edge extraction and independently validated LiDAR/footprint fusion; explicit candidate uncertainty; no silent changes to measured or billed geometry. See [development roadmap](docs/MULTISOURCE_FUSION_GUTTER_ROADMAP.md) and [deep research commission](docs/DEEP_RESEARCH_COMMISSION.md). Existing calculation, reporting, packaging and migration policies remain in effect.
+
 ## Experimental feature parallax (0.1.7.6 increment 6)
 
 `www/lib/featurelean.js` estimates a **NOT_PROVEN overlay-only** displacement for lidar deck/dormer
