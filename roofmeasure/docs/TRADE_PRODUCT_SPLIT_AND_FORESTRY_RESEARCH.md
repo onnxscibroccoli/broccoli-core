@@ -36,3 +36,12 @@ CI initial gates: offline Node feature/pitch/review regressions, Python package 
 
 ## Deep research required outputs
 Ecological source registry with access and limitations; species-trait schema and probabilistic class/unknown evidence; trade-specific workflows and UX; litter exposure and service-area metrics with testable hypotheses; tree reach/clearance and separate weather scenario models; dataset and field-reference benchmark design; exact existing module integration paths; four repository migration/provenance and CI plans; independently deployable contracts; local cost profile; competitor and demand validation by trade. Classify VERIFIED/MODELED/PROPOSED/NOT_PROVEN. No fabricated measurements, sales, or species accuracy. Keep zero paid third-party fixed costs and prove >$300 monthly contribution with real sales before spending gates.
+
+
+## Additional verified research entry points (2026-12-16)
+- USA National Phenology Network data API and historical observations: https://data.usanpn.org/ and https://www.usanpn.org/data/observational ; examine leaf/needle fall, seasonal timing, spatial sampling and uncertainty.
+- USDA Forest Service Silvics of North America: https://research.fs.usda.gov/products/dataandtools/silvics-north-america ; ecology, species ranges and traits.
+- USFS eastern white pine species review: https://research.fs.usda.gov/feis/species-reviews/pinstr ; reports needle length 6–13 cm, a trait reference rather than remote measurement. Record trait range and taxonomy, not a hard-coded species label.
+- Massachusetts DCR forest health and mapped threat context: https://www.mass.gov/info-details/current-forest-health-threats ; regional surveillance is not individual diagnosis.
+- Massachusetts Forest Explorer: https://www.mass.gov/info-details/forest-explorer-your-guide-to-massachusetts-woods ; town and statewide context.
+Research distributions and timing across native and planted trees; distinguish broadleaf/needle/scale foliage from evergreen/deciduous behavior and unknown. Validate predicted debris volume against consented actual cleaning observations, not only proximity. Source pages checked; live data adapters not exercised.
