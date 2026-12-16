@@ -246,3 +246,7 @@ The [historical goal contract](docs/HISTORICAL_GOAL_CONTRACT.md) maps the origin
 ### Source-level historical reconciliation
 
 [Pass 3 source-equivalence checkpoint](docs/HISTORICAL_SOURCE_EQUIVALENCE.md) reviews all 54 alias path/version leads (11 distinct blobs, five declared tools). It retains 17 unresolved exact historical entry points and distinguishes partial candidates, retired paths and provenance-only code from supported capabilities. No new device or production acceptance is asserted. See [tool inventory](docs/TOOLS.md) and [display lineage](docs/VIRTUAL_DISPLAY_LINEAGE.md).
+
+## Physical-device baseline (2026-12-15)
+
+[OnDevice evidence and remaining gates](docs/ONDEVICE_BASELINE_20261215.md): non-root Rish verified; 232 tests collected, baseline 224 passed/4 failed with four device-control tests excluded. Independent-display acceptance remains blocked.
