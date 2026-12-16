@@ -36,3 +36,8 @@ No live display operations were performed during this documentation pass. Do not
 Historical September 6 discussions independently describe a provider-agnostic secondary-display interface, local Python/OpenCV perception, and a governed execution/verification loop. A September 6 implementation report recorded four action tests passing, but only display 0 was observed in the captured state; a visible overlay experiment was distinguished from an independent virtual display. September 7 handoff instructions specifically required preservation of an untracked OnDevice display adapter. These are further leads for recovery, not a successful independent-display receipt.
 
 Four additional Google Drive JSON receipts were inspected. Three display reports reproduce empty focus, activity and display observations; the Google secondary test record declares secondary-lane policy but contains no creation, action or verification result. These corroborate the existence of the engineering effort, not full independent display acceptance. The owner-reported prior capability remains an explicit restoration target, independent of Ruto.
+
+
+## Pass 5 supplemental evidence
+
+The remaining 53 fixed branch-tip trees contained no root `tools/rish_display.py`. Three sampled Drive snapshots list `broccoli_secondary_display.py` (July 5), corroborating the entry-point history without proving independent display creation or a successful session. Five sampled Rish automation markdown copies contain no independent-display markers. Original direct non-root display receipt remains unresolved; supported independent display feasibility and isolation are explicit [OnDevice gates](HISTORICAL_ACCEPTANCE_PASS5.md).

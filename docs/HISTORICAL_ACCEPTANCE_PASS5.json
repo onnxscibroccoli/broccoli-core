@@ -1,0 +1,1991 @@
+{
+  "schema": "broccoli-historical-acceptance-pass5-v1",
+  "source_checkpoint": "ed0b5ced69b405632357fa8351c0a168787af59f",
+  "coverage_blob": "0e9f02a0ffd91eaa21639ef7af11a68684bb24e6",
+  "branch_lineage_blob": "11911eb46d141a1b2006378a39f7dbdc6237803e",
+  "scope": "Fixed 67-ref branch-tip metadata reconciliation; not all-commit source semantics. Acceptance matrix prepared, no live execution.",
+  "branch_review": {
+    "previously_reviewed": 14,
+    "newly_reviewed": 53,
+    "total": 67,
+    "exact_new_matches": 0,
+    "remaining_exact_names": [
+      "broccoli_accept.py",
+      "broccoli_agent_loop.py",
+      "broccoli_brocc.py",
+      "broccoli_clean_stdout.py",
+      "broccoli_clip_prompt.py",
+      "broccoli_clipboard.py",
+      "broccoli_clipboard_test.py",
+      "broccoli_docs_build.py",
+      "broccoli_google_job.py",
+      "broccoli_google_smoke.py",
+      "broccoli_grok_send_doc.py",
+      "broccoli_loop_gate.py",
+      "broccoli_pull_clip.py",
+      "broccoli_reply_ok.py",
+      "broccoli_task.py",
+      "broccoli_thread_append.py",
+      "broccoli_ui.py"
+    ],
+    "rows": [
+      {
+        "branch": "accubook/voice-mode-v1-temp",
+        "commit": "d98f9d574d82a1ca54bf1f0dfda7491fa37f36fd",
+        "tree_entries": 6041,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "accubook/voice-mode-v1",
+        "commit": "8847568d472902bf9f48dd540be7d67c050cf89f",
+        "tree_entries": 6050,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "audit/historical-artifact-catalog-20261212",
+        "commit": "75345f72944c1b5916ed408e0c98bcb21ef2f5f7",
+        "tree_entries": 6045,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "audit/historical-goal-contract-pass1",
+        "commit": "27b9be07991002cc36c6023f1f5ccd157072cec4",
+        "tree_entries": 6056,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "audit/historical-reconciliation-receipt-20261212",
+        "commit": "b5fe05f71c45372119fa2ce2b99b0cd51b9281ba",
+        "tree_entries": 6046,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "cern-signal-pipeline",
+        "commit": "c96df0634c064f4ed1df8ace4fa02c6e5891ea5a",
+        "tree_entries": 6034,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "docs/agent-handoff-contract-20261118",
+        "commit": "78f32c8c95e1905b8e6d7b14121ea350b8ff1f0c",
+        "tree_entries": 6035,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "docs/flagship-capability-audit-20261212",
+        "commit": "8f34553f81b7718199da295b3584bbbbb192d090",
+        "tree_entries": 6050,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "docs/ownership-modularization-2026-10-04",
+        "commit": "2755cf34e074054e0c6e583f3dc4e4f0844e7b59",
+        "tree_entries": 5954,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-csv-contact-migration-20261107",
+        "commit": "5f2dc4c7414b50b0d2c8ef6cbf3b480eda0f46cb",
+        "tree_entries": 6115,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-custom-workflows-20261107",
+        "commit": "6e595513e8fed81cd156f2d7c123b438de243f61",
+        "tree_entries": 6077,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-integrated-crm-20261106",
+        "commit": "d0ee234f24659562a0cf7a97fdeadc219fb7f0d1",
+        "tree_entries": 6061,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-inventory-layers-20261107",
+        "commit": "8754f8931eb02d54fd01a93455e22a210d41e347",
+        "tree_entries": 6110,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-inventory-ledger-20261107",
+        "commit": "2c547cadda030de8f1dd4d89fd93b9bccf0f5974",
+        "tree_entries": 6119,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-local-annotations-jiggle-20261107",
+        "commit": "4dfe34b1ba200d3ef0d71c2400ab8a81fca8ecf8",
+        "tree_entries": 6123,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-modular-reporting-20261107",
+        "commit": "4f939446e9babca7b82bf1e89359bf08fac2c88f",
+        "tree_entries": 6087,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-offline-android-debug-20261105",
+        "commit": "78d15374349166b8755f8ad76ae855c69208cb30",
+        "tree_entries": 6055,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-onboarding-foundation-20261107",
+        "commit": "2833707420e63b98be1ac8866e3fcfeb7e47fbf4",
+        "tree_entries": 6112,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-security-accounting-ux-20261106",
+        "commit": "e99b70c024131981f7b602df9420b80c1cd2c53e",
+        "tree_entries": 6074,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-v05-frictionless-reporting-20261107",
+        "commit": "87d2ffa0cfa10b9a6eb49d3e6cddc8e9500faa98",
+        "tree_entries": 6107,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-v05-report-privacy-20261107",
+        "commit": "96b24262265e83faa9cf4616fe42a15472446dd5",
+        "tree_entries": 6083,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/accubook-workflows-20261106",
+        "commit": "d9cc6ced8cd61de64cb41779105f026c64465016",
+        "tree_entries": 6063,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/android-agent-action-cli",
+        "commit": "22e7fafd651ce2f13aa314c7858448f6b0a3afa9",
+        "tree_entries": 5923,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/android-agent-action-contract",
+        "commit": "58dc022acafda3e236bb5257565e2e044035d91e",
+        "tree_entries": 5920,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/android-mcp-supervisor",
+        "commit": "44b8c9b3602d8e4f7f7176bb78b5145b6df0a3d3",
+        "tree_entries": 5935,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/android-termux-rdc-supervisor",
+        "commit": "853349eabe157bde049105e9758ae70c99423296",
+        "tree_entries": 5968,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/cern-ecosystem-audit",
+        "commit": "ae483b8f85d2443c1b6c53ee74c9fcb33bb6bdee",
+        "tree_entries": 6034,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/m3-vector-store-init",
+        "commit": "bd5293a8d2e1eb958dc553ef52e30975aa4019e1",
+        "tree_entries": 5873,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/ollama-ci-observatory-20261013",
+        "commit": "7b1d9d59edb5d035519e18d3fe0e11134b319724",
+        "tree_entries": 5954,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/omnikali-android-workstation",
+        "commit": "a3775b33e7d0554bd180650a674bb7c88e32f49d",
+        "tree_entries": 5998,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/parallax-acoustic-v2",
+        "commit": "a31d0acf3087ca218e7e0469fba2d657db9d74f5",
+        "tree_entries": 5990,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/parallax-distortion-apk",
+        "commit": "242f10f490b4476beae9e255d41c94f3a990153f",
+        "tree_entries": 5978,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/parallax-public-release-1.9.0",
+        "commit": "bef01924cccd4e810123bab0b78c9e326cafec87",
+        "tree_entries": 5978,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/parallax-v2-distinct-package",
+        "commit": "b76c7927e46de3ee528cca32dab83478fc8b4ab7",
+        "tree_entries": 5990,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/parallax-v21-sonar-overlay",
+        "commit": "5e0f8e213684eae21d37234ad6cc61b810bab971",
+        "tree_entries": 5990,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/parallax-v22-debug-provenance-20261111",
+        "commit": "38eb9dc7ffc66f58071b540a27af50e28c30fcbc",
+        "tree_entries": 6006,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/parallax-v22-sensing-bells-20261110",
+        "commit": "02b2eb622012dc1565f39e501a801ea5b38da307",
+        "tree_entries": 6001,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/portfolio-five-minute-watch-20261111",
+        "commit": "9173924ab10bbc427b6d6d0d7064ecd8f4ab4aee",
+        "tree_entries": 6034,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/portfolio-pr-inventory-20261111",
+        "commit": "6204fb869bb897339357f224e0f1ff06bfc55fc7",
+        "tree_entries": 6034,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/rdc-termux-rish-bridge",
+        "commit": "dded260145cf66de7a19c623847d4ffc32f106c1",
+        "tree_entries": 5945,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/rish-rdc-transport-diagnostics",
+        "commit": "c0508b92bbf4d23f9719e8ce23c74773ff5f8df1",
+        "tree_entries": 5917,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "feat/roofmeasure-dev",
+        "commit": "44a3392e97df82cb725324fd9030154525f1fc4a",
+        "tree_entries": 6160,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "fix/accubook-emulator-smoke-section-tabs-20261107",
+        "commit": "61d2d62e0d22cbcd7e7875459571af939387cdd5",
+        "tree_entries": 6082,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "fix/actions-logic-2026-10-03",
+        "commit": "13d4383d2160c214921b14d4b2897c024612aeb1",
+        "tree_entries": 5946,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "fix/autojs-smoke-transient-rish",
+        "commit": "ed201ff6218653b58dbff5d11a5a4b4a3acaf720",
+        "tree_entries": 5944,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "fix/eventbus-lifecycle-ci-20261212",
+        "commit": "5c6c42141c08ee7c8f48505159db71fc87c3c6a5",
+        "tree_entries": 6054,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "fix/parallax-overlay-nav-bar-insets",
+        "commit": "592fbda1830276dea39c4286b4a73da8c4f6f6c8",
+        "tree_entries": 5978,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "fix/portfolio-inventory-main-snapshot-20261111",
+        "commit": "54efb189fcf04d090f3965860c454cdbe2445bcb",
+        "tree_entries": 6034,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "fix/runtime-outcome-contract-20261212",
+        "commit": "3fb1b85fc5f00f1514d6b05f14bcbf06b56cd106",
+        "tree_entries": 6052,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "hardening/broccoli-action-boundary",
+        "commit": "5b44aee123b2143dc6121d0a9e00814fadce39c2",
+        "tree_entries": 6028,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "hardening/broccoli-transport",
+        "commit": "e067cc084c5db664de55ddfdfedcf05316d0593e",
+        "tree_entries": 6030,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "main",
+        "commit": "81856caec90b1bc6893fbd8b98ab073d95cd9e07",
+        "tree_entries": 6056,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      },
+      {
+        "branch": "portfolio/reviewer-readiness-20261111",
+        "commit": "f695a44b92e6aa53ab969f2ff7a99d5cbcbed62b",
+        "tree_entries": 6029,
+        "recursive_tree": "COMPLETE_NOT_TRUNCATED",
+        "exact_missing_basename_matches": [],
+        "root_rish_display_present": false,
+        "review_scope": "tree metadata only"
+      }
+    ]
+  },
+  "drive": {
+    "connected_accounts_searched": 9,
+    "search": "Broccoli across nine connections; targeted primary filename searches for display/Rish; sampled five RISH_AUTOMATION markdown copies and three snapshots",
+    "samples": 8,
+    "findings": "Three snapshots list July 5 secondary-display entry point, not display creation or acceptance. None of 17 missing names in inspected snapshot. Five Rish markdown samples contain no independent-display markers. No new success receipt.",
+    "limitations": "Bounded search and sample; not exhaustive Drive, chat or SD archive analysis. Private identifiers and raw contents intentionally excluded from public Git. No Drive write or sync."
+  },
+  "transport_pr80": {
+    "status": "OPEN_DRAFT_NOT_MERGEABLE",
+    "head": "e067cc084c5db664de55ddfdfedcf05316d0593e",
+    "comparison_base": "81856caec90b1bc6893fbd8b98ab073d95cd9e07",
+    "ahead": 2,
+    "behind": 26,
+    "action": "Review and reconcile on a fresh isolated branch; retain timeout-unknown semantics, redaction and no automatic replay. No merge or implementation in this pass."
+  },
+  "ci": {
+    "pass4": "SUCCESS",
+    "run_id": 49653206635,
+    "test_paths_under_tests": 70,
+    "nested": 32,
+    "root": 38,
+    "other_test_paths": 7,
+    "explicit_pytest_paths": 4,
+    "individual_test_execution": "UNVERIFIED",
+    "test_inventory": [
+      {
+        "path": "integration/test_integration.py",
+        "blob": "c47b4981f9691bdbee1c4de6f6c059229802396b",
+        "explicit_pytest": false,
+        "unittest_scope": "OUTSIDE_CONFIGURED_DISCOVERY_ROOT",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "runtime/eventbus/test_eventbus.py",
+        "blob": "f162b733e0c51756bd86a6d735f5664c12bc0e63",
+        "explicit_pytest": false,
+        "unittest_scope": "OUTSIDE_CONFIGURED_DISCOVERY_ROOT",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "runtime/eventbus/test_service.py",
+        "blob": "2aebc41211c69f6075857184907d03d0614a91d3",
+        "explicit_pytest": false,
+        "unittest_scope": "OUTSIDE_CONFIGURED_DISCOVERY_ROOT",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "runtime/governor/test_repo_governor.py",
+        "blob": "9248a3dbb66bcd0fe66f86feb85a0a374c0b94b7",
+        "explicit_pytest": false,
+        "unittest_scope": "OUTSIDE_CONFIGURED_DISCOVERY_ROOT",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "runtime/grok/tests/test_status.py",
+        "blob": "846d5b5c5e37093a6431632a2989f8da5beb3efa",
+        "explicit_pytest": false,
+        "unittest_scope": "OUTSIDE_CONFIGURED_DISCOVERY_ROOT",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "runtime/test_problem_solver.py",
+        "blob": "d694bd8f7f5e139db3e96e5014e238c79d01e2e6",
+        "explicit_pytest": false,
+        "unittest_scope": "OUTSIDE_CONFIGURED_DISCOVERY_ROOT",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "simulation/test_stress.py",
+        "blob": "41851f084c41e0c492c38fee4ff46516fce8fb58",
+        "explicit_pytest": false,
+        "unittest_scope": "OUTSIDE_CONFIGURED_DISCOVERY_ROOT",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/clipboard/test_adapter.py",
+        "blob": "0d8b8c0df0201543c1db06863e55cd8108ff86b0",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_accessibility_governor.py",
+        "blob": "7f94ce0bd2e8c9c038bfca10df9ead6befe88f66",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_adaptive_planner.py",
+        "blob": "7de64593d806dd415bc0ea7895259d0d3aa8b1eb",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_bootstrap_fault_injection.py",
+        "blob": "3002d1cbb08d030f7a802f81f10cf10a5458b0c7",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_bootstrap_integration.py",
+        "blob": "5138db0df57c165578e98a1472cf7c9fd336c6a4",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_bootstrap_smoke.py",
+        "blob": "4a7ebbe8c37e1af4c641161a00fe7fd92ca8e698",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_end_to_end_smoke.py",
+        "blob": "5b6ec5854967e70a9e54279e11084558560adca9",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_governor_supervisor.py",
+        "blob": "73d3ea601a6cab37c051136731e8cea98298f3d8",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_knowledge_governor.py",
+        "blob": "8443341868d1c3c64567b7447d22a2c48a4f9818",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_knowledge_graph_integration.py",
+        "blob": "2f78d7a42ef7774de439efc7e2c087565ba690bb",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_lifecycle_telemetry.py",
+        "blob": "dca9f5e3e2182a7d31f0dc2da57157ba66801891",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_metrics_dashboard.py",
+        "blob": "9dcf0a0968b133d4b8da927cb716652c5c4d1d52",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_metrics_governor.py",
+        "blob": "4789436e036a90c42e1669fb16f14589a260d5ac",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_production_governor.py",
+        "blob": "4073aca352c4a52cc6c18bb3cc492f219112fc90",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_recovery_manager.py",
+        "blob": "1217f05b50474e83957a63675c9d7ec3e9130db9",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_runtime_health_governor.py",
+        "blob": "68856c4b9890e095cb49bcaee5d7a61b06cc18d7",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_runtime_loop_telemetry.py",
+        "blob": "144ae7196b5749cf91f0b5f9c64d52a93891663c",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_scheduler_governor.py",
+        "blob": "9d3b17bcc35dfbbf356b69879f27258d8aa3bc85",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_system_bootstrap.py",
+        "blob": "087d7ccc28b5671bf3d258a0c7deb4dab026cb0c",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/test_workflow_governor.py",
+        "blob": "56f7b91340650024e6844a56819750788140d270",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_accessibility_transport.py",
+        "blob": "db8059e3bf554e5b40dedc03106d5dae5bd76679",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_adaptive_planner_transport.py",
+        "blob": "e9b7d72dfb00cb3a94c8027d970a8cf68106109c",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_agent_coordinator_transport.py",
+        "blob": "211b29940950accb0cede984635f3cb0039b68c5",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_governor.py",
+        "blob": "f47cd3fe9affa2600a4d6c673091b750c982a19f",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_knowledge_graph_transport.py",
+        "blob": "6d0fbdddd522e87fd745d7a0eb63fc2550f47c32",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_plugin_loader_transport.py",
+        "blob": "c2db70d53545800cd966e67b5756a50e61e4e667",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_provider_transport.py",
+        "blob": "7f95ee4da1e51c6429e6980ff7d51221433b1550",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_registry.py",
+        "blob": "89f19f7da256260660ebac3985f36bfafab6a358",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_supervisor.py",
+        "blob": "050d41ce0c6fb071224b787e6058691e10d1ece6",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_supervisor_fault_injection.py",
+        "blob": "baee87f398dbd4501cb8308765fdee8d6186d5bd",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_transport_smoke.py",
+        "blob": "c8ab1ba33198ee1d6fed84abc79aab517ba7e443",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/runtime/transports/test_workflow_executor_transport.py",
+        "blob": "a4ed5a1b4ec6909b8b88a64acd36e621c2cdcad1",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_account_pool.py",
+        "blob": "ebc714e8b667f6ff2ec74f63c7f93f404d7c4a87",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_actions.py",
+        "blob": "573ddf8c6ee343e19ee69e01d9d7ab8bde407f5c",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_android_action_cli.py",
+        "blob": "06357e7b2705457fca66b03a0674d760ff24e709",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_android_action_contract.py",
+        "blob": "bcba730edac32700a5a65233a6b0781d3e4f5bc5",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_android_governor_boundary.py",
+        "blob": "8cdcd10304e5f375850b04e22421433b592af39d",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_android_transport.py",
+        "blob": "7899edafeb3c2d76a26c2fc9b800508551ed2875",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_apk_inspector.py",
+        "blob": "1645c627d9a33bbf4aa747b10ac292809228c3e6",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_autojs_run.py",
+        "blob": "1ab10fd599b7d3e83ab7eb68a74a637038698bd4",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_automation_engine.py",
+        "blob": "e570abfb6cc740d1e9c0d31975e9c22bd87857da",
+        "explicit_pytest": true,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_broccoli_rish_shell.py",
+        "blob": "3ab5a9dfa2a299312e69ceda25ecc2f0f75d7611",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_cloudflare_edge.py",
+        "blob": "14f0446d1d69b1f95beee74765d105dd3c7b6ad7",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_core.py",
+        "blob": "85808bfffc51b8b48d65a4a1155ed79d441d8a01",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_device.py",
+        "blob": "accc98b513f4dc39ffde48ce63db8e2f2cf7b738",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_edge_client.py",
+        "blob": "30c593d171c6b912b59452308b6236b5d1d618f6",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_encrypted_memory.py",
+        "blob": "d959ffa9bd5e1876fe5448e92adb922b55821fa3",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_eventbus_contract.py",
+        "blob": "43fadd3a4866f38584d1a3a90a6d8a684ba97708",
+        "explicit_pytest": true,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_execution_guard.py",
+        "blob": "f072b113cb1be7e257dc2500a0916c5824041470",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_execution_guard_integration.py",
+        "blob": "bf5070657ac37aedfc9435593766e0c01d915d3b",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_grok_cli.py",
+        "blob": "c45c67939078296d26962be22da3c3ac59bc234d",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_grok_cli_headers.py",
+        "blob": "56f307b2d7b96d2ab32dc9438bb223b2017de408",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_hardened_core.py",
+        "blob": "a48ae389794c3916660dae013a883ee5040e693a",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_historical_catalog.py",
+        "blob": "a8619bfd5fc53fd3402c0aa45e0a5a7580c3cb0b",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_ingest_adapters.py",
+        "blob": "b5da36ac93d9cea63c62d4d049b25a4a81bd3c9d",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_intent_schema.py",
+        "blob": "c6a92a6153fa9c890249b9f720d6bd5e8893623b",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_kernel.py",
+        "blob": "aece443384f2d36038b190f67557872e0653dd5c",
+        "explicit_pytest": true,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_memory_vector.py",
+        "blob": "e7eb7cc475661f554f4ca558290eddbef3bad19b",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_onnx_runtime.py",
+        "blob": "28e0b1fe9899fcd49a6103fc9e697bf5de1fd0a1",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_onyx_runtime.py",
+        "blob": "ea3af11f734d79c1994cb9fd932e15deff5311f9",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_provider_account_pool.py",
+        "blob": "a4dc857dbaac1caae65e8fe62d7ffab9328c3f33",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_provider_manager.py",
+        "blob": "2dbd4dcd567c12b9670d9256bd9f476502946218",
+        "explicit_pytest": true,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_rish_transport_probe.py",
+        "blob": "e84ce588f971fa4533d75d3a0b25d6f111c7b8d7",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_runtime_outcomes.py",
+        "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_supervisor_contract.py",
+        "blob": "e7dc10f8510558fa924cc3945d8519bc15470272",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_vector_index.py",
+        "blob": "761fc1dc57107d35ad588e85dbc205d7a3a4f776",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_virtual_surface.py",
+        "blob": "bc4db626eb113f1af26391c725f50b0bc99afa76",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_watch_bridge.py",
+        "blob": "91227046ad723da81883076864c5040d7f54e9d4",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_watchme.py",
+        "blob": "3da412bafd06a1b26ac940ab74ae1a60bd61fc27",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      },
+      {
+        "path": "tests/test_xai_oauth.py",
+        "blob": "280adb60d19afaab302d4227bc00a29b9a298fdb",
+        "explicit_pytest": false,
+        "unittest_scope": "CANDIDATE_DISCOVERY_NOT_VERIFIED",
+        "execution_status": "NOT_INDIVIDUALLY_VERIFIED"
+      }
+    ]
+  },
+  "acceptance": [
+    {
+      "id": "foundation",
+      "evidence_prior": "COMPONENT_OFFLINE",
+      "source_candidates": [
+        {
+          "path": "runtime/eventbus/bus.py",
+          "blob": "c064a98a6c9416d2f66ca4d866183bc4f4e95bb2"
+        },
+        {
+          "path": "runtime/lifecycle.py",
+          "blob": "5b5d3a651a037daf0c825f716068368a7c205405"
+        },
+        {
+          "path": "runtime/bootstrap.py",
+          "blob": "f823e72c04e5b49dd7a647c397da24a5782b625f"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_eventbus_contract.py",
+          "blob": "43fadd3a4866f38584d1a3a90a6d8a684ba97708"
+        },
+        {
+          "path": "tests/runtime/test_bootstrap_integration.py",
+          "blob": "5138db0df57c165578e98a1472cf7c9fd336c6a4"
+        },
+        {
+          "path": "tests/runtime/test_lifecycle_telemetry.py",
+          "blob": "dca9f5e3e2182a7d31f0dc2da57157ba66801891"
+        }
+      ],
+      "precondition": "One canonical bus and lifecycle; controlled start/stop with synthetic events.",
+      "pass_criterion": "No duplicate subscriptions or orphaned components; capture lifecycle and event counts.",
+      "status": "NOT_RUN",
+      "gap": "Synchronous process-local bus is not durable or an execution authority; prove one lifecycle and immutable event semantics."
+    },
+    {
+      "id": "sync",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/governor/repo_governor.py",
+          "blob": "d54e019f3056e731283c631a56bc22d67dea7870"
+        },
+        {
+          "path": "runtime/governor/drive_sync_governor.py",
+          "blob": "dd6e09c1c3a965966721465e684a113a042e0fd5"
+        },
+        {
+          "path": "bin/broccoli-sync",
+          "blob": "2646bb8085236fa334642668b6aaf14b0cad78b8"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/runtime/test_runtime_health_governor.py",
+          "blob": "68856c4b9890e095cb49bcaee5d7a61b06cc18d7"
+        },
+        {
+          "path": "tests/test_historical_catalog.py",
+          "blob": "a8619bfd5fc53fd3402c0aa45e0a5a7580c3cb0b"
+        }
+      ],
+      "precondition": "Isolated scratch repository and separately approved cloud test folder.",
+      "pass_criterion": "Verify hashes, conflict handling and restore; unavailable credentials produce BLOCKED, not PASS.",
+      "status": "NOT_RUN",
+      "gap": "No current Drive OAuth round trip or conflict/restore receipt; do not equate Git preservation with Drive sync."
+    },
+    {
+      "id": "recovery",
+      "evidence_prior": "COMPONENT_OFFLINE",
+      "source_candidates": [
+        {
+          "path": "runtime/governor/runtime_health_governor.py",
+          "blob": "d3e520c45d56bac12d380404d5f300377d6ccfb1"
+        },
+        {
+          "path": "runtime/autonomy/recovery.py",
+          "blob": "9ca402b0777c05f2ae64f5000490f33dee6116e6"
+        },
+        {
+          "path": "runtime/governor/governor_supervisor.py",
+          "blob": "954040dc8403abd01f88938ee874cc58e8b52d9f"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_supervisor_contract.py",
+          "blob": "e7dc10f8510558fa924cc3945d8519bc15470272"
+        },
+        {
+          "path": "tests/runtime/test_recovery_manager.py",
+          "blob": "1217f05b50474e83957a63675c9d7ec3e9130db9"
+        },
+        {
+          "path": "tests/runtime/transports/test_supervisor_fault_injection.py",
+          "blob": "baee87f398dbd4501cb8308765fdee8d6186d5bd"
+        }
+      ],
+      "precondition": "Controlled component failure in test environment.",
+      "pass_criterion": "Bounded recovery, one instance, independent fresh health, clean cancellation.",
+      "status": "NOT_RUN",
+      "gap": "Verify independent health after restart; distinguish attempted restart from recovery; bound retries."
+    },
+    {
+      "id": "accessibility",
+      "evidence_prior": "COMPONENT_OFFLINE",
+      "source_candidates": [
+        {
+          "path": "runtime/drivers/accessibility/observer.py",
+          "blob": "0a7975c39ecf3e31c00bfec031a47944673e414b"
+        },
+        {
+          "path": "runtime/drivers/accessibility/semantic.py",
+          "blob": "bfa1ccee6458d2b5ba6e081d82b26c7aa4827db7"
+        },
+        {
+          "path": "runtime/drivers/accessibility/cache.py",
+          "blob": "1326023514c05a067d64938f6e02b00758b0ce31"
+        },
+        {
+          "path": "runtime/drivers/accessibility/diff.py",
+          "blob": "79800e9db4c03be71705dd9d4b5cba2b89cc2a3f"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/runtime/test_accessibility_governor.py",
+          "blob": "7f94ce0bd2e8c9c038bfca10df9ead6befe88f66"
+        },
+        {
+          "path": "tests/runtime/transports/test_accessibility_transport.py",
+          "blob": "db8059e3bf554e5b40dedc03106d5dae5bd76679"
+        },
+        {
+          "path": "tests/test_android_action_contract.py",
+          "blob": "bcba730edac32700a5a65233a6b0781d3e4f5bc5"
+        }
+      ],
+      "precondition": "Consented test application and documented permissions.",
+      "pass_criterion": "Fresh structured observations match visible fixture; permission denial and revocation fail closed.",
+      "status": "NOT_RUN",
+      "gap": "Require current display-bound observations and permission-denied handling; keep private UI data out of logs."
+    },
+    {
+      "id": "perception",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/semantic/cache.py",
+          "blob": "d6e9c1a7fdfaff02bd4c379650eeee1d7fb26761"
+        },
+        {
+          "path": "runtime/semantic/graph.py",
+          "blob": "58c712b588c0e167dee432ca741e1b5bb4cce8fa"
+        },
+        {
+          "path": "runtime/semantic/perception.py",
+          "blob": "e8db401963328f9a0744164ad01056e1738c1523"
+        },
+        {
+          "path": "runtime/governor/path_memory.py",
+          "blob": "d4aa44fbedba7dd332f09ffb457023ba93781f70"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/runtime/test_accessibility_governor.py",
+          "blob": "7f94ce0bd2e8c9c038bfca10df9ead6befe88f66"
+        },
+        {
+          "path": "tests/test_virtual_surface.py",
+          "blob": "bc4db626eb113f1af26391c725f50b0bc99afa76"
+        }
+      ],
+      "precondition": "Synthetic stale/current/missing observations.",
+      "pass_criterion": "No stale verification; semantic-first selection and explicit unavailable state.",
+      "status": "NOT_RUN",
+      "gap": "Cached data cannot certify a new state change; distinguish stale, missing and current evidence."
+    },
+    {
+      "id": "workflow",
+      "evidence_prior": "COMPONENT_OFFLINE",
+      "source_candidates": [
+        {
+          "path": "runtime/workflow/executor.py",
+          "blob": "878aa6e8ab321fcc050cf725f223042111c60d12"
+        },
+        {
+          "path": "runtime/workflow/queue.py",
+          "blob": "bf089e26596cfdb9b933a5db418850f886ffcc5e"
+        },
+        {
+          "path": "runtime/governor/workflow_governor.py",
+          "blob": "e348c023b1ab564d21c5721cade398950b1cd80d"
+        },
+        {
+          "path": "runtime/governor/scheduler_governor.py",
+          "blob": "ab25bad093314b9b365886fd0ee4144d6c42633e"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_runtime_outcomes.py",
+          "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06"
+        },
+        {
+          "path": "tests/runtime/test_workflow_governor.py",
+          "blob": "56f7b91340650024e6844a56819750788140d270"
+        },
+        {
+          "path": "tests/runtime/test_scheduler_governor.py",
+          "blob": "9d3b17bcc35dfbbf356b69879f27258d8aa3bc85"
+        }
+      ],
+      "precondition": "Synthetic tasks with durable local test state.",
+      "pass_criterion": "Restart recovery, cancellation and no duplicate effects; ambiguous outcomes remain unknown.",
+      "status": "NOT_RUN",
+      "gap": "In-memory queue is not restart durable; add stable identity, cancellation and no duplicate effects."
+    },
+    {
+      "id": "knowledge",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/memory/knowledge_graph.py",
+          "blob": "f1af91cfa59c654170168bd941868002a013a903"
+        },
+        {
+          "path": "runtime/knowledge_learning.py",
+          "blob": "f4a7453920cb52d63bb5e95c54d656dc79caae16"
+        },
+        {
+          "path": "runtime/planner/adaptive.py",
+          "blob": "0100dfd102bfff9cdc1268561fd5f81d08f6a4cc"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/runtime/test_knowledge_graph_integration.py",
+          "blob": "2f78d7a42ef7774de439efc7e2c087565ba690bb"
+        },
+        {
+          "path": "tests/runtime/test_adaptive_planner.py",
+          "blob": "7de64593d806dd415bc0ea7895259d0d3aa8b1eb"
+        }
+      ],
+      "precondition": "Synthetic graph records and feedback.",
+      "pass_criterion": "Restart preserves graph provenance; rejected feedback does not modify approved knowledge.",
+      "status": "NOT_RUN",
+      "gap": "Prove persistence, provenance and validated feedback; no unreviewed knowledge promotion."
+    },
+    {
+      "id": "providers",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/providers/base.py",
+          "blob": "c13d0c3cd09dc66ad12ae3d496ed23c022135fd4"
+        },
+        {
+          "path": "runtime/providers/manager.py",
+          "blob": "47cddb28817d60aad7cac0a4234e77ddceb7cb69"
+        },
+        {
+          "path": "runtime/providers/echo.py",
+          "blob": "d65c3192e0c402edbd7b4ad19e161ebaf76b3aa3"
+        },
+        {
+          "path": "runtime/onyx.py",
+          "blob": "958cf6951100b70e22bec87e89999259e7a6c0d5"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_provider_manager.py",
+          "blob": "2dbd4dcd567c12b9670d9256bd9f476502946218"
+        },
+        {
+          "path": "tests/test_onyx_runtime.py",
+          "blob": "ea3af11f734d79c1994cb9fd932e15deff5311f9"
+        },
+        {
+          "path": "tests/test_xai_oauth.py",
+          "blob": "280adb60d19afaab302d4227bc00a29b9a298fdb"
+        }
+      ],
+      "precondition": "Offline Echo first; supported opted-in provider interfaces separately.",
+      "pass_criterion": "Normalized success/failure, cancellation, explicit account selection and respect service limits.",
+      "status": "NOT_RUN",
+      "gap": "Base interface returns boolean send status; require normalized outcome semantics, consent and supported entitlements."
+    },
+    {
+      "id": "coordination",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/agents/coordinator.py",
+          "blob": "ba584a8428a57aacd7af71e54a5a50ecd7548cdc"
+        },
+        {
+          "path": "runtime/plugin_loader.py",
+          "blob": "b816ac6bb829febfe2f73b26418e9cb4fd5a0fe0"
+        },
+        {
+          "path": "runtime/capabilities/registry.py",
+          "blob": "e06eadbeaf4939948cd22aa70f342747ad564fdb"
+        },
+        {
+          "path": "runtime/governor/engine.py",
+          "blob": "d381c0762b9366e4290ece46f74594879695d65e"
+        },
+        {
+          "path": "runtime/policy/execution_guard.py",
+          "blob": "d68b544787717cedaf415761b6346de2f00e135c"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_execution_guard_integration.py",
+          "blob": "bf5070657ac37aedfc9435593766e0c01d915d3b"
+        },
+        {
+          "path": "tests/runtime/transports/test_agent_coordinator_transport.py",
+          "blob": "211b29940950accb0cede984635f3cb0039b68c5"
+        },
+        {
+          "path": "tests/runtime/transports/test_registry.py",
+          "blob": "89f19f7da256260660ebac3985f36bfafab6a358"
+        }
+      ],
+      "precondition": "Synthetic multi-agent task handoff with no external actions.",
+      "pass_criterion": "Only reviewed task scope accepted; duplicate and unauthorized proposals rejected.",
+      "status": "NOT_RUN",
+      "gap": "Registry availability is not authorization; keep reviewed task scope and explicit handoff; separate proposed from approved actions."
+    },
+    {
+      "id": "production",
+      "evidence_prior": "COMPONENT_OFFLINE",
+      "source_candidates": [
+        {
+          "path": "runtime/governor/metrics_dashboard.py",
+          "blob": "5b3ecedb8101d66b04819af10f0a3ae4485d4bab"
+        },
+        {
+          "path": "runtime/governor/production_governor.py",
+          "blob": "f8d44a8826ded08fe6d92907641ad6bdea0e4e5a"
+        },
+        {
+          "path": "runtime/governor/system_bootstrap.py",
+          "blob": "fd9285722b1409e7e131809acbf196a300c462c8"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/runtime/test_production_governor.py",
+          "blob": "4073aca352c4a52cc6c18bb3cc492f219112fc90"
+        },
+        {
+          "path": "tests/runtime/test_metrics_dashboard.py",
+          "blob": "9dcf0a0968b133d4b8da927cb716652c5c4d1d52"
+        },
+        {
+          "path": "tests/runtime/test_system_bootstrap.py",
+          "blob": "087d7ccc28b5671bf3d258a0c7deb4dab026cb0c"
+        }
+      ],
+      "precondition": "Isolated runtime health fixture.",
+      "pass_criterion": "Fresh health, complete evidence and reproducible rollback; failures accurately reported.",
+      "status": "NOT_RUN",
+      "gap": "Fresh source-bound health snapshots, bounded recovery and reproducible release evidence required."
+    },
+    {
+      "id": "ingest",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/ingest/adapters.py",
+          "blob": "bf5d3739a481f49cec613ff60c9576f0d07f2188"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_ingest_adapters.py",
+          "blob": "b5da36ac93d9cea63c62d4d049b25a4a81bd3c9d"
+        }
+      ],
+      "precondition": "User-approved synthetic export fixtures.",
+      "pass_criterion": "Correct normalization, deduplication, attribution and retention; private data not logged.",
+      "status": "NOT_RUN",
+      "gap": "Authorized fixtures, deduplication, provenance and privacy retention still require end-to-end verification."
+    },
+    {
+      "id": "accounts",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/providers/manager.py",
+          "blob": "47cddb28817d60aad7cac0a4234e77ddceb7cb69"
+        },
+        {
+          "path": "runtime/ingest/adapters.py",
+          "blob": "bf5d3739a481f49cec613ff60c9576f0d07f2188"
+        },
+        {
+          "path": "runtime/account_pool.py",
+          "blob": "0340994f03847690d9b277ca3d4e2f7a1fffcd64"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_account_pool.py",
+          "blob": "ebc714e8b667f6ff2ec74f63c7f93f404d7c4a87"
+        },
+        {
+          "path": "tests/test_provider_account_pool.py",
+          "blob": "a4dc857dbaac1caae65e8fe62d7ffab9328c3f33"
+        },
+        {
+          "path": "tests/test_ingest_adapters.py",
+          "blob": "b5da36ac93d9cea63c62d4d049b25a4a81bd3c9d"
+        }
+      ],
+      "precondition": "Synthetic account IDs and supported authorized sessions.",
+      "pass_criterion": "Correct attribution and revocation; unavailable or limited sessions are not bypassed.",
+      "status": "NOT_RUN",
+      "gap": "AccountPool is scheduling state, not authentication or identity proof; enforce consent, attribution and provider limits."
+    },
+    {
+      "id": "memory",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/memory/encrypted_store.py",
+          "blob": "4ea449b603dfc0444cb1a890556f39c843f8fda7"
+        },
+        {
+          "path": "runtime/memory_vector.py",
+          "blob": "2d8ddaf01f4a4d83656ce1d7426e992ea8ad791a"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_encrypted_memory.py",
+          "blob": "d959ffa9bd5e1876fe5448e92adb922b55821fa3"
+        },
+        {
+          "path": "tests/test_memory_vector.py",
+          "blob": "e7eb7cc475661f554f4ca558290eddbef3bad19b"
+        }
+      ],
+      "precondition": "Synthetic records and test keys.",
+      "pass_criterion": "Encryption at rest, restore, deletion and key lifecycle independently verified.",
+      "status": "NOT_RUN",
+      "gap": "Verify migration, restoration, user-controlled key lifecycle and deletion; avoid private payload telemetry."
+    },
+    {
+      "id": "vectors",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/memory/vector_index.py",
+          "blob": "6554410a618a2666ff1cebb00cea0b9612083318"
+        },
+        {
+          "path": "runtime/memory_vector.py",
+          "blob": "2d8ddaf01f4a4d83656ce1d7426e992ea8ad791a"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_vector_index.py",
+          "blob": "761fc1dc57107d35ad588e85dbc205d7a3a4f776"
+        },
+        {
+          "path": "tests/test_memory_vector.py",
+          "blob": "e7eb7cc475661f554f4ca558290eddbef3bad19b"
+        }
+      ],
+      "precondition": "Fixed synthetic corpus.",
+      "pass_criterion": "Measure retrieval accuracy, indexing and query latency, memory and disk footprint.",
+      "status": "NOT_RUN",
+      "gap": "Verify retrieval quality and resource ceilings with synthetic corpus; prove encrypted persistence."
+    },
+    {
+      "id": "intent",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/kernel.py",
+          "blob": "30a3d14799394a442cbdb09c7e346375e3b79278"
+        },
+        {
+          "path": "runtime/intent_schema.py",
+          "blob": "f40a6bc55d138633483d9e3e0cd1840f115b3359"
+        },
+        {
+          "path": "runtime/onnx_runtime.py",
+          "blob": "3aa94ffe4ccbd3bdee9d20ed79225e5042f54f44"
+        },
+        {
+          "path": "runtime/automation/engine.py",
+          "blob": "03fd3521abf2a1fc35406ca91af322fb38421832"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_kernel.py",
+          "blob": "aece443384f2d36038b190f67557872e0653dd5c"
+        },
+        {
+          "path": "tests/test_intent_schema.py",
+          "blob": "c6a92a6153fa9c890249b9f720d6bd5e8893623b"
+        },
+        {
+          "path": "tests/test_onnx_runtime.py",
+          "blob": "28e0b1fe9899fcd49a6103fc9e697bf5de1fd0a1"
+        },
+        {
+          "path": "tests/test_automation_engine.py",
+          "blob": "e570abfb6cc740d1e9c0d31975e9c22bd87857da"
+        },
+        {
+          "path": "tests/test_runtime_outcomes.py",
+          "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06"
+        }
+      ],
+      "precondition": "Known and unknown synthetic intents.",
+      "pass_criterion": "Dry-run no effects; unknown or stubbed results fail closed; separately authorized test outcomes verified.",
+      "status": "NOT_RUN",
+      "gap": "Unresolved or stubbed actions must not report success; compare dry-run against approved observed outcomes."
+    },
+    {
+      "id": "bluetooth",
+      "evidence_prior": "LIVE_PENDING",
+      "source_candidates": [
+        {
+          "path": "runtime/device.py",
+          "blob": "b29ee429f0fa967bc942d72b6a287700923220c7"
+        },
+        {
+          "path": "runtime/automation/engine.py",
+          "blob": "03fd3521abf2a1fc35406ca91af322fb38421832"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_device.py",
+          "blob": "accc98b513f4dc39ffde48ce63db8e2f2cf7b738"
+        },
+        {
+          "path": "tests/test_runtime_outcomes.py",
+          "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06"
+        }
+      ],
+      "precondition": "Owner-approved test accessory and documented Android permission.",
+      "pass_criterion": "Observed state matches approved action; denial/revocation handled; restore initial state.",
+      "status": "NOT_RUN",
+      "gap": "Physical acceptance remains pending; verify state and revocation on owned test device."
+    },
+    {
+      "id": "calendar",
+      "evidence_prior": "STUB_OR_PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/automation/engine.py",
+          "blob": "03fd3521abf2a1fc35406ca91af322fb38421832"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_runtime_outcomes.py",
+          "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06"
+        },
+        {
+          "path": "tests/runtime/test_scheduler_governor.py",
+          "blob": "9d3b17bcc35dfbbf356b69879f27258d8aa3bc85"
+        }
+      ],
+      "precondition": "Isolated test calendar and local notification fixture.",
+      "pass_criterion": "Correct create/cancel and delivery; no real invitations; remove fixture.",
+      "status": "NOT_RUN",
+      "gap": "Runtime outcome contract explicitly records placeholders; real reminders/calendar delivery and cancellation need evidence."
+    },
+    {
+      "id": "sensors",
+      "evidence_prior": "PLANNED_OR_UNLOCATED",
+      "source_candidates": [],
+      "test_candidates": [],
+      "precondition": "Synthetic data first; separately opt-in each supported sensor.",
+      "pass_criterion": "Local processing, visible consent/revocation and no unintended capture.",
+      "status": "NOT_RUN",
+      "gap": "No production source candidate in pass 1; require per-sensor consent, local processing and explicit disable."
+    },
+    {
+      "id": "personal_model",
+      "evidence_prior": "PLANNED_OR_UNLOCATED",
+      "source_candidates": [],
+      "test_candidates": [],
+      "precondition": "Opt-in synthetic or explicitly selected corpus.",
+      "pass_criterion": "No unauthorized transfer; compare measured user benefit and resource use against baseline.",
+      "status": "NOT_RUN",
+      "gap": "No production source candidate in pass 1; require opt-in corpus, local processing and measured user benefit."
+    },
+    {
+      "id": "progress",
+      "evidence_prior": "PLANNED_OR_UNLOCATED",
+      "source_candidates": [
+        {
+          "path": "runtime/autonomy/progress.py",
+          "blob": "e29bfa86bfc043cb07b635184bb41452f49cb512"
+        }
+      ],
+      "test_candidates": [],
+      "precondition": "Synthetic longitudinal records.",
+      "pass_criterion": "Private accurate summaries with uncertainty; no unsupported diagnosis.",
+      "status": "NOT_RUN",
+      "gap": "runtime/autonomy/progress.py only clamps a number; not a private insight reporting capability."
+    },
+    {
+      "id": "edge",
+      "evidence_prior": "PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/cloudflare_edge.py",
+          "blob": "e86a9b905559dbd9878450ab2d0981ecff9e51a5"
+        },
+        {
+          "path": "edge/worker.js",
+          "blob": "76fc77255fb97c09701b01b5af7c82f7cefbfd9b"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_cloudflare_edge.py",
+          "blob": "14f0446d1d69b1f95beee74765d105dd3c7b6ad7"
+        },
+        {
+          "path": "tests/test_edge_client.py",
+          "blob": "30c593d171c6b912b59452308b6236b5d1d618f6"
+        }
+      ],
+      "precondition": "Offline test first; optional authorized sandbox.",
+      "pass_criterion": "Core remains usable without cloud; deployment, rollback and data boundaries separately verified.",
+      "status": "NOT_RUN",
+      "gap": "Optional only; establish authorized deployment and offline operation without remote dependence."
+    },
+    {
+      "id": "rish",
+      "evidence_prior": "HISTORICAL_TRANSPORT_RECEIPT",
+      "source_candidates": [
+        {
+          "path": "lib/rish_run.sh",
+          "blob": "81414aa0f6a9f79db0a346fb8ab459824612cb64"
+        },
+        {
+          "path": "tools/android_transport.py",
+          "blob": "ee2de0bdd6e6b0394f511582314f941900f358a4"
+        },
+        {
+          "path": "drivers/shizuku/rish.py",
+          "blob": "38cb272ae89b5629d828ab30b630fe03cd29c7fb"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_android_transport.py",
+          "blob": "7899edafeb3c2d76a26c2fc9b800508551ed2875"
+        },
+        {
+          "path": "tests/test_broccoli_rish_shell.py",
+          "blob": "3ab5a9dfa2a299312e69ceda25ecc2f0f75d7611"
+        },
+        {
+          "path": "tests/test_rish_transport_probe.py",
+          "blob": "e84ce588f971fa4533d75d3a0b25d6f111c7b8d7"
+        },
+        {
+          "path": "tests/test_android_governor_boundary.py",
+          "blob": "8cdcd10304e5f375850b04e22421433b592af39d"
+        }
+      ],
+      "precondition": "Owner-controlled test device with supported non-root permission grant.",
+      "pass_criterion": "Read-only identity/health evidence; revocation and unavailability reported; transport completion not task success.",
+      "status": "NOT_RUN",
+      "gap": "Historical transport receipt is not current authorization or semantic success; no root or unsupported access."
+    },
+    {
+      "id": "display",
+      "evidence_prior": "OWNER_REPORTED_LIVE_NOT_REAUTHENTICATED",
+      "source_candidates": [
+        {
+          "path": "drivers/overlay/virtual_display.py",
+          "blob": "078ad9094cf37816cef2a7584c4c41616398fa0d"
+        },
+        {
+          "path": "lib/display_context.py",
+          "blob": "1c34379bd7f39e2460e60f2455b8aa8140c85816"
+        },
+        {
+          "path": "lib/display_lane.py",
+          "blob": "41d6904da0aa65a10a075e8cbfabd923d0f67a3b"
+        },
+        {
+          "path": "runtime/surface/factory.py",
+          "blob": "724cf051023c65ef5d81c6056ddcbab16388d1bc"
+        },
+        {
+          "path": "runtime/surface/protocol.py",
+          "blob": "173a1d533aac539050aeefa45912232556eef03b"
+        },
+        {
+          "path": "runtime/surface/memory.py",
+          "blob": "dcd51134881559d08f6e6d8b92c5eac96af3dd01"
+        },
+        {
+          "path": "tools/rish_display.py",
+          "blob": null
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_virtual_surface.py",
+          "blob": "bc4db626eb113f1af26391c725f50b0bc99afa76"
+        },
+        {
+          "path": "tests/test_android_action_contract.py",
+          "blob": "bcba730edac32700a5a65233a6b0781d3e4f5bc5"
+        }
+      ],
+      "precondition": "Consented test app on a supported secondary surface; no primary fallback.",
+      "pass_criterion": "Independent lifecycle, display-specific observations, approved fixture outcome, primary isolation, teardown and clean recovery; unsupported configurations BLOCKED.",
+      "status": "NOT_RUN",
+      "gap": "Factory can return memory/partial surface, not verified independent display; original direct Rish receipt remains unresolved; never silently use primary screen."
+    },
+    {
+      "id": "clipboard",
+      "evidence_prior": "HISTORICAL_DECLARATION_PARTIAL",
+      "source_candidates": [
+        {
+          "path": "runtime/clipboard/adapter.py",
+          "blob": "db037b19b7349ec2591b72d32b5cf62989c13ddf"
+        },
+        {
+          "path": "runtime/clipboard/supervisor.py",
+          "blob": "1890a7d9545e7aaac754aa5f8d2c6642f58acff8"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/runtime/clipboard/test_adapter.py",
+          "blob": "0d8b8c0df0201543c1db06863e55cd8108ff86b0"
+        },
+        {
+          "path": "tests/test_execution_guard_integration.py",
+          "blob": "bf5070657ac37aedfc9435593766e0c01d915d3b"
+        }
+      ],
+      "precondition": "Synthetic text and explicit owner consent.",
+      "pass_criterion": "Correct authorized exchange, no payload in logs, revocation and verified recovery.",
+      "status": "NOT_RUN",
+      "gap": "Pass 3 found sensitive command logging and recovery without independent health; require consent and sanitized telemetry."
+    },
+    {
+      "id": "harvest",
+      "evidence_prior": "NEGATIVE_OR_PARTIAL_RECEIPT",
+      "source_candidates": [
+        {
+          "path": "runtime/ingest/adapters.py",
+          "blob": "bf5d3739a481f49cec613ff60c9576f0d07f2188"
+        },
+        {
+          "path": "runtime/providers/gemini_handoff.py",
+          "blob": "0d23a9883192a90c14436ca3228cfa078475af78"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_ingest_adapters.py",
+          "blob": "b5da36ac93d9cea63c62d4d049b25a4a81bd3c9d"
+        },
+        {
+          "path": "tests/test_grok_cli.py",
+          "blob": "c45c67939078296d26962be22da3c3ac59bc234d"
+        }
+      ],
+      "precondition": "Synthetic conversation exports or supported user-authorized provider interface.",
+      "pass_criterion": "Correct content/chrome distinction, provenance and privacy; no unauthorized session access.",
+      "status": "NOT_RUN",
+      "gap": "Use authorized exports or supported interfaces; distinguish message content from UI chrome and retain provenance."
+    },
+    {
+      "id": "watchme",
+      "evidence_prior": "OFFLINE_LIVE_PENDING",
+      "source_candidates": [
+        {
+          "path": "runtime/watchme/record.py",
+          "blob": "b9bca5389453140f0ade7349618c82854eb1eae0"
+        },
+        {
+          "path": "runtime/watchme/catalog.py",
+          "blob": "d65b28f379440bbbb47b5a729d222ea7c6dcfd1f"
+        },
+        {
+          "path": "runtime/watchme/replay.py",
+          "blob": "02957bda0007af9712838c7c67894e7fac4e191e"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_watchme.py",
+          "blob": "3da412bafd06a1b26ac940ab74ae1a60bd61fc27"
+        },
+        {
+          "path": "tests/test_watch_bridge.py",
+          "blob": "91227046ad723da81883076864c5040d7f54e9d4"
+        }
+      ],
+      "precondition": "User-approved test-app demonstration.",
+      "pass_criterion": "Recorded and replayed fixture matches expected outcome; stop/revocation honored.",
+      "status": "NOT_RUN",
+      "gap": "Offline simulation is not live replay; use consented test app and explicit stop/revocation."
+    },
+    {
+      "id": "mobile_mcp",
+      "evidence_prior": "HISTORICAL_LIVE_RECEIPT",
+      "source_candidates": [
+        {
+          "path": "bin/omnikali-mcp-supervisor",
+          "blob": "eef5200d124a00c44de44adf6cad56984132566a"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_supervisor_contract.py",
+          "blob": "e7dc10f8510558fa924cc3945d8519bc15470272"
+        }
+      ],
+      "precondition": "Authorized local test service.",
+      "pass_criterion": "Single instance, bounded restart and fresh independent health; no unnecessary exposure.",
+      "status": "NOT_RUN",
+      "gap": "Historical receipt only; require verified health and single instance on current authorized environment."
+    },
+    {
+      "id": "release",
+      "evidence_prior": "OFFLINE_CI_PASS",
+      "source_candidates": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "blob": "5189dcb1aaff559c3bae6feb316038760bafb2f1"
+        },
+        {
+          "path": ".github/workflows/historical-provenance.yml",
+          "blob": "056ab46f9e2b82efc523baf085b38d763d46cef0"
+        },
+        {
+          "path": "tests/test_eventbus_contract.py",
+          "blob": "43fadd3a4866f38584d1a3a90a6d8a684ba97708"
+        },
+        {
+          "path": "tests/test_runtime_outcomes.py",
+          "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06"
+        }
+      ],
+      "test_candidates": [
+        {
+          "path": "tests/test_historical_catalog.py",
+          "blob": "a8619bfd5fc53fd3402c0aa45e0a5a7580c3cb0b"
+        },
+        {
+          "path": "tests/test_eventbus_contract.py",
+          "blob": "43fadd3a4866f38584d1a3a90a6d8a684ba97708"
+        },
+        {
+          "path": "tests/test_runtime_outcomes.py",
+          "blob": "1739ca4cb6367c488310c1fc16c6c18241251c06"
+        },
+        {
+          "path": "tests/test_hardened_core.py",
+          "blob": "a48ae389794c3916660dae013a883ee5040e693a"
+        }
+      ],
+      "precondition": "Pinned reviewed runtime revision, isolated CI and documented device setup.",
+      "pass_criterion": "All mandatory applicable gates pass with reproducible evidence and tested rollback; optional features clearly labeled.",
+      "status": "NOT_RUN",
+      "gap": "CI runs unittest discovery and four explicit pytest files; full discovery and physical acceptance still open."
+    }
+  ],
+  "acceptance_record_fields": [
+    "runtime_commit",
+    "device_and_os",
+    "test_id",
+    "permission_state",
+    "fixture_id",
+    "expected_outcome",
+    "observed_outcome",
+    "elapsed_ms",
+    "resource_measurements",
+    "status",
+    "sanitized_evidence_digest",
+    "rollback_or_cleanup"
+  ],
+  "benchmark_policy": "Measure repeated comparable authorized fixture runs; record cold/warm p50/p95 elapsed time, peak memory, CPU, retries and success rates, compare on same device and configuration. No numerical target invented; prioritize correctness and isolation over speed.",
+  "device_status": "NOT_RUN",
+  "historical_reconciliation_status": "BOUNDED_CHECKPOINT_WITH_OPEN_EVIDENCE",
+  "open": [
+    "17 exact original names remain unlocated",
+    "Original direct independent-display creation/outcome receipt not authenticated",
+    "Complete semantic history and SD/chat/Drive archive review remain open",
+    "Full test collection and execution reconciliation not performed",
+    "PR #80 conflict and runtime integration remain open",
+    "Stacked audit PRs not merged; no release certification"
+  ]
+}
