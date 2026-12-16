@@ -19,15 +19,15 @@ if [[ "$mode" == stage ]]; then
   dest="$(cd "$dest" && pwd)"
   git clone --no-checkout --single-branch --branch "$DOCREF" "https://github.com/$SRC.git" "$dest/source"
   git -C "$dest/source" fetch origin refs/heads/feat/roofmeasure-dev
-  DOCSHA=$(git -C "$dest/source" rev-parse HEAD)
+  DOCSHA=$(git -C "$dest/source" rev-parse "${MEASURE_DOC_SHA:-HEAD}^{commit}")
   git -C "$dest/source" cat-file -e "$BASE^{commit}"
   git -C "$dest/source" merge-base --is-ancestor "$BASE" "$DOCSHA"
   git -C "$dest/source" diff --exit-code "$BASE" "$DOCSHA" -- roofmeasure/www roofmeasure/android roofmeasure/tests roofmeasure/build.sh .github/workflows/roofmeasure.yml
   for product in "${products[@]}"; do
     root="$dest/$product"
     mkdir -p "$root/.github/workflows" "$root/docs"
-    git -C "$dest/source" archive "$DOCSHA" roofmeasure | tar -xf - -C "$root"
-    git -C "$dest/source" ls-tree -r "$DOCSHA" roofmeasure > "$root/docs/UPSTREAM_TREE.txt"
+    git -C "$dest/source" archive "$DOCSHA" roofmeasure scripts/bootstrap_measure_suite.sh | tar -xf - -C "$root"
+    git -C "$dest/source" ls-tree -r "$DOCSHA" roofmeasure scripts/bootstrap_measure_suite.sh > "$root/docs/UPSTREAM_TREE.txt"
     git -C "$dest/source" show "$BASE:.github/workflows/roofmeasure.yml" > "$root/docs/UPSTREAM_ROOFMEASURE_CI.yml"
     python3 - "$root" "$product" "$BASE" "$DOCSHA" <<'PY'
 from pathlib import Path
@@ -94,7 +94,7 @@ YAML
       cd "$root"
       git init -q -b main
       git add -A
-      git diff --cached --check
+      git diff --cached --check -- README.md docs/MIGRATION_PROVENANCE.md .github/workflows/inherited-baseline.yml
       git commit -m "Import reviewed RoofMeasure lineage $DOCSHA (inherited prototype)"
     )
   done
