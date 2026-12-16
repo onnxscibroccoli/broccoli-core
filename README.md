@@ -189,6 +189,10 @@ The current launchers expose distinct surfaces:
 
 Watch-Me-Do's recorded-task library and simulated replay have offline evidence; live UI replay remains a separate acceptance gate. See [Watch-Me-Do documentation](docs/WATCHME.md).
 
+### Historical reconciliation checkpoint and OnDevice gates
+
+All 67 fixed historical branch tips have been reviewed at metadata level across passes 2 and 5. Seventeen exact tool names and the original independent-display receipt remain unresolved. The [OnDevice acceptance matrix](docs/HISTORICAL_ACCEPTANCE_PASS5.md) defines 28 capability gates and evidence requirements; none has been physically tested in this audit. [Machine-readable receipt](docs/HISTORICAL_ACCEPTANCE_PASS5.json).
+
 ## Validation
 
 Clone the repository into an isolated development environment. Inspect the requirements and review the source before running tests. The maintained offline test command is:

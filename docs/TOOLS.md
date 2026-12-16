@@ -309,3 +309,8 @@ See [HISTORICAL_GOAL_CONTRACT.json](HISTORICAL_GOAL_CONTRACT.json) for all 98 de
 ### Pass 4 capability coverage
 
 See [capability integration and acceptance register](HISTORICAL_CAPABILITY_COVERAGE.md) and [machine-readable declaration crosswalk](HISTORICAL_CAPABILITY_COVERAGE.json). All 98 declaration rows are retained; mappings are not certified equivalents or current tool availability.
+
+
+### Pass 5 evidence boundary
+
+The [final bounded reconciliation and acceptance register](HISTORICAL_ACCEPTANCE_PASS5.md) retains 17 unresolved exact names after reviewing the remaining 53 fixed branch tips. No declaration is promoted to a verified executable solely by the audit.
