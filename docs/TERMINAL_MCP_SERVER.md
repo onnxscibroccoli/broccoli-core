@@ -86,3 +86,22 @@ The record must never contain bearer tokens, OAuth refresh tokens, private keys,
 - Loopback port 8081 was closed.
 - Therefore the currently reachable listener is **not yet verified as the Termux-MCP endpoint**. The historical authenticated-initialize result is not reproduced by this check.
 - Do not register the 8080 listener with ipFOX until the actual Termux-MCP process, configured port/path, and authenticated MCP `initialize` response are identified and verified.
+
+
+## ipFOX Google Apps Script rendezvous integration
+
+The registry backend is now source-documented in `onnxscibroccoli/ipFOX`, branch `feat/universal-routing-resolver`, under `apps-script/`. It is a JSON metadata registry, not an MCP endpoint or command proxy.
+
+After the active MCP listener and HTTPS ingress are independently verified, the terminal startup supervisor should invoke the ipFOX registration client once:
+
+```sh
+export IPFOX_REGISTRY_URL='https://script.google.com/macros/s/DEPLOYMENT_ID/exec'
+export IPFOX_DEVICE_ID='a146u-termux'
+node /path/to/ipFOX/apps-script/register-route.mjs 'https://PUBLIC-TUNNEL.example/mcp'
+```
+
+The client reads its registration token from `~/.config/ipfox/registration-token` (mode 0600) and publishes a new session identifier, endpoint, timestamp, and nonce. The raw token is sent only in the HTTPS JSON request body; the Apps Script project stores only its SHA-256 digest. The lookup token is separate and must never be stored on the phone's public MCP endpoint or committed to Git.
+
+**Do not wire this hook into the current startup yet.** The latest device observation still shows port 8080 returning HTTP 404 for `/mcp`, and port 8081 closed. First identify the actual Termux-MCP process and prove authenticated `initialize` and external tunnel reachability. Registration before those gates pass would publish a bad route.
+
+The ipFOX Apps Script registry logic has passed 3/3 local Node VM contract tests. Live Google deployment, live registration, and Grok dynamic endpoint handoff remain `NOT_PROVEN`.
