@@ -244,3 +244,17 @@ Historical MCP and tunnel receipts are not current live acceptance. Do not commi
 ### Terminal MCP and ipFOX rendezvous
 
 The separate [terminal MCP workstream](docs/TERMINAL_MCP_SERVER.md) preserves the existing Termux MCP and KernelSU execution boundary. Its provider-neutral rendezvous registry lives in the separate [ipFOX repository](https://github.com/onnxscibroccoli/ipFOX), branch `feat/universal-routing-resolver`. The registry stores connection metadata only; it does not proxy commands or replace terminal-side authentication. Live deployment and Grok handoff remain unverified.
+
+
+## Current ipFOX diagnostic route (2026-12-24)
+
+The separate A14 diagnostic MCP bridge is now registered with ipFOX and has passed an authenticated external smoke test.
+
+- Public MCP endpoint: https://c5a370d9a36a3b.app.lhr.life/mcp
+- Local bind: 127.0.0.1:8787/mcp (Streamable HTTP; bearer protected).
+- Verification: unauthenticated request returned HTTP 401; authenticated initialize/tools/list and all three diagnostic tool calls succeeded; external smoke process exited 0.
+- Exposed tools: device_health, ipfox_route_status, ipfox_transport_info.
+- Security boundary: no arbitrary shell, root execution, or file mutation is exposed.
+- Grok-originated connection and tool execution remain NOT_PROVEN.
+
+See [Terminal MCP server workstream](docs/TERMINAL_MCP_SERVER.md) for the route session, expiry, verification details, historical observations, and recovery constraints. The free localhost.run hostname is ephemeral and must be re-registered if it changes.
