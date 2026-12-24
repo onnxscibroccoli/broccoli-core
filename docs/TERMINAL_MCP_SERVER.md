@@ -1,0 +1,80 @@
+# Terminal MCP Server Workstream
+
+**Repository:** `onnxscibroccoli/broccoli-core`  
+**Branch:** `feat/terminal-mcp-server`  
+**Status:** `PROPOSED / PARTIALLY VERIFIED`  
+**Scope:** Android/Termux MCP endpoint that replaces RDC as the LLM-facing terminal tool transport.
+
+## Existing implementation to preserve
+
+- The Android device is a Samsung Galaxy A14 5G (SM-A146U), Android 15 / API 35, arm64.
+- KernelSU root execution through `ksu-shell` has been verified locally (`uid=0`, KernelSU SELinux context, mount-master namespace).
+- Termux-MCP 0.15.0 was previously recorded as installed and serving an MCP HTTP endpoint. Historical acceptance recorded HTTP 200 for `initialize` and HTTP 401 without a bearer token. The historical tunnel URL was temporary and is deliberately not treated as current.
+- The bearer token was stored locally at `~/.termux-mcp/token` with restrictive permissions. Never copy its value into Git, logs, issue comments, or resolver metadata.
+- A previous temporary public tunnel was started with localhost.run SSH. It is not assumed to be alive or stable.
+- The `ksu-shell` helper and `tests/root_bridge_smoke.sh` are existing local artifacts; preserve them.
+
+## Separation of responsibilities
+
+1. **Terminal MCP server (this branch):** owns MCP transport and the local tool surface on Android/Termux.
+2. **ipFOX (separate repository/workstream):** universal LLM rendezvous/routing resolver. Stores only current endpoint metadata, session generation, provider compatibility, expiry/health state, and opaque credential references. It does not proxy terminal commands.
+3. **Tunnel/ingress:** supplies a network-reachable HTTPS path to the local MCP listener. It is replaceable and must not be coupled to resolver storage.
+4. **LLM clients:** Grok first; ChatGPT and Gemini follow through provider-specific connection adapters.
+5. **Execution boundary:** MCP tools call the existing local command bridge / KernelSU helper through explicit policy. The resolver never receives shell commands and never holds root credentials.
+
+## Connection lifecycle
+
+- On terminal MCP startup, generate a new session generation and register the current HTTPS endpoint and MCP transport metadata with ipFOX.
+- On Grok disconnect/reconnect, Grok performs one resolver lookup using its saved ipFOX URL and reconnects to the returned MCP endpoint.
+- No per-command resolver calls and no routine polling are required.
+- On endpoint/session replacement, startup registration supersedes the prior record. Expired or stale sessions fail closed.
+- ChatGPT and Gemini adapters use the same provider-neutral resolver schema, with provider-specific capability negotiation kept outside the core record.
+
+## Resolver record contract (initial proposal)
+
+```json
+{
+  "schema_version": "1",
+  "service": "terminal-mcp",
+  "device_id": "opaque-device-id",
+  "session_generation": "random-session-id",
+  "endpoint": "https://reachable-host.example/mcp",
+  "transport": "streamable-http",
+  "provider_hints": ["grok", "chatgpt", "gemini"],
+  "issued_at": "RFC3339 timestamp",
+  "expires_at": "RFC3339 timestamp",
+  "health": "ready",
+  "credential_ref": "device-bound-reference"
+}
+```
+
+The record must never contain bearer tokens, OAuth refresh tokens, private keys, shell commands, or raw secrets. The resolver API must authenticate both registration and lookup, enforce endpoint validation, prevent replay/stale registration, and return only the minimum connection metadata needed by the requesting client.
+
+## Reuse plan
+
+- Reuse the already-installed Termux-MCP implementation rather than writing a new MCP protocol server.
+- Reuse the existing `ksu-shell` helper for root execution, subject to an explicit MCP tool policy.
+- Reuse the authenticated Grok control-plane boundary from Grasshopper PR #27 as a design reference for principal/session identity, idempotency, and audit semantics. PR #27 is not itself the Android endpoint resolver and must not be copied wholesale.
+- Keep the resolver in ipFOX, not in this repository, so terminal execution and provider routing can evolve independently.
+
+## Acceptance gates
+
+| Gate | Evidence required | Initial status |
+|---|---|---|
+| Local MCP process | process/listener and version verified on device | `NOT_PROVEN` in this branch |
+| Authenticated initialize | HTTP 200 with valid bearer; 401 without | historical verification only |
+| Tunnel reachability | external client reaches the same MCP listener | historical temporary test only |
+| Grok connection | Grok performs initialize + tools/list + safe tool call | `NOT_PROVEN` |
+| Restart registration | new session generation replaces prior endpoint | `NOT_IMPLEMENTED` |
+| Resolver lookup | one authenticated lookup returns current endpoint | `NOT_IMPLEMENTED` |
+| ChatGPT adapter | connection + safe tool acceptance | `NOT_IMPLEMENTED` |
+| Gemini adapter | connection + safe tool acceptance | `NOT_IMPLEMENTED` |
+| RDC replacement | end-to-end terminal operation without RDC | `NOT_PROVEN` |
+
+## Safety and recovery
+
+- Keep the MCP listener bound to loopback behind authenticated HTTPS ingress unless a separately reviewed network design requires otherwise.
+- Do not expose an unrestricted root shell as a public MCP tool. Use a bounded tool registry, command policy, audit trail, and explicit approval for destructive operations.
+- Preserve all existing local changes in `broccoli-core`; do not switch, reset, stash, clean, or force-push the existing dirty checkout as part of this work.
+- No tunnel credentials, bearer tokens, provider API keys, or Google credentials belong in this repository.
+- Update this document and the repository README as implementation gates are completed. Claims must use evidence labels such as `VERIFIED_BY_EXECUTION`, `MODELED`, `PROPOSED`, and `NOT_PROVEN`.
