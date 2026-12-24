@@ -106,3 +106,18 @@ The client reads its registration token from `~/.config/ipfox/registration-token
 **Do not wire this hook into the current startup yet.** The latest device observation still shows port 8080 returning HTTP 404 for `/mcp`, and port 8081 closed. First identify the actual Termux-MCP process and prove authenticated `initialize` and external tunnel reachability. Registration before those gates pass would publish a bad route.
 
 The deployed Apps Script health endpoint returned the expected JSON over HTTPS from the A14 (`VERIFIED_BY_EXECUTION`). A live lookup using the phone's private lookup token reached the resolver and returned `NOT_REGISTERED`, confirming the lookup credential is accepted while also confirming no route is registered (`VERIFIED_BY_EXECUTION`). The 3/3 local Node VM contract tests also pass on-device. Live registration-token acceptance is awaiting an explicit non-mutating preflight approval; terminal MCP listener, HTTPS ingress, and Grok dynamic endpoint handoff remain `NOT_PROVEN` / `UNAVAILABLE`.
+
+
+## Active ipFOX diagnostic route (2026-12-24)
+
+A separate minimal diagnostic-only MCP bridge was brought up on the A14 and registered with the deployed ipFOX Apps Script registry:
+
+- Local MCP listener: `127.0.0.1:8787/mcp` (Streamable HTTP; bearer protected).
+- Public HTTPS tunnel: `https://c5a370d9a36a3b.app.lhr.life/mcp` (localhost.run free ephemeral hostname).
+- ipFOX session: `0547dc22-7874-4056-b7ad-ce19861ebe73`.
+- Registration accepted by the live registry; expiry `2027-01-23T05:07:44.824Z` (`VERIFIED_BY_EXECUTION`).
+- External unauthenticated POST returned HTTP 401, confirming the public endpoint enforces bearer authentication (`VERIFIED_BY_EXECUTION`).
+- The bridge exposes only `device_health`, `ipfox_route_status`, and `ipfox_transport_info`. It does not expose shell, root, or file mutation.
+- Authenticated external MCP protocol acceptance and Grok-side connector setup remain `NOT_PROVEN` pending the bearer-auth smoke test and Grok connection.
+
+This diagnostic bridge is a separate proof route, not a replacement for the planned full terminal command bridge. Do not expose `ksu-shell` or unrestricted root through it. The localhost.run hostname can rotate; re-register and update Grok's MCP connector when it does.
