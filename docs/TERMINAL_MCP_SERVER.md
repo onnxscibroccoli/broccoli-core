@@ -78,3 +78,11 @@ The record must never contain bearer tokens, OAuth refresh tokens, private keys,
 - Preserve all existing local changes in `broccoli-core`; do not switch, reset, stash, clean, or force-push the existing dirty checkout as part of this work.
 - No tunnel credentials, bearer tokens, provider API keys, or Google credentials belong in this repository.
 - Update this document and the repository README as implementation gates are completed. Claims must use evidence labels such as `VERIFIED_BY_EXECUTION`, `MODELED`, `PROPOSED`, and `NOT_PROVEN`.
+
+
+## Fresh device observation (latest check)
+
+- Loopback TCP port 8080 accepted a connection, but `POST /mcp` returned HTTP 404 both with the locally stored bearer token and without authorization. The token value was not printed or transmitted outside loopback.
+- Loopback port 8081 was closed.
+- Therefore the currently reachable listener is **not yet verified as the Termux-MCP endpoint**. The historical authenticated-initialize result is not reproduced by this check.
+- Do not register the 8080 listener with ipFOX until the actual Termux-MCP process, configured port/path, and authenticated MCP `initialize` response are identified and verified.
