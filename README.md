@@ -239,3 +239,8 @@ The isolated terminal MCP integration is tracked on branch [`feat/terminal-mcp-s
 The resolver is not in the terminal command path: Termux registers its current reachable MCP endpoint at startup; Grok retrieves it once after a disconnect/reconnect; terminal MCP calls then travel directly to the endpoint. Grok is the first acceptance target, followed by ChatGPT and Gemini. See [terminal MCP scope and acceptance gates](docs/TERMINAL_MCP_SERVER.md).
 
 Historical MCP and tunnel receipts are not current live acceptance. Do not commit bearer tokens, tunnel credentials, provider secrets, or unrestricted root-shell endpoints.
+
+
+### Terminal MCP and ipFOX rendezvous
+
+The separate [terminal MCP workstream](docs/TERMINAL_MCP_SERVER.md) preserves the existing Termux MCP and KernelSU execution boundary. Its provider-neutral rendezvous registry lives in the separate [ipFOX repository](https://github.com/onnxscibroccoli/ipFOX), branch `feat/universal-routing-resolver`. The registry stores connection metadata only; it does not proxy commands or replace terminal-side authentication. Live deployment and Grok handoff remain unverified.
