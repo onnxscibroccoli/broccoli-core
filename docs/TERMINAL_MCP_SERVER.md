@@ -80,13 +80,14 @@ The record must never contain bearer tokens, OAuth refresh tokens, private keys,
 - Update this document and the repository README as implementation gates are completed. Claims must use evidence labels such as `VERIFIED_BY_EXECUTION`, `MODELED`, `PROPOSED`, and `NOT_PROVEN`.
 
 
-## Fresh device observation (latest check)
+## Fresh device observation (2026-12-24)
 
-- Loopback TCP port 8080 accepted a connection, but `POST /mcp` returned HTTP 404 both with the locally stored bearer token and without authorization. The token value was not printed or transmitted outside loopback.
-- Loopback port 8081 was closed.
-- Therefore the currently reachable listener is **not yet verified as the Termux-MCP endpoint**. The historical authenticated-initialize result is not reproduced by this check.
-- Do not register the 8080 listener with ipFOX until the actual Termux-MCP process, configured port/path, and authenticated MCP `initialize` response are identified and verified.
-
+- The active RDC device is online and reachable.
+- Loopback probes to ports 8080, 8081, 17692, 3000, and 8787 all failed to connect. No active MCP listener was identified on those candidate ports.
+- The running Node processes inspected belong to Desktop Commander Remote, not an identified terminal MCP server.
+- `cloudflared` is installed, but `~/.cloudflared` is absent; no tunnel configuration or live HTTPS ingress is available.
+- The local checkout is dirty and on `main`, ahead 1 / behind 13, with numerous tracked and untracked changes. Do not switch branches, reset, clean, stash, or overwrite it as part of this work.
+- Therefore no endpoint is eligible for ipFOX registration. Do not register a guessed port or publish an unverified endpoint.
 
 ## ipFOX Google Apps Script rendezvous integration
 
@@ -104,4 +105,4 @@ The client reads its registration token from `~/.config/ipfox/registration-token
 
 **Do not wire this hook into the current startup yet.** The latest device observation still shows port 8080 returning HTTP 404 for `/mcp`, and port 8081 closed. First identify the actual Termux-MCP process and prove authenticated `initialize` and external tunnel reachability. Registration before those gates pass would publish a bad route.
 
-The ipFOX Apps Script registry logic has passed 3/3 local Node VM contract tests. Live Google deployment, live registration, and Grok dynamic endpoint handoff remain `NOT_PROVEN`.
+The deployed Apps Script health endpoint returned the expected JSON over HTTPS from the A14 (`VERIFIED_BY_EXECUTION`). A live lookup using the phone's private lookup token reached the resolver and returned `NOT_REGISTERED`, confirming the lookup credential is accepted while also confirming no route is registered (`VERIFIED_BY_EXECUTION`). The 3/3 local Node VM contract tests also pass on-device. Live registration-token acceptance is awaiting an explicit non-mutating preflight approval; terminal MCP listener, HTTPS ingress, and Grok dynamic endpoint handoff remain `NOT_PROVEN` / `UNAVAILABLE`.
