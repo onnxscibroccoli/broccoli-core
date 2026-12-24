@@ -230,3 +230,12 @@ The canonical in-process EventBus has explicit unsubscribe, idempotent subscript
 ### Historical capability continuity
 
 The [historical goal contract](docs/HISTORICAL_GOAL_CONTRACT.md) maps the original eight-phase runtime roadmap, competing M0–M10 milestone schemes and tool declarations to stable capability IDs. Original direct Shizuku/Rish remains the preferred restoration candidate, with alternatives evaluated only against equivalent authorized outcomes and measured resource costs. The [machine-readable contract](docs/HISTORICAL_GOAL_CONTRACT.json) preserves unresolved goals and missing tools instead of silently dropping them.
+
+
+## Terminal MCP server workstream
+
+The isolated terminal MCP integration is tracked on branch [`feat/terminal-mcp-server`](https://github.com/onnxscibroccoli/broccoli-core/tree/feat/terminal-mcp-server). It reuses the existing Termux-MCP implementation and verified local `ksu-shell` boundary rather than replacing either component. The universal LLM rendezvous resolver is developed separately in [`onnxscibroccoli/ipFOX`](https://github.com/onnxscibroccoli/ipFOX).
+
+The resolver is not in the terminal command path: Termux registers its current reachable MCP endpoint at startup; Grok retrieves it once after a disconnect/reconnect; terminal MCP calls then travel directly to the endpoint. Grok is the first acceptance target, followed by ChatGPT and Gemini. See [terminal MCP scope and acceptance gates](docs/TERMINAL_MCP_SERVER.md).
+
+Historical MCP and tunnel receipts are not current live acceptance. Do not commit bearer tokens, tunnel credentials, provider secrets, or unrestricted root-shell endpoints.
