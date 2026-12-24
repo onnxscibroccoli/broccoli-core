@@ -80,14 +80,14 @@ The record must never contain bearer tokens, OAuth refresh tokens, private keys,
 - Update this document and the repository README as implementation gates are completed. Claims must use evidence labels such as `VERIFIED_BY_EXECUTION`, `MODELED`, `PROPOSED`, and `NOT_PROVEN`.
 
 
-## Fresh device observation (2026-12-24)
+## Earlier device observation (2026-12-24; superseded by the active route below)
 
 - The active RDC device is online and reachable.
 - Loopback probes to ports 8080, 8081, 17692, 3000, and 8787 all failed to connect. No active MCP listener was identified on those candidate ports.
 - The running Node processes inspected belong to Desktop Commander Remote, not an identified terminal MCP server.
 - `cloudflared` is installed, but `~/.cloudflared` is absent; no tunnel configuration or live HTTPS ingress is available.
 - The local checkout is dirty and on `main`, ahead 1 / behind 13, with numerous tracked and untracked changes. Do not switch branches, reset, clean, stash, or overwrite it as part of this work.
-- Therefore no endpoint is eligible for ipFOX registration. Do not register a guessed port or publish an unverified endpoint.
+- At the time of this earlier observation, no endpoint was eligible for ipFOX registration. A separate diagnostic-only MCP listener was subsequently started on 127.0.0.1:8787 and independently verified; see the active-route evidence below.
 
 ## ipFOX Google Apps Script rendezvous integration
 
@@ -103,9 +103,9 @@ node /path/to/ipFOX/apps-script/register-route.mjs 'https://PUBLIC-TUNNEL.exampl
 
 The client reads its registration token from `~/.config/ipfox/registration-token` (mode 0600) and publishes a new session identifier, endpoint, timestamp, and nonce. The raw token is sent only in the HTTPS JSON request body; the Apps Script project stores only its SHA-256 digest. The lookup token is separate and must never be stored on the phone's public MCP endpoint or committed to Git.
 
-**Do not wire this hook into the current startup yet.** The latest device observation still shows port 8080 returning HTTP 404 for `/mcp`, and port 8081 closed. First identify the actual Termux-MCP process and prove authenticated `initialize` and external tunnel reachability. Registration before those gates pass would publish a bad route.
+**Historical note:** At the time this earlier setup note was written, no verified endpoint was available and registration was correctly withheld. That state was superseded on 2026-12-24 by the separate diagnostic bridge on port 8787. The bridge is now registered and its authenticated external MCP smoke test has passed; this does not implement the planned general-purpose command bridge or Grok-side acceptance.
 
-The deployed Apps Script health endpoint returned the expected JSON over HTTPS from the A14 (`VERIFIED_BY_EXECUTION`). A live lookup using the phone's private lookup token reached the resolver and returned `NOT_REGISTERED`, confirming the lookup credential is accepted while also confirming no route is registered (`VERIFIED_BY_EXECUTION`). The 3/3 local Node VM contract tests also pass on-device. Live registration-token acceptance is awaiting an explicit non-mutating preflight approval; terminal MCP listener, HTTPS ingress, and Grok dynamic endpoint handoff remain `NOT_PROVEN` / `UNAVAILABLE`.
+Historical baseline: before route registration, authenticated lookup returned `NOT_REGISTERED`; this confirmed lookup-token acceptance but reflected the pre-registration state. The later live registration was accepted, and a subsequent authenticated external lookup returned the registered A14 route. The 3/3 local Node VM contract tests also pass on-device. Grok-side connector acceptance and dynamic resolver-driven reconnection remain `NOT_PROVEN`.
 
 
 ## Active ipFOX diagnostic route (2026-12-24)
