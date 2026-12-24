@@ -118,6 +118,7 @@ A separate minimal diagnostic-only MCP bridge was brought up on the A14 and regi
 - Registration accepted by the live registry; expiry `2027-01-23T05:07:44.824Z` (`VERIFIED_BY_EXECUTION`).
 - External unauthenticated POST returned HTTP 401, confirming the public endpoint enforces bearer authentication (`VERIFIED_BY_EXECUTION`).
 - The bridge exposes only `device_health`, `ipfox_route_status`, and `ipfox_transport_info`. It does not expose shell, root, or file mutation.
-- Authenticated external MCP protocol acceptance and Grok-side connector setup remain `NOT_PROVEN` pending the bearer-auth smoke test and Grok connection.
+- Authenticated external MCP `initialize` and `tools/list` returned HTTP 200; authenticated calls to `device_health`, `ipfox_route_status`, and `ipfox_transport_info` returned HTTP 200 with `isError=false`. The route call returned `ok=true`, status `registered`, and the matching endpoint/session; the external smoke process exited 0 (`VERIFIED_BY_EXECUTION`).
+- Grok-side connector setup and Grok-originated tool execution remain `NOT_PROVEN`.
 
 This diagnostic bridge is a separate proof route, not a replacement for the planned full terminal command bridge. Do not expose `ksu-shell` or unrestricted root through it. The localhost.run hostname can rotate; re-register and update Grok's MCP connector when it does.
