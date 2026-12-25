@@ -4,7 +4,7 @@
 
 runtime/android/termux_su_provider.py implements the first concrete RootExecutionProvider adapter. It is deliberately read-only and fail-closed.
 
-The provider discovers the Termux su wrapper, runs a fixed UID probe, and advertises capabilities only when the wrapper returns UID 0. A present Termux su script is not sufficient: the underlying KernelSU/Magisk su binary must actually work.
+The provider's discovery is side-effect-free: it checks whether a Termux su executable path is present and reports root_backend_verified=false. It does not invoke su during discovery, because KernelSU/Magisk may show a permission prompt. The first privileged command is the explicitly authorized identity.inspect operation. A present Termux su script is not proof that the underlying KernelSU/Magisk su backend works.
 
 ## Allowed operations
 
@@ -21,7 +21,7 @@ No caller-supplied shell fragment, path, package name or command argument is int
 
 - Provider identity includes a configured device ID and provider ID termux-su.
 - The Governor/authorizer must issue a short-lived operation-bound grant before dispatch.
-- The provider applies a process timeout and returns a structured receipt.
+- The provider applies a process timeout and returns a structured receipt. Every operation begins with an explicit UID 0 check; verification rejects output that did not execute as root.
 - The executor independently verifies typed postconditions.
 - Provider-local revocation prevents reuse of the authorization ID in that provider instance. It does not revoke an OS-level KernelSU/Magisk app grant; that remains managed through the corresponding manager UI.
 - Timeouts, missing su, nonzero exit, non-root UID and failed verification are never reported as success.
