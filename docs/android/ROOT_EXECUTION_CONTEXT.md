@@ -8,7 +8,7 @@ Root is an optional capability extension, not a replacement for accessibility-fi
 
 User intent -> Governor policy/consent -> capability discovery -> RootExecutionProvider -> broker/transport -> bounded typed operation -> independent verification -> event receipt/audit.
 
-The provider contract is implemented in runtime/android/root_execution.py. It validates provider discovery, capabilities, principal/device/provider/operation/scope-bound grants, bounded execution and independent verification. It does not provide implicit unrestricted shell access or implement a real KernelSU/Magisk transport yet.
+The provider contract is implemented in runtime/android/root_execution.py. The first concrete adapter, runtime/android/termux_su_provider.py, invokes only fixed read-only operations through the Termux su wrapper: root identity, SELinux state, KernelSU kernel_umount state and KernelSU module listing. It rejects arbitrary shell commands and verifies UID 0 for every operation. Discovery is side-effect-free and does not trigger a root prompt; root is proven only by an explicitly authorized identity.inspect operation. It does not yet manage KernelSU/Magisk grants or expose write operations. See TERMUX_SU_PROVIDER.md.
 
 ## Safety requirements
 
