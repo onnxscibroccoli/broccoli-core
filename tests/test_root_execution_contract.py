@@ -48,7 +48,7 @@ def grant(**overrides):
     values = dict(
         authorization_id="grant-1", principal_id="user-1", device_id="device-1",
         provider_id="ksu", operation_id="op-1", capability="module.inspect",
-        scope="read:module:zygisksu", issued_at=990.0, expires_at=2000.0,
+        scope="read:module:zygisksu", issued_at=990.0, expires_at=1200.0,
     )
     values.update(overrides)
     return AuthorizationGrant(**values)
@@ -87,7 +87,7 @@ class RootExecutionContractTests(unittest.TestCase):
     def test_invalid_timeout_rejected_before_authorization(self):
         provider = FakeProvider()
         op = RootOperation(
-            operation_id="op-1", device_id="device-1", provider_id="ksu",
+            operation_id="op-1", principal_id="user-1", device_id="device-1", provider_id="ksu",
             capability="module.inspect", operation="inspect", resource="module:zygisksu",
             scope="read:module:zygisksu", idempotency_key="idem-1", timeout_seconds=0,
         )
