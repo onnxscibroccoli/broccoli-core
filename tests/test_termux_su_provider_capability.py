@@ -2,10 +2,23 @@ import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
-from runtime.android.root_execution import RootExecutionRejected
+from runtime.android.root_execution import RootExecutionOperation, RootExecutionRejected
 from runtime.android.termux_su_provider import TermuxSuProvider
 
-from tests.test_termux_su_provider import identity_operation
+
+def identity_operation():
+    return RootExecutionOperation(
+        operation_id="identity-1",
+        principal_id="user-1",
+        device_id="device-1",
+        provider_id="termux-su",
+        capability="android.identity.inspect",
+        operation="identity.inspect",
+        resource="device:current",
+        scope="read:device:identity",
+        idempotency_key="identity-1",
+        timeout_seconds=5,
+    )
 
 
 class TermuxSuProviderCapabilityTests(unittest.TestCase):
