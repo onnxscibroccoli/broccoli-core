@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "source_repository": "onnxscibroccoli/kit4initA145g",
+  "comparison_base_branch": "main",
+  "comparison_base_sha": "bff71caf2267337e6f10954b62144edd8256dab3",
+  "branch_tip_sha_status": "UNAVAILABLE_FROM_CURRENT_BRANCH_SEARCH_RESPONSE",
+  "branches": [
+    {
+      "branch": "feat/agentic-blocker-resolution",
+      "status": "diverged",
+      "ahead_by": 132,
+      "behind_by": 4,
+      "changed_files": 72,
+      "tip_sha": "UNAVAILABLE"
+    },
+    {
+      "branch": "feat/dirtyinit-sud-shim",
+      "status": "diverged",
+      "ahead_by": 119,
+      "behind_by": 4,
+      "changed_files": 56,
+      "tip_sha": "UNAVAILABLE"
+    },
+    {
+      "branch": "feat/disu-kali-production-rc1",
+      "status": "diverged",
+      "ahead_by": 157,
+      "behind_by": 4,
+      "changed_files": 111,
+      "tip_sha": "UNAVAILABLE"
+    },
+    {
+      "branch": "feat/kali-root-gui-prompt-spec-resolution",
+      "status": "diverged",
+      "ahead_by": 118,
+      "behind_by": 4,
+      "changed_files": 63,
+      "tip_sha": "UNAVAILABLE"
+    },
+    {
+      "branch": "feat/kernelsu-lkm-a146u",
+      "status": "diverged",
+      "ahead_by": 343,
+      "behind_by": 4,
+      "changed_files": 125,
+      "tip_sha": "UNAVAILABLE"
+    },
+    {
+      "branch": "feature/kali-nethunter",
+      "status": "diverged",
+      "ahead_by": 117,
+      "behind_by": 4,
+      "changed_files": 56,
+      "tip_sha": "UNAVAILABLE"
+    },
+    {
+      "branch": "main",
+      "status": "base",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "changed_files": 0,
+      "tip_sha": "bff71caf2267337e6f10954b62144edd8256dab3"
+    }
+  ],
+  "import_status": "NOT_IMPORTED",
+  "hardware_status": "RDC_OFFLINE_POST_ZYGOTE_RESTART_NOT_PROVEN"
+}
