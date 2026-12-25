@@ -2,12 +2,12 @@ import unittest
 from dataclasses import replace
 from unittest.mock import patch
 
-from runtime.android.root_execution import RootExecutionOperation, RootExecutionRejected
+from runtime.android.root_execution import RootOperation, RootExecutionRejected
 from runtime.android.termux_su_provider import TermuxSuProvider
 
 
 def identity_operation():
-    return RootExecutionOperation(
+    return RootOperation(
         operation_id="identity-1",
         principal_id="user-1",
         device_id="device-1",
