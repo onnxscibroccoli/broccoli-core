@@ -19,6 +19,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          submodules: recursive
+      - name: verify pinned kit4initA145g source commits
+        run: |
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          manifest = json.loads(Path('integrations/kit4initA145g/IMPORT_MANIFEST.json').read_text())
+          for record in manifest['branches']:
+              path = record['submodule_path']
+              actual = subprocess.check_output(
+                  ['git', '-C', path, 'rev-parse', 'HEAD'], text=True
+              ).strip()
+              expected = record['source_commit']
+              if actual != expected:
+                  raise SystemExit(f'{path}: expected {expected}, got {actual}')
+              print(f'PINNED {record["source_branch"]} {actual}')
+          PY
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
