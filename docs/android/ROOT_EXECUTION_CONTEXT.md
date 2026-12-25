@@ -1,72 +1,57 @@
 # Android Root Execution Context
 
-**Status:** `PROPOSED` architecture contract; not a claim that a privileged provider is currently connected or accepted.
+**Status:** governed root-execution contract implemented and CI-tested; a live privileged provider is NOT_PROVEN on the current SM-A146U session.
 
-## Purpose
+## Purpose and execution model
 
-Add an optional privileged execution context to Broccoli Core without making root a prerequisite. The provider supports explicitly authorized Android maintenance on devices where KernelSU, Magisk, or another documented privilege broker is installed. The baseline remains documented Android APIs, AccessibilityService, Termux and Shizuku/rish. Root is a capability extension, not a replacement for accessibility-first execution.
+Root is an optional capability extension, not a replacement for accessibility-first execution. The baseline remains documented Android APIs, AccessibilityService, Termux and Shizuku/rish.
 
-## Execution model
+User intent -> Governor policy/consent -> capability discovery -> RootExecutionProvider -> broker/transport -> bounded typed operation -> independent verification -> event receipt/audit.
 
-`User intent -> Governor policy/consent -> capability discovery -> RootExecutionProvider -> broker/transport -> bounded typed operation -> independent verification -> event receipt/audit`.
+The provider contract is implemented in runtime/android/root_execution.py. It validates provider discovery, capabilities, principal/device/provider/operation/scope-bound grants, bounded execution and independent verification. It does not provide implicit unrestricted shell access or implement a real KernelSU/Magisk transport yet.
 
-The model/provider layer must never receive implicit unrestricted shell access. Convert requests to typed operations, check capability and scope, authorize, execute with a deadline, then independently verify.
+## Safety requirements
 
-## Provider contract
+1. Fail closed on unavailable broker, stale grant, unknown operation, timeout or failed verification.
+2. Least privilege: root does not imply SELinux bypass.
+3. Destructive/security-sensitive classes require explicit scoped grants and revocation.
+4. No credential extraction, hidden surveillance, bypass of Android consent or silent security weakening.
+5. Never call setenforce 0 as generic bootstrap; keep SELinux enforcing.
+6. Boot images, init scripts, modules, hosts, DNS, overlays and partitions require typed reversible workflows and backup.
+7. Authenticate broker peers (SO_PEERCRED where supported); world-writable sockets are not authorization.
+8. Preserve evidence labels: SOURCE_DOCUMENTED, VERIFIED_BY_EXECUTION, MODELED, PROPOSED, NOT_PROVEN, UNAVAILABLE.
+9. Redact secrets and personal data from audit output.
+10. Gracefully degrade to supported accessibility/Shizuku paths when root is unavailable.
 
-Suggested Python protocol:
+## Adapter status
 
-```python
-from typing import Protocol, Mapping, Any
+| Adapter | Current status |
+|---|---|
+| Termux + Shizuku/rish | VERIFIED_BY_EXECUTION as Android shell UID 2000; not root |
+| KernelSU ksud | Prior session executed ksud; current post-boot root transport unavailable |
+| Magisk su | Candidate; not validated |
+| DISU broker | Separate kit4initA145g workstream; not equivalent to KernelSU su |
 
-class RootExecutionProvider(Protocol):
-    def discover(self) -> Mapping[str, Any]: ...
-    def capabilities(self) -> Mapping[str, Any]: ...
-    def execute(self, operation: Mapping[str, Any], *, authorization_id: str,
-                timeout_seconds: float) -> Mapping[str, Any]: ...
-    def verify(self, receipt: Mapping[str, Any]) -> Mapping[str, Any]: ...
-    def revoke(self, authorization_id: str) -> None: ...
-```
+## Current live SM-A146U evidence — 2026-12-24
 
-Operation envelope: `schema_version`, `operation_id`, `device_id`, `provider_id`, typed operation and target, requested capability, least-privilege scope, authorization ID/expiry, timeout, idempotency key, pre/postconditions, redacted output digest, exit status and timestamps.
+- Samsung SM-A146U, Android 15 / SDK 35; kernel 6.6.127-android15-8-abA146USQUKEZJ3-4k.
+- sys.boot_completed=1; current boot ID 7532bdb6-d94d-4f6a-b350-fc6a887a346f.
+- Zygote PID 836; Zygote64 PID 837; SystemServer PID 1492.
+- SELinux Enforcing.
+- Termux app UID 10347. Termux's packaged su wrapper reports "No su program found on this device" because none of its standard su paths is executable.
+- Shizuku rish -c id succeeds as UID 2000(shell), context u:r:shell:s0. This is shell privilege, not root.
+- /proc/modules contains no line matching kernelsu or zygisk in this snapshot. KernelSU manager packages com.rifsxd.ksunext and me.weishu.kernelsu are installed, but app installation alone does not prove an active KernelSU kernel backend.
+- /data/adb is inaccessible from the Shizuku shell context. Sui's own Binder/rish path has not been validated in this session.
 
-Shell is a low-level escape hatch, not the primary API. If enabled, it requires separate authorization, bounded execution, logging and command policy. Never interpolate untrusted values into shell strings.
-
-## Safety and capability rules
-
-1. Fail closed: unavailable broker, stale grant, unknown operation, timeout or failed verification returns failure/`NOT_PROVEN`; process launch is not success.
-2. Least privilege: request only needed UID/context and operation. Root does not imply SELinux bypass.
-3. Consent: destructive/security-sensitive classes require explicit scoped grants with bounded TTL and revocation.
-4. Protected resources: no credential extraction, hidden surveillance, bypass of Android consent or silent security weakening.
-5. No implicit SELinux changes: never call `setenforce 0` as generic bootstrap. Keep enforcing unless a narrowly scoped, separately approved diagnostic requires otherwise; restore original state.
-6. No boot mutation by default: boot images, init scripts, modules, hosts, DNS, overlays and partitions require typed reversible workflows, backup and rollback.
-7. Peer identity: authenticate broker callers (SO_PEERCRED where supported), validate UID/PID and reject unknown peers. World-writable sockets are not authorization.
-8. Evidence labels remain distinct: `SOURCE_DOCUMENTED`, `VERIFIED_BY_EXECUTION`, `MODELED`, `PROPOSED`, `NOT_PROVEN`, `UNAVAILABLE`.
-9. Audit operation metadata and hashes; redact tokens, personal data and secrets in output.
-10. Graceful degradation: if root is unavailable, continue via supported accessibility/Shizuku paths.
-
-## Initial adapters
-
-| Adapter | Trust boundary | Initial status |
-|---|---|---|
-| Termux + Shizuku/rish | Shizuku Binder and rish | Existing Broccoli integration; revalidate live |
-| KernelSU ksud | KernelSU broker and grants | Device-specific work in kit4initA145g; current live connection unavailable |
-| Magisk su | Magisk daemon and per-app grant | Candidate; not validated on this device |
-| DISU broker | app_process broker, peer credentials, grant queue | Separate kit4initA145g workstream; not equivalent to KernelSU su |
-
-Discovery reports active broker, UID, SELinux context, kernel state, module manager and capabilities independently.
+**Conclusion:** RDC and Shizuku shell are available; Termux root execution is currently NOT_PROVEN and unavailable through the packaged su wrapper. The previous session's loaded KernelSU LKM and successful ksud late-load are historical evidence only. Do not issue privileged changes or claim current root until a fresh KernelSU backend probe and an explicitly authorized su -c id succeed.
 
 ## Acceptance gates
 
 - Unit tests: schema, scope, expiry, replay/idempotency and denial.
 - Simulated tests: unavailable provider, permission denial, timeout, process death, malformed receipt and rollback.
-- Device proof: identity (`id`, UID/GID, SELinux context), broker state, operation, postcondition and revocation.
+- Device proof: identity (id, UID/GID, SELinux context), broker state, operation, postcondition and revocation.
 - Persistence: reboot acceptance without assuming processes survive.
 - Regression: non-root accessibility remains usable without root.
 - Security review: no fail-open, unbounded shell, leaked secrets or unapproved boot persistence.
 
-## Current device evidence
-
-The latest recorded SM-A146U state includes a loaded KernelSU LKM and successful KernelSU late-load promotion of NeoZygisk v2.4-301. A subsequent NeoZygisk service-stage action requested Android userspace stop/start to refresh Zygote. RDC is now **OFFLINE**, so post-restart Zygote, SystemServer, Sui Binder/rish and current device root execution are **NOT_PROVEN**. Do not treat prior successful `ksud` commands as proof that the present RDC session is alive.
-
-Device-specific implementation and hardware acceptance remain canonical in [kit4initA145g](https://github.com/onnxscibroccoli/kit4initA145g).
+Device-specific implementation and hardware acceptance remain canonical in kit4initA145g.

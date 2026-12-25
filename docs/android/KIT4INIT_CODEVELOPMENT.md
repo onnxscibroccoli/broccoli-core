@@ -1,62 +1,38 @@
 # kit4initA145g Co-development Map
 
-**Target branch:** `codedev/kit4init-a145g-root-execution`  
-**Source:** [onnxscibroccoli/kit4initA145g](https://github.com/onnxscibroccoli/kit4initA145g)  
-**Status:** GitHub branch-name inventory verified; code import remains pending.
+**Target branch:** codedev/kit4init-a145g-root-execution  
+**Source:** onnxscibroccoli/kit4initA145g  
+**Status:** all seven requested branches are pinned in the co-development branch as independent Git submodules.
 
 ## Ownership
 
-Device-specific kernel/module binaries, boot/init work and hardware receipts remain canonical in kit4initA145g. Broccoli Core owns reusable provider interfaces, Governor policy, event contracts, generic tests and cross-provider orchestration. Do not copy device-specific code and then treat the copy as canonical.
+Device-specific kernel/module binaries, boot/init work and hardware receipts remain canonical in kit4initA145g. Broccoli Core owns reusable provider interfaces, Governor policy, event contracts, generic tests and cross-provider orchestration. The submodules preserve source histories and keep branch-specific code separate; do not flatten or overwrite the branches.
 
-## Source branches
+## Pinned branches
 
-| Branch | Intended review scope |
-|---|---|
-| `feat/agentic-blocker-resolution` | Agentic blocker-resolution workflow |
-| `feat/dirtyinit-sud-shim` | DirtyInit / temporary init-context shim |
-| `feat/disu-kali-production-rc1` | DISU broker and Kali production RC1 |
-| `feat/kali-root-gui-prompt-spec-resolution` | Kali root GUI prompt / authorization contract |
-| `feat/kernelsu-lkm-a146u` | SM-A146U KernelSU LKM, NeoZygisk and Sui path |
-| `feature/kali-nethunter` | Kali NetHunter environment |
-| `main` | Repository baseline / common source |
+| Source branch | Ahead | Behind | Changed files | Pinned source commit | Co-dev path |
+|---|---:|---:|---:|---|---|
+| main | 0 | 0 | 0 | bff71caf2267337e6f10954b62144edd8256dab3 | branches/main |
+| feat/agentic-blocker-resolution | 132 | 4 | 72 | 644973436f9f01a8d7d0b42830d6047aab77feb6 | branches/feat-agentic-blocker-resolution |
+| feat/dirtyinit-sud-shim | 119 | 4 | 56 | 836bab3e5795642902dcc0cf99cd53fd49f123b9 | branches/feat-dirtyinit-sud-shim |
+| feat/disu-kali-production-rc1 | 157 | 4 | 111 | acd954c86c112ab83d68dabffdffdb27aa6c74c1 | branches/feat-disu-kali-production-rc1 |
+| feat/kali-root-gui-prompt-spec-resolution | 118 | 4 | 63 | f25bd57ccc4695f82c6fd239778e8f37b5d605b6 | branches/feat-kali-root-gui-prompt-spec-resolution |
+| feat/kernelsu-lkm-a146u | 343 | 4 | 125 | c5ac5acb289a0fa8a6efeb012a3603f0c822c315 | branches/feat-kernelsu-lkm-a146u |
+| feature/kali-nethunter | 117 | 4 | 56 | aa439e70b0e40783f05453c8bb00f289292cc69a | branches/feature-kali-nethunter |
 
-This is a branch-name snapshot, not proof that branches are unique or mergeable. A GitHub compare against `main` found the following deltas (base tip `bff71caf2267337e6f10954b62144edd8256dab3`):
+All six feature branches are divergent from main and four commits behind the comparison base at audit time. Branch tip SHAs and tree SHAs are recorded in IMPORT_MANIFEST.json and branch-audit.json.
 
-| Branch | Ahead | Behind | Changed files | Compare status |
-|---|---:|---:|---:|---|
-| `feat/agentic-blocker-resolution` | 132 | 4 | 72 | diverged |
-| `feat/dirtyinit-sud-shim` | 119 | 4 | 56 | diverged |
-| `feat/disu-kali-production-rc1` | 157 | 4 | 111 | diverged |
-| `feat/kali-root-gui-prompt-spec-resolution` | 118 | 4 | 63 | diverged |
-| `feat/kernelsu-lkm-a146u` | 343 | 4 | 125 | diverged |
-| `feature/kali-nethunter` | 117 | 4 | 56 | diverged |
-| `main` | 0 | 0 | baseline | base |
+## Submodule workflow
 
-The shared `main` baseline is 4 commits ahead of each feature branch at comparison time. The branch deltas overlap heavily (e.g. DISU companion, broker and workflow paths), so importing each as a full copy into one shared directory would create duplicate/conflicting trees. Preserve each source ref and consolidate shared files only after per-branch diff review. Exact feature branch tip SHAs are still `UNAVAILABLE` from the current connector response; pin them during the fetch/import step.
-
-## Integration sequence
-
-1. Fetch all seven branch tips; record SHA, parent lineage, tree SHA, timestamp, CI and source URL.
-2. Compare every branch with `main`; classify unique commits/files, shared ancestry, conflicts, binaries and generated artifacts.
-3. Preserve original refs; never force-push, rewrite or delete source branches.
-4. Import into a namespaced, reviewable form under `integrations/kit4initA145g/` only after duplicate and secret scanning. Avoid overwriting Broccoli runtime modules.
-5. Add `IMPORT_MANIFEST.json` mapping each imported path to source repo, branch, SHA, date and evidence status.
-6. Extract generic contracts only: provider discovery, scoped authorization, typed operation envelopes, event receipts, health checks and tests.
-7. Keep KernelSU, Magisk, Shizuku/rish, DISU and Kali as separate adapters.
-8. Run Broccoli offline regression and applicable source CI. Broccoli tests do not certify device behavior.
-9. Submit a PR; do not merge into `main` until provenance and tests are reviewable.
+Run git submodule update --init --recursive after cloning. Each branch path is a separate pinned checkout of the original repository. The submodule gitlink points at the exact branch-tip commit; no commits are squashed, rewritten or deleted.
 
 ## Workflow reuse candidates
 
-Inspect and adapt the kit4initA145g KernelSU build/test and pinned NeoZygisk build workflows; Broccoli historical-provenance, offline unit-test and runtime-outcome CI; and Grasshopper Android MCP / Termux-RDC supervision only where documented and currently executable. Reuse contracts, not credentials, device assumptions or undocumented scripts.
+- Adapt kit4initA145g KernelSU build/test and pinned NeoZygisk build workflows for device-specific builds.
+- Use Broccoli Core offline unit tests and runtime-outcome verification for provider contracts.
+- Reuse Grasshopper Android MCP / Termux-RDC supervision only where the live endpoint is available.
+- A green CI run validates its own pinned commit and workflow, not a different branch tip or live device behavior. Recheck CI on pinned source commits.
 
-## Evidence anchors
+## Device evidence boundary
 
-- Recent GitHub commit search result: `bff71caf2267337e6f10954b62144edd8256dab3`, “test(kernelsu): execute preflight in simulated canonical init”, 2026-12-24T20:01:03Z. This is a recent commit result, not independently confirmed as every branch tip.
-- Recorded hardware working branch: `feat/kernelsu-lkm-a146u`.
-- Prior successful CI: KernelSU run `51690252206` (4/4 jobs) and NeoZygisk build run `51690210139`.
-- RDC device `localhost` is OFFLINE. Post-Zygote-refresh state and Sui Binder/rish acceptance are `NOT_PROVEN`.
-
-## Required import manifest
-
-Create `integrations/kit4initA145g/IMPORT_MANIFEST.json` during actual import. Each record must contain `source_repo`, `source_branch`, `source_commit`, `source_tree`, `import_path`, `source_url`, `ci_status`, `evidence_status`, `secret_scan_status`, `imported_at`. Never synthesize missing values; use `UNAVAILABLE` or `NOT_PROVEN`.
+Current RDC is connected. The latest live snapshot reports Android boot completed and Shizuku rish working as shell UID 2000. Termux's packaged su wrapper cannot find a usable su binary, and no kernelsu line appears in /proc/modules in this snapshot. Current KernelSU root execution and Sui Binder/rish remain NOT_PROVEN. See ROOT_EXECUTION_CONTEXT.md.

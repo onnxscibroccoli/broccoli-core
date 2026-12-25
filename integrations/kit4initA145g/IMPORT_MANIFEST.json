@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "integration_type": "PINNED_GIT_SUBMODULES",
+  "source_repository": "onnxscibroccoli/kit4initA145g",
+  "target_repository": "onnxscibroccoli/broccoli-core",
+  "target_branch": "codedev/kit4init-a145g-root-execution",
+  "imported_at_utc_date": "2026-12-25",
+  "rationale": "Pin every source branch independently to its exact commit. Branches diverge and overlap; submodules preserve original histories and avoid flattening conflicting trees or duplicating binary artifacts.",
+  "update_policy": "Do not update gitlinks automatically. Review source branch tip changes and update a specific gitlink with a reviewed commit.",
+  "clone_command": "git clone --branch codedev/kit4init-a145g-root-execution --recurse-submodules https://github.com/onnxscibroccoli/broccoli-core.git",
+  "submodule_init_command": "git submodule update --init --recursive",
+  "branches": [
+    {
+      "source_repo": "onnxscibroccoli/kit4initA145g",
+      "source_branch": "main",
+      "source_commit": "bff71caf2267337e6f10954b62144edd8256dab3",
+      "source_tree": "390250603e255790c63245c88d5901530dcaeea5",
+      "submodule_path": "integrations/kit4initA145g/branches/main",
+      "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/main",
+      "file_count": 36,
+      "compare_to_main": {
+        "ahead_by": 0,
+        "behind_by": 0,
+        "changed_files": 0
+      },
+      "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
+      "evidence_status": "SOURCE_DOCUMENTED",
+      "secret_scan_status": "NOT_PERFORMED"
+    },
+    {
+      "source_repo": "onnxscibroccoli/kit4initA145g",
+      "source_branch": "feat/agentic-blocker-resolution",
+      "source_commit": "644973436f9f01a8d7d0b42830d6047aab77feb6",
+      "source_tree": "e923eae21f8592a1b431aa656a944aacf659a318",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-agentic-blocker-resolution",
+      "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/feat/agentic-blocker-resolution",
+      "file_count": 100,
+      "compare_to_main": {
+        "ahead_by": 132,
+        "behind_by": 4,
+        "changed_files": 72
+      },
+      "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
+      "evidence_status": "SOURCE_DOCUMENTED",
+      "secret_scan_status": "NOT_PERFORMED"
+    },
+    {
+      "source_repo": "onnxscibroccoli/kit4initA145g",
+      "source_branch": "feat/dirtyinit-sud-shim",
+      "source_commit": "836bab3e5795642902dcc0cf99cd53fd49f123b9",
+      "source_tree": "c6522e2bf7305c674509809fa8311dbb070cee4b",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-dirtyinit-sud-shim",
+      "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/feat/dirtyinit-sud-shim",
+      "file_count": 84,
+      "compare_to_main": {
+        "ahead_by": 119,
+        "behind_by": 4,
+        "changed_files": 56
+      },
+      "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
+      "evidence_status": "SOURCE_DOCUMENTED",
+      "secret_scan_status": "NOT_PERFORMED"
+    },
+    {
+      "source_repo": "onnxscibroccoli/kit4initA145g",
+      "source_branch": "feat/disu-kali-production-rc1",
+      "source_commit": "acd954c86c112ab83d68dabffdffdb27aa6c74c1",
+      "source_tree": "8b906bd62a73bca1ba5bcf785a8df591e0eca02f",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-disu-kali-production-rc1",
+      "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/feat/disu-kali-production-rc1",
+      "file_count": 138,
+      "compare_to_main": {
+        "ahead_by": 157,
+        "behind_by": 4,
+        "changed_files": 111
+      },
+      "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
+      "evidence_status": "SOURCE_DOCUMENTED",
+      "secret_scan_status": "NOT_PERFORMED"
+    },
+    {
+      "source_repo": "onnxscibroccoli/kit4initA145g",
+      "source_branch": "feat/kali-root-gui-prompt-spec-resolution",
+      "source_commit": "f25bd57ccc4695f82c6fd239778e8f37b5d605b6",
+      "source_tree": "581a77748f6e969054619e5818b2576698718350",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-kali-root-gui-prompt-spec-resolution",
+      "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/feat/kali-root-gui-prompt-spec-resolution",
+      "file_count": 91,
+      "compare_to_main": {
+        "ahead_by": 118,
+        "behind_by": 4,
+        "changed_files": 63
+      },
+      "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
+      "evidence_status": "SOURCE_DOCUMENTED",
+      "secret_scan_status": "NOT_PERFORMED"
+    },
+    {
+      "source_repo": "onnxscibroccoli/kit4initA145g",
+      "source_branch": "feat/kernelsu-lkm-a146u",
+      "source_commit": "c5ac5acb289a0fa8a6efeb012a3603f0c822c315",
+      "source_tree": "8f814fb683712290222195cbf7d3bdefdc84364d",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-kernelsu-lkm-a146u",
+      "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/feat/kernelsu-lkm-a146u",
+      "file_count": 153,
+      "compare_to_main": {
+        "ahead_by": 343,
+        "behind_by": 4,
+        "changed_files": 125
+      },
+      "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
+      "evidence_status": "SOURCE_DOCUMENTED",
+      "secret_scan_status": "NOT_PERFORMED"
+    },
+    {
+      "source_repo": "onnxscibroccoli/kit4initA145g",
+      "source_branch": "feature/kali-nethunter",
+      "source_commit": "aa439e70b0e40783f05453c8bb00f289292cc69a",
+      "source_tree": "41278a8de287a1085e4d8418486ff6dff8d1d631",
+      "submodule_path": "integrations/kit4initA145g/branches/feature-kali-nethunter",
+      "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/feature/kali-nethunter",
+      "file_count": 84,
+      "compare_to_main": {
+        "ahead_by": 117,
+        "behind_by": 4,
+        "changed_files": 56
+      },
+      "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
+      "evidence_status": "SOURCE_DOCUMENTED",
+      "secret_scan_status": "NOT_PERFORMED"
+    }
+  ],
+  "hardware_status": "RDC_CONNECTED; POST_BOOT_KERNELSU_ROOT_UNAVAILABLE_FROM_TERMUX; DEVICE_ACCEPTANCE_NOT_PROVEN"
+}
