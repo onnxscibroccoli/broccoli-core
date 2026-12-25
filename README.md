@@ -232,6 +232,8 @@ The canonical in-process EventBus has explicit unsubscribe, idempotent subscript
 The [historical goal contract](docs/HISTORICAL_GOAL_CONTRACT.md) maps the original eight-phase runtime roadmap, competing M0–M10 milestone schemes and tool declarations to stable capability IDs. Original direct Shizuku/Rish remains the preferred restoration candidate, with alternatives evaluated only against equivalent authorized outcomes and measured resource costs. The [machine-readable contract](docs/HISTORICAL_GOAL_CONTRACT.json) preserves unresolved goals and missing tools instead of silently dropping them.
 
 
+- The read-only Termux su adapter and its allowlist are documented in [TERMUX_SU_PROVIDER.md](docs/android/TERMUX_SU_PROVIDER.md); live root backend availability is separate from wrapper discovery.
+
 ## Android privileged execution and kit4initA145g co-development
 
 - Governed Android root execution context: docs/android/ROOT_EXECUTION_CONTEXT.md.
