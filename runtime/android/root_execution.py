@@ -6,7 +6,7 @@ or implement a KernelSU/Magisk/Shizuku transport.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Mapping, Protocol, Sequence
+from typing import Any, Mapping, Protocol
 import re
 import time
 
@@ -20,6 +20,7 @@ class RootExecutionRejected(PermissionError):
 @dataclass(frozen=True)
 class RootOperation:
     operation_id: str
+    principal_id: str
     device_id: str
     provider_id: str
     capability: str
@@ -30,7 +31,7 @@ class RootOperation:
     timeout_seconds: float = 15.0
 
     def validate(self) -> None:
-        for name in ("operation_id", "device_id", "provider_id", "capability",
+        for name in ("operation_id", "principal_id", "device_id", "provider_id", "capability",
                      "operation", "resource", "scope", "idempotency_key"):
             value = getattr(self, name)
             if not isinstance(value, str) or not _ID.fullmatch(value):
@@ -50,6 +51,7 @@ class AuthorizationGrant:
     operation_id: str
     capability: str
     scope: str
+    issued_at: float
     expires_at: float
     decision: str = "ALLOW"
 
@@ -83,6 +85,15 @@ class GovernedRootExecutor:
 
     def execute(self, operation: RootOperation) -> Mapping[str, Any]:
         operation.validate()
+        identity = self._provider.discover()
+        if (not isinstance(identity, Mapping)
+                or identity.get("available") is not True
+                or identity.get("provider_id") != operation.provider_id
+                or identity.get("device_id") != operation.device_id):
+            raise RootExecutionRejected("provider identity unavailable or mismatched")
+        capabilities = self._provider.capabilities()
+        if not isinstance(capabilities, Mapping) or capabilities.get(operation.capability) is not True:
+            raise RootExecutionRejected("requested provider capability is unavailable")
         grant = self._authorizer.authorize(operation)
         self._validate_grant(operation, grant)
         receipt = self._provider.execute(
@@ -120,6 +131,7 @@ class GovernedRootExecutor:
             raise RootExecutionRejected("trusted authorizer did not return a grant")
         expected = {
             "decision": "ALLOW",
+            "principal_id": operation.principal_id,
             "device_id": operation.device_id,
             "provider_id": operation.provider_id,
             "operation_id": operation.operation_id,
@@ -133,8 +145,11 @@ class GovernedRootExecutor:
             raise RootExecutionRejected("invalid authorization ID")
         if not isinstance(grant.principal_id, str) or not _ID.fullmatch(grant.principal_id):
             raise RootExecutionRejected("invalid principal ID")
-        if isinstance(grant.expires_at, bool) or not isinstance(grant.expires_at, (int, float)):
-            raise RootExecutionRejected("invalid grant expiry")
+        if (isinstance(grant.issued_at, bool) or not isinstance(grant.issued_at, (int, float))
+                or isinstance(grant.expires_at, bool) or not isinstance(grant.expires_at, (int, float))):
+            raise RootExecutionRejected("invalid grant timestamps")
         now = float(self._clock())
-        if float(grant.expires_at) <= now or float(grant.expires_at) > now + 300:
-            raise RootExecutionRejected("grant expired or exceeds five-minute maximum")
+        issued = float(grant.issued_at)
+        expires = float(grant.expires_at)
+        if issued > now + 30 or not issued < expires or expires - issued > 300 or expires <= now:
+            raise RootExecutionRejected("grant expired, not yet valid, or exceeds five-minute maximum")
