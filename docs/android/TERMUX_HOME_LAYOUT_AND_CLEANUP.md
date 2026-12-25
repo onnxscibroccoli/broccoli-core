@@ -1,6 +1,6 @@
 # Termux Home Layout and Cleanup Plan
 
-**Status:** read-only inventory started; no files moved or deleted. Internal storage is nearly full and the main local checkout contains uncommitted work, so migration remains staged behind a full path/reference audit.
+**Status:** partial migration executed. Two clean single-worktree repositories were moved into ~/repos with compatibility symlinks at their old paths. No files were deleted; all dirty checkouts and linked worktrees remain untouched.
 
 ## Proposed layout
 
@@ -30,9 +30,15 @@ Keep canonical checkout paths if launchers, Git remotes, worktrees, Termux:Boot,
 - External SD /storage/3639-6563: approximately 97 GiB available.
 - Local ~/broccoli-core: approximately 420 MiB. Git branch main tracks origin/main, ahead 1 / behind 13, with numerous modified and untracked files. Preserve this checkout exactly; do not reset, clean, pull, rebase or move it until a complete manifest and backup are verified.
 - ~/node_modules approximately 31 MiB; ~/.cache approximately 116 MiB. Neither is a cleanup target until cache ownership and active process use are established.
-- Existing ~/bin directory is present. Top-level scripts and launchers are retained in place for now.
+- Existing ~/bin directory is present. Top-level executables, active shell scripts, Termux:Boot entries and current logs remain in HOME.
 - log2.txt is a symlink to an external-SD migration artifact; do not replace or follow it without checking its target and references.
+- A non-breaking ~/repos navigation index was created. Most entries are symlinks to canonical checkout/worktree paths. Two clean repos were relocated: ~/openstudio-dev -> ~/repos/openstudio and ~/tmp/Shizuku-API -> ~/repos/Shizuku-API. Both old paths remain symlinks; their HEADs and clean status were verified after relocation.
+- A path-reference scan found active dependencies on ~/broccoli-core, ~/kit4initA145g and ~/DirtyInit-source in Termux:Boot, ~/bin launchers and recovery scripts. Those canonical paths were not moved.
+- kit4initA145g owns two additional linked worktrees (~/disu-gate3-work and ~/kit4initA145g-ksu). The worktree common directory remains ~/kit4initA145g/.git; no worktree was moved.
+- Local Broccoli Core has 35 modified/untracked entries, DirtyInit-source has 4, measure-suite-stage/source has 5,659 tracked deletions, measure-suite-run-Qlc06H/products/source has 5,660 tracked deletions, and the staged RoofMeasure import has 108 additions. These working states are protected.
 - The local Broccoli Core checkout is not the same as the clean GitHub PR branch. GitHub branch operations were performed through the GitHub connector, not by modifying this local checkout.
+- A 1,594-path home inventory, 18-entry local repository/worktree map plus external co-dev clone record, and 663-line path-reference scan were written to /storage/3639-6563/Broccoli/Termux-Home-Cleanup/2026-12-24. SHA256SUMS records the inventory hashes.
+- A clean co-development checkout was cloned to /storage/3639-6563/Broccoli/Repositories/broccoli-core-codedev at HEAD 7aff16e3d7a256c9c4a6757db5eda58d0cc48936. All seven kit4initA145g submodules were checked out at their pinned commits. A full Git status scan on the FUSE-backed SD path stalled, so its dirty count is NOT_CHECKED_FUSE. The 22 targeted root-contract/provider/submodule-manifest tests passed locally.
 
 ## Classification and migration rules
 
@@ -54,4 +60,4 @@ Keep canonical checkout paths if launchers, Git remotes, worktrees, Termux:Boot,
 8. Copy cold material to external SD only after active copy and Git history are verified; generate and verify SHA256SUMS.
 9. Retain rollback manifest; do not delete source until dependent launchers/workflows pass.
 
-**No destructive cleanup is authorized by this plan.** Begin with a complete read-only inventory and dry-run migration manifest.
+**No deletion is authorized by this plan.** Two clean repositories were relocated with old-path symlinks; all other moves remain behind a dry-run migration manifest and rollback check.
