@@ -1,5 +1,6 @@
 import subprocess
 import unittest
+from dataclasses import replace
 from types import SimpleNamespace
 
 from runtime.android.root_execution import (
@@ -59,33 +60,41 @@ def identity_operation():
 
 
 class TermuxSuProviderTests(unittest.TestCase):
-    def test_discovery_fails_closed_when_su_wrapper_has_no_backend(self):
-        runner = FakeRunner([result(1, "", "No su program found"), result(1, "", "No su program found")])
+    def test_discovery_is_side_effect_free_and_does_not_claim_root(self):
+        runner = FakeRunner([])
         provider = TermuxSuProvider("device-1", su_path="/termux/bin/su", runner=runner)
-        self.assertFalse(provider.discover()["available"])
-        self.assertFalse(provider.capabilities()["android.identity.inspect"])
+        discovery = provider.discover()
+        self.assertTrue(discovery["available"])
+        self.assertTrue(discovery["transport_present"])
+        self.assertFalse(discovery["root_backend_verified"])
+        self.assertTrue(provider.capabilities()["android.identity.inspect"])
+        self.assertEqual(runner.calls, [])
 
     def test_governed_identity_probe_requires_uid_zero_and_verifies(self):
         runner = FakeRunner([
-            result(stdout="0\n"),
-            result(stdout="0\n"),
-            result(stdout="uid=0(root) gid=0(root)\ncontext=u:r:su:s0\n"),
+            result(stdout="0\nuid=0(root) gid=0(root)\ncontext=u:r:su:s0\n"),
         ])
         provider = TermuxSuProvider("device-1", su_path="/termux/bin/su", runner=runner)
         executor = GovernedRootExecutor(provider, FakeAuthorizer(), clock=lambda: 1000.0)
         outcome = executor.execute(identity_operation())
         self.assertTrue(outcome["ok"])
         self.assertEqual(outcome["status"], "VERIFIED_BY_EXECUTION")
-        self.assertEqual(len(runner.calls), 3)
-        self.assertEqual(runner.calls[-1][0][2], provider._OPERATIONS["identity.inspect"][1])
+        self.assertEqual(len(runner.calls), 1)
+        self.assertEqual(runner.calls[0][0][2], provider._OPERATIONS["identity.inspect"][1])
+
+    def test_present_wrapper_without_root_backend_is_not_proven(self):
+        runner = FakeRunner([result(1, "", "No su program found")])
+        provider = TermuxSuProvider("device-1", su_path="/termux/bin/su", runner=runner)
+        executor = GovernedRootExecutor(provider, FakeAuthorizer(), clock=lambda: 1000.0)
+        outcome = executor.execute(identity_operation())
+        self.assertFalse(outcome["ok"])
+        self.assertEqual(outcome["status"], "NOT_PROVEN")
+        self.assertEqual(len(runner.calls), 1)
 
     def test_unknown_operation_is_rejected_without_shell_interpolation(self):
         runner = FakeRunner([])
         provider = TermuxSuProvider("device-1", su_path="/termux/bin/su", runner=runner)
-        operation = identity_operation()
-        operation = RootOperation(
-            **{**operation.__dict__, "operation": "shell.exec"}
-        )
+        operation = replace(identity_operation(), operation="shell.exec")
         with self.assertRaises(RootExecutionRejected):
             provider.execute(operation, authorization_id="grant-1", timeout_seconds=5)
         self.assertEqual(runner.calls, [])
