@@ -17,7 +17,7 @@ Device-specific kernel/module binaries, boot/init work and hardware receipts rem
 | feat/dirtyinit-sud-shim | 119 | 4 | 56 | 836bab3e5795642902dcc0cf99cd53fd49f123b9 | branches/feat-dirtyinit-sud-shim |
 | feat/disu-kali-production-rc1 | 157 | 4 | 111 | acd954c86c112ab83d68dabffdffdb27aa6c74c1 | branches/feat-disu-kali-production-rc1 |
 | feat/kali-root-gui-prompt-spec-resolution | 118 | 4 | 63 | f25bd57ccc4695f82c6fd239778e8f37b5d605b6 | branches/feat-kali-root-gui-prompt-spec-resolution |
-| feat/kernelsu-lkm-a146u | 343 | 4 | 125 | c5ac5acb289a0fa8a6efeb012a3603f0c822c315 | branches/feat-kernelsu-lkm-a146u |
+| feat/kernelsu-lkm-a146u | 347 | 4 | 127 | 84effab04dd72f3e08223588e173d330aef41982 | branches/feat-kernelsu-lkm-a146u |
 | feature/kali-nethunter | 117 | 4 | 56 | aa439e70b0e40783f05453c8bb00f289292cc69a | branches/feature-kali-nethunter |
 
 All six feature branches are divergent from main and four commits behind the comparison base at audit time. Branch tip SHAs and tree SHAs are recorded in IMPORT_MANIFEST.json and branch-audit.json.
