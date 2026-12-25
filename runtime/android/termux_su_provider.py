@@ -1,8 +1,8 @@
 """Fail-closed, read-only Termux su adapter for governed Android operations.
 
-Only fixed, typed read-only probes are exposed. No caller-controlled shell
-string or arbitrary argv is accepted. If Termux's su wrapper cannot reach an
-installed root broker, discovery reports unavailable and dispatch is denied.
+Discovery is side-effect-free: it only checks whether a su executable path is
+available. The first privileged command is an explicit, authorized typed
+operation. Only fixed commands are exposed; arbitrary shell input is rejected.
 """
 from __future__ import annotations
 
@@ -11,10 +11,7 @@ import subprocess
 import time
 from typing import Any, Callable, Mapping
 
-from runtime.android.root_execution import (
-    RootExecutionRejected,
-    RootOperation,
-)
+from runtime.android.root_execution import RootExecutionRejected, RootOperation
 
 
 class TermuxSuProvider:
@@ -23,14 +20,14 @@ class TermuxSuProvider:
     _OPERATIONS = {
         "identity.inspect": (
             "android.identity.inspect",
-            "id; id -Z; getprop ro.product.model; getprop ro.build.version.release",
+            "id -u; id; id -Z; getprop ro.product.model; getprop ro.build.version.release",
         ),
-        "selinux.get": ("android.selinux.get", "getenforce"),
+        "selinux.get": ("android.selinux.get", "id -u; getenforce"),
         "ksu.feature.kernel_umount.get": (
             "kernelsu.feature.inspect",
-            "ksud feature get kernel_umount",
+            "id -u; ksud feature get kernel_umount",
         ),
-        "ksu.modules.list": ("kernelsu.module.inspect", "ksud module list"),
+        "ksu.modules.list": ("kernelsu.module.inspect", "id -u; ksud module list"),
     }
 
     def __init__(
@@ -44,12 +41,35 @@ class TermuxSuProvider:
         if not device_id or not isinstance(device_id, str):
             raise ValueError("device_id is required")
         self.device_id = device_id
-        self.su_path = su_path or shutil.which("su")
+        self.su_path = su_path if su_path is not None else shutil.which("su")
         self._runner = runner
         self._clock = clock
         self._revoked: set[str] = set()
 
-    def _run(self, command: str, timeout: float = 4.0) -> Any:
+    def discover(self) -> Mapping[str, Any]:
+        # Do not run su here: KernelSU/Magisk may display a permission prompt.
+        # The explicit identity.inspect operation is the authorized root probe.
+        present = bool(self.su_path)
+        return {
+            "provider_id": self.provider_id,
+            "device_id": self.device_id,
+            "available": present,
+            "transport_present": present,
+            "root_backend_verified": False,
+            "transport_path": self.su_path,
+            "reason": None if present else "su executable not found",
+        }
+
+    def capabilities(self) -> Mapping[str, Any]:
+        present = bool(self.su_path)
+        return {
+            "android.identity.inspect": present,
+            "android.selinux.get": present,
+            "kernelsu.feature.inspect": present,
+            "kernelsu.module.inspect": present,
+        }
+
+    def _run(self, command: str, timeout: float) -> Any:
         if not self.su_path:
             raise RootExecutionRejected("Termux su executable is unavailable")
         return self._runner(
@@ -59,42 +79,6 @@ class TermuxSuProvider:
             timeout=timeout,
             check=False,
         )
-
-    def discover(self) -> Mapping[str, Any]:
-        if not self.su_path:
-            return {
-                "provider_id": self.provider_id,
-                "device_id": self.device_id,
-                "available": False,
-                "reason": "su executable not found",
-            }
-        try:
-            result = self._run("id -u", timeout=3.0)
-        except (OSError, subprocess.TimeoutExpired, RootExecutionRejected) as exc:
-            return {
-                "provider_id": self.provider_id,
-                "device_id": self.device_id,
-                "available": False,
-                "reason": type(exc).__name__,
-            }
-        uid = (result.stdout or "").strip()
-        available = result.returncode == 0 and uid == "0"
-        return {
-            "provider_id": self.provider_id,
-            "device_id": self.device_id,
-            "available": available,
-            "uid": uid if result.returncode == 0 else None,
-            "reason": None if available else "su did not return UID 0",
-        }
-
-    def capabilities(self) -> Mapping[str, Any]:
-        available = self.discover().get("available") is True
-        return {
-            "android.identity.inspect": available,
-            "android.selinux.get": available,
-            "kernelsu.feature.inspect": available,
-            "kernelsu.module.inspect": available,
-        }
 
     def execute(
         self,
@@ -131,6 +115,19 @@ class TermuxSuProvider:
                 "timed_out": True,
                 "duration_seconds": max(0.0, self._clock() - started),
             }
+        except OSError as exc:
+            return {
+                "provider_id": self.provider_id,
+                "device_id": self.device_id,
+                "operation_id": operation.operation_id,
+                "operation": operation.operation,
+                "authorization_id": authorization_id,
+                "returncode": None,
+                "stdout": "",
+                "stderr": type(exc).__name__,
+                "timed_out": False,
+                "duration_seconds": max(0.0, self._clock() - started),
+            }
         return {
             "provider_id": self.provider_id,
             "device_id": self.device_id,
@@ -157,11 +154,14 @@ class TermuxSuProvider:
             or receipt.get("timed_out") is True
         ):
             return {"verified": False, "reason": "receipt identity or exit status invalid"}
-        output = str(receipt.get("stdout", ""))
+        lines = str(receipt.get("stdout", "")).splitlines()
+        if not lines or lines[0].strip() != "0":
+            return {"verified": False, "reason": "operation did not execute as UID 0"}
+        output = "\n".join(lines[1:])
         if operation.operation == "identity.inspect":
             verified = "uid=0" in output
         elif operation.operation == "selinux.get":
-            verified = output.strip() in {"Enforcing", "Permissive"}
+            verified = any(line.strip() in {"Enforcing", "Permissive"} for line in lines[1:])
         elif operation.operation == "ksu.feature.kernel_umount.get":
             verified = "kernel_umount" in output or output.strip() in {"0", "1"}
         elif operation.operation == "ksu.modules.list":
