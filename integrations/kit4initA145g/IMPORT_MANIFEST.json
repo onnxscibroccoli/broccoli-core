@@ -98,15 +98,15 @@
     {
       "source_repo": "onnxscibroccoli/kit4initA145g",
       "source_branch": "feat/kernelsu-lkm-a146u",
-      "source_commit": "c5ac5acb289a0fa8a6efeb012a3603f0c822c315",
-      "source_tree": "8f814fb683712290222195cbf7d3bdefdc84364d",
+      "source_commit": "84effab04dd72f3e08223588e173d330aef41982",
+      "source_tree": "951f3e4a39af68676a7ef3dd2c86d6faa9451349",
       "submodule_path": "integrations/kit4initA145g/branches/feat-kernelsu-lkm-a146u",
       "source_url": "https://github.com/onnxscibroccoli/kit4initA145g/tree/feat/kernelsu-lkm-a146u",
-      "file_count": 153,
+      "file_count": 154,
       "compare_to_main": {
-        "ahead_by": 343,
+        "ahead_by": 347,
         "behind_by": 4,
-        "changed_files": 125
+        "changed_files": 127
       },
       "ci_status": "NOT_VERIFIED_FOR_PINNED_TIP",
       "evidence_status": "SOURCE_DOCUMENTED",
