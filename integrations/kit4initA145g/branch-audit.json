@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.1",
+  "source_repository": "onnxscibroccoli/kit4initA145g",
+  "comparison_base_branch": "main",
+  "comparison_base_sha": "bff71caf2267337e6f10954b62144edd8256dab3",
+  "branch_tip_sha_status": "VERIFIED_FROM_GITHUB_GIT_REFS_AND_COMMITS_API",
+  "import_status": "PINNED_AS_GIT_SUBMODULES",
+  "branches": [
+    {
+      "branch": "main",
+      "status": "base",
+      "ahead_by": 0,
+      "behind_by": 0,
+      "changed_files": 0,
+      "tip_sha": "bff71caf2267337e6f10954b62144edd8256dab3",
+      "tree_sha": "390250603e255790c63245c88d5901530dcaeea5",
+      "submodule_path": "integrations/kit4initA145g/branches/main"
+    },
+    {
+      "branch": "feat/agentic-blocker-resolution",
+      "status": "diverged",
+      "ahead_by": 132,
+      "behind_by": 4,
+      "changed_files": 72,
+      "tip_sha": "644973436f9f01a8d7d0b42830d6047aab77feb6",
+      "tree_sha": "e923eae21f8592a1b431aa656a944aacf659a318",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-agentic-blocker-resolution"
+    },
+    {
+      "branch": "feat/dirtyinit-sud-shim",
+      "status": "diverged",
+      "ahead_by": 119,
+      "behind_by": 4,
+      "changed_files": 56,
+      "tip_sha": "836bab3e5795642902dcc0cf99cd53fd49f123b9",
+      "tree_sha": "c6522e2bf7305c674509809fa8311dbb070cee4b",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-dirtyinit-sud-shim"
+    },
+    {
+      "branch": "feat/disu-kali-production-rc1",
+      "status": "diverged",
+      "ahead_by": 157,
+      "behind_by": 4,
+      "changed_files": 111,
+      "tip_sha": "acd954c86c112ab83d68dabffdffdb27aa6c74c1",
+      "tree_sha": "8b906bd62a73bca1ba5bcf785a8df591e0eca02f",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-disu-kali-production-rc1"
+    },
+    {
+      "branch": "feat/kali-root-gui-prompt-spec-resolution",
+      "status": "diverged",
+      "ahead_by": 118,
+      "behind_by": 4,
+      "changed_files": 63,
+      "tip_sha": "f25bd57ccc4695f82c6fd239778e8f37b5d605b6",
+      "tree_sha": "581a77748f6e969054619e5818b2576698718350",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-kali-root-gui-prompt-spec-resolution"
+    },
+    {
+      "branch": "feat/kernelsu-lkm-a146u",
+      "status": "diverged",
+      "ahead_by": 347,
+      "behind_by": 4,
+      "changed_files": 127,
+      "tip_sha": "84effab04dd72f3e08223588e173d330aef41982",
+      "tree_sha": "951f3e4a39af68676a7ef3dd2c86d6faa9451349",
+      "submodule_path": "integrations/kit4initA145g/branches/feat-kernelsu-lkm-a146u"
+    },
+    {
+      "branch": "feature/kali-nethunter",
+      "status": "diverged",
+      "ahead_by": 117,
+      "behind_by": 4,
+      "changed_files": 56,
+      "tip_sha": "aa439e70b0e40783f05453c8bb00f289292cc69a",
+      "tree_sha": "41278a8de287a1085e4d8418486ff6dff8d1d631",
+      "submodule_path": "integrations/kit4initA145g/branches/feature-kali-nethunter"
+    }
+  ],
+  "hardware_status": "RDC_CONNECTED; sys.boot_completed=1; SELINUX=Enforcing; Shizuku rish UID=2000; Termux su wrapper reports no su binary; kernelsu absent from /proc/modules; root execution NOT_PROVEN",
+  "co_dev_validation": {
+    "workflow_run_id": 51710091495,
+    "workflow_url": "https://github.com/onnxscibroccoli/broccoli-core/actions/runs/51710091495",
+    "conclusion": "success",
+    "python_versions": [
+      "3.11",
+      "3.12"
+    ],
+    "submodule_checkout": "VERIFIED_BY_EXECUTION",
+    "exact_commit_checks": 7,
+    "unittest_count": 190,
+    "pytest_count": 14,
+    "note": "Validates checkout and Broccoli Core contract suite; does not certify the independent kit4initA145g branch test suites or live hardware."
+  }
+}
