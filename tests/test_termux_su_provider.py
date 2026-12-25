@@ -60,7 +60,7 @@ def identity_operation():
 
 class TermuxSuProviderTests(unittest.TestCase):
     def test_discovery_fails_closed_when_su_wrapper_has_no_backend(self):
-        runner = FakeRunner([result(1, "", "No su program found")])
+        runner = FakeRunner([result(1, "", "No su program found"), result(1, "", "No su program found")])
         provider = TermuxSuProvider("device-1", su_path="/termux/bin/su", runner=runner)
         self.assertFalse(provider.discover()["available"])
         self.assertFalse(provider.capabilities()["android.identity.inspect"])
