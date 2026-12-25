@@ -102,6 +102,8 @@ class TermuxSuProvider:
         started = self._clock()
         try:
             result = self._run(command, timeout=float(timeout_seconds))
+        except RootExecutionRejected:
+            raise
         except subprocess.TimeoutExpired:
             return {
                 "provider_id": self.provider_id,
