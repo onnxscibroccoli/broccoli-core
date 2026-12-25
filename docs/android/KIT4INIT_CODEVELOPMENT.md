@@ -20,7 +20,19 @@ Device-specific kernel/module binaries, boot/init work and hardware receipts rem
 | `feature/kali-nethunter` | Kali NetHunter environment |
 | `main` | Repository baseline / common source |
 
-This is a branch-name snapshot, not proof that branches are unique or mergeable. Fetch and pin exact tips before importing.
+This is a branch-name snapshot, not proof that branches are unique or mergeable. A GitHub compare against `main` found the following deltas (base tip `bff71caf2267337e6f10954b62144edd8256dab3`):
+
+| Branch | Ahead | Behind | Changed files | Compare status |
+|---|---:|---:|---:|---|
+| `feat/agentic-blocker-resolution` | 132 | 4 | 72 | diverged |
+| `feat/dirtyinit-sud-shim` | 119 | 4 | 56 | diverged |
+| `feat/disu-kali-production-rc1` | 157 | 4 | 111 | diverged |
+| `feat/kali-root-gui-prompt-spec-resolution` | 118 | 4 | 63 | diverged |
+| `feat/kernelsu-lkm-a146u` | 343 | 4 | 125 | diverged |
+| `feature/kali-nethunter` | 117 | 4 | 56 | diverged |
+| `main` | 0 | 0 | baseline | base |
+
+The shared `main` baseline is 4 commits ahead of each feature branch at comparison time. The branch deltas overlap heavily (e.g. DISU companion, broker and workflow paths), so importing each as a full copy into one shared directory would create duplicate/conflicting trees. Preserve each source ref and consolidate shared files only after per-branch diff review. Exact feature branch tip SHAs are still `UNAVAILABLE` from the current connector response; pin them during the fetch/import step.
 
 ## Integration sequence
 
