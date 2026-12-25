@@ -12,7 +12,7 @@ class FakeProvider:
         self.revoked = []
 
     def discover(self):
-        return {"provider_id": "ksu", "available": True}
+        return {"provider_id": "ksu", "device_id": "device-1", "available": True}
 
     def capabilities(self):
         return {"module.inspect": True}
@@ -38,7 +38,7 @@ class FakeAuthorizer:
 
 def operation():
     return RootOperation(
-        operation_id="op-1", device_id="device-1", provider_id="ksu",
+        operation_id="op-1", principal_id="user-1", device_id="device-1", provider_id="ksu",
         capability="module.inspect", operation="inspect", resource="module:zygisksu",
         scope="read:module:zygisksu", idempotency_key="idem-1",
     )
@@ -48,7 +48,7 @@ def grant(**overrides):
     values = dict(
         authorization_id="grant-1", principal_id="user-1", device_id="device-1",
         provider_id="ksu", operation_id="op-1", capability="module.inspect",
-        scope="read:module:zygisksu", expires_at=2000.0,
+        scope="read:module:zygisksu", issued_at=990.0, expires_at=2000.0,
     )
     values.update(overrides)
     return AuthorizationGrant(**values)
@@ -94,6 +94,24 @@ class RootExecutionContractTests(unittest.TestCase):
         executor = GovernedRootExecutor(provider, FakeAuthorizer(grant()), clock=lambda: 1000.0)
         with self.assertRaises(RootExecutionRejected):
             executor.execute(op)
+        self.assertEqual(provider.calls, 0)
+
+
+    def test_principal_binding_mismatch_never_dispatches(self):
+        provider = FakeProvider()
+        executor = GovernedRootExecutor(
+            provider, FakeAuthorizer(grant(principal_id="other-user")), clock=lambda: 1000.0
+        )
+        with self.assertRaises(RootExecutionRejected):
+            executor.execute(operation())
+        self.assertEqual(provider.calls, 0)
+
+    def test_unavailable_capability_never_dispatches(self):
+        provider = FakeProvider()
+        provider.capabilities = lambda: {"module.inspect": False}
+        executor = GovernedRootExecutor(provider, FakeAuthorizer(grant()), clock=lambda: 1000.0)
+        with self.assertRaises(RootExecutionRejected):
+            executor.execute(operation())
         self.assertEqual(provider.calls, 0)
 
     def test_revoke_delegates_to_provider(self):
