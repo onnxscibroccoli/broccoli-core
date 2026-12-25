@@ -230,3 +230,10 @@ The canonical in-process EventBus has explicit unsubscribe, idempotent subscript
 ### Historical capability continuity
 
 The [historical goal contract](docs/HISTORICAL_GOAL_CONTRACT.md) maps the original eight-phase runtime roadmap, competing M0–M10 milestone schemes and tool declarations to stable capability IDs. Original direct Shizuku/Rish remains the preferred restoration candidate, with alternatives evaluated only against equivalent authorized outcomes and measured resource costs. The [machine-readable contract](docs/HISTORICAL_GOAL_CONTRACT.json) preserves unresolved goals and missing tools instead of silently dropping them.
+
+
+## Android privileged execution and device co-development
+
+- [Governed Android root execution context](docs/android/ROOT_EXECUTION_CONTEXT.md) defines a least-privilege provider boundary; root remains optional and all operations require scoped authorization and independent verification.
+- [kit4initA145g co-development map](docs/android/KIT4INIT_CODEVELOPMENT.md) records the seven discovered source branches and the provenance-preserving import sequence. Device-specific implementation remains canonical in that repository; branch code import is pending.
+- [Termux home layout and cleanup plan](docs/android/TERMUX_HOME_LAYOUT_AND_CLEANUP.md) defines a read-only inventory, dry-run migration manifest and rollback-first cleanup. No device files were moved in this pass because RDC is offline.
