@@ -77,5 +77,19 @@
       "submodule_path": "integrations/kit4initA145g/branches/feature-kali-nethunter"
     }
   ],
-  "hardware_status": "RDC_CONNECTED; sys.boot_completed=1; SELINUX=Enforcing; Shizuku rish UID=2000; Termux su wrapper reports no su binary; kernelsu absent from /proc/modules; root execution NOT_PROVEN"
+  "hardware_status": "RDC_CONNECTED; sys.boot_completed=1; SELINUX=Enforcing; Shizuku rish UID=2000; Termux su wrapper reports no su binary; kernelsu absent from /proc/modules; root execution NOT_PROVEN",
+  "co_dev_validation": {
+    "workflow_run_id": 51710091495,
+    "workflow_url": "https://github.com/onnxscibroccoli/broccoli-core/actions/runs/51710091495",
+    "conclusion": "success",
+    "python_versions": [
+      "3.11",
+      "3.12"
+    ],
+    "submodule_checkout": "VERIFIED_BY_EXECUTION",
+    "exact_commit_checks": 7,
+    "unittest_count": 190,
+    "pytest_count": 14,
+    "note": "Validates checkout and Broccoli Core contract suite; does not certify the independent kit4initA145g branch test suites or live hardware."
+  }
 }

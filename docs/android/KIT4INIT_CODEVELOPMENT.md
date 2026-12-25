@@ -36,3 +36,9 @@ Run git submodule update --init --recursive after cloning. Each branch path is a
 ## Device evidence boundary
 
 Current RDC is connected. The latest live snapshot reports Android boot completed and Shizuku rish working as shell UID 2000. Termux's packaged su wrapper cannot find a usable su binary, and no kernelsu line appears in /proc/modules in this snapshot. Current KernelSU root execution and Sui Binder/rish remain NOT_PROVEN. See ROOT_EXECUTION_CONTEXT.md.
+
+## Co-development CI acceptance
+
+GitHub Actions run 51710091495 completed successfully on the integration commit containing the updated KernelSU branch pin. The workflow checks out submodules recursively and verified all seven manifest source commits, including feat/kernelsu-lkm-a146u at 84effab04dd72f3e08223588e173d330aef41982. Both Python 3.11 and 3.12 jobs passed: 190 unittest tests and 14 explicit pytest runtime checks.
+
+This validates the Broccoli Core integration checkout and its own test suite. It does not claim that every independent kit4initA145g branch's CI passed, nor does it prove live KernelSU/Zygisk/Sui operation on the device.
