@@ -38,7 +38,7 @@ Keep canonical checkout paths if launchers, Git remotes, worktrees, Termux:Boot,
 - Local Broccoli Core has 35 modified/untracked entries, DirtyInit-source has 4, measure-suite-stage/source has 5,659 tracked deletions, measure-suite-run-Qlc06H/products/source has 5,660 tracked deletions, and the staged RoofMeasure import has 108 additions. These working states are protected.
 - The local Broccoli Core checkout is not the same as the clean GitHub PR branch. GitHub branch operations were performed through the GitHub connector, not by modifying this local checkout.
 - A 1,594-path home inventory, 18-entry repository/worktree map including the external co-dev clone record, and 663-line path-reference scan were written to /storage/3639-6563/Broccoli/Termux-Home-Cleanup/2026-12-24. SHA256SUMS records the inventory hashes.
-- A clean co-development checkout was cloned to /storage/3639-6563/Broccoli/Repositories/broccoli-core-codedev at HEAD fc1368e8391c46003d53041e9765772e0eaa2046. All seven kit4initA145g submodules were checked out at their pinned commits. A full Git status scan on the FUSE-backed SD path stalled, so its dirty count is NOT_CHECKED_FUSE. The 22 targeted root-contract/provider/submodule-manifest tests passed locally.
+- A clean co-development checkout was cloned to /storage/3639-6563/Broccoli/Repositories/broccoli-core-codedev at HEAD b738f56f5a497e08b7b9baa10d1db3bb694f92d7. All seven kit4initA145g submodules were checked out at their pinned commits. A full Git status scan on the FUSE-backed SD path stalled, so its dirty count is NOT_CHECKED_FUSE. The 22 targeted root-contract/provider/submodule-manifest tests passed locally.
 
 ## Classification and migration rules
 
