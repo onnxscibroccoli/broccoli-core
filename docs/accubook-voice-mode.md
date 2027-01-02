@@ -79,3 +79,5 @@ Reusable patterns from `feat/ollama-ci-observatory-20261013` (observatory workfl
 - Add TTS for clarifying questions.
 - Bind actions to Accubook workspace schema (customers, jobs, lines).
 - Device acceptance tests under memory pressure.
+
+See also `docs/accubook-errors-draft-testing.md` for constraints from prior draft testing.
